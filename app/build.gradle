@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.mg4.games'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.mg4.games'
+        minSdk 28
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Per ora firmata con la chiave di test (debug). La chiave vera si aggiunge alla pubblicazione.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "MG4Games-${variant.versionName}${variant.buildType.name == 'debug' ? '-debug' : ''}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
