@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Prova pad</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0d12; color: #e8edf3; font-family: sans-serif; overflow: hidden; }
+  h1 { margin: 18px 28px 4px; font-size: 30px; }
+  #info { margin: 0 28px 10px; color: #8a9099; font-size: 17px; }
+  #pads { display: flex; padding: 0 19px; }
+  .pad { flex: 1; margin: 0 9px; background: #15171b; border-radius: 16px; padding: 14px 16px; min-width: 0; }
+  .pad h2 { margin: 0 0 8px; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btns { display: flex; flex-wrap: wrap; margin: -3px; }
+  .b { margin: 3px; width: 56px; height: 34px; line-height: 34px; text-align: center; border-radius: 8px; background: #22262d; color: #8a9099; font-size: 14px; font-weight: bold; }
+  .b.on { background: #3d8bff; color: #fff; }
+  .sticks { display: flex; margin-top: 12px; align-items: center; }
+  .sticks canvas { margin-right: 18px; }
+  canvas { background: #0a0d12; border-radius: 50%; }
+  .val { font-size: 13px; color: #8a9099; line-height: 1.6; }
+  #exit { position: fixed; right: 28px; bottom: 16px; color: #8a9099; font-size: 16px; }
+  #none { padding: 60px 28px; font-size: 26px; color: #8a9099; }
+</style>
+</head>
+<body>
+<h1>Prova pad</h1>
+<div id="info"></div>
+<div id="pads"></div>
+<div id="exit">Tieni premuto B per 2 secondi per uscire</div>
+<script src="../../lib/mg4pad.js"></script>
+<script src="test.js"></script>
+</body>
+</html>

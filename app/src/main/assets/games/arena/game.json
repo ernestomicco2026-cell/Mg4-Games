@@ -1,0 +1,15 @@
+{
+  "id": "arena",
+  "nome": "Arena",
+  "versione": "1.0.0",
+  "descrizione": "Sfida 1 contro 1 con potenziamenti",
+  "giocatori": "1-2",
+  "input": ["pad", "tastiera"],
+  "copertina": "",
+  "colore": "#3D8BFF",
+  "ordine": 1,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false
+}

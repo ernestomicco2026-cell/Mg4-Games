@@ -1,0 +1,61 @@
+name: Catalogo giochi
+
+# Quando cambia un gioco in catalogo/, crea zip e catalog.json e li carica su Cloudflare R2.
+# Segreti richiesti nel repository: R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
+on:
+  push:
+    branches: [main]
+    paths: ['catalogo/**', '.github/workflows/catalogo.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogo
+  cancel-in-progress: false
+
+env:
+  R2_ENDPOINT: https://f02a9535214b442bf70d097710c7b5dc.r2.cloudflarestorage.com
+  R2_BUCKET: mg4-games
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Crea zip e catalogo
+        run: python3 catalogo/crea_catalogo.py uscita
+
+      - name: Controlla i segreti
+        id: segreti
+        env:
+          K: ${{ secrets.R2_ACCESS_KEY_ID }}
+        run: |
+          if [ -z "$K" ]; then
+            echo "Segreti R2 non impostati: catalogo creato ma non caricato."
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Carica su R2
+        if: steps.segreti.outputs.ok == 'si'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          # prima i giochi (ogni versione ha un nome nuovo), il catalogo per ultimo:
+          # cosi' l'app non vede mai un gioco nel catalogo prima che lo zip esista
+          aws s3 cp uscita/games "s3://$R2_BUCKET/games" --recursive --endpoint-url "$R2_ENDPOINT"
+          aws s3 cp uscita/catalog.json "s3://$R2_BUCKET/catalog.json" \
+            --content-type "application/json; charset=utf-8" --endpoint-url "$R2_ENDPOINT"
+
+      - name: Riepilogo
+        run: |
+          echo "### Catalogo" >> "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json;c=json.load(open('uscita/catalog.json'));[print('- %s %s (%d byte)'%(g['nome'],g['versione'],g['dimensione'])) for g in c['giochi']]" >> "$GITHUB_STEP_SUMMARY"

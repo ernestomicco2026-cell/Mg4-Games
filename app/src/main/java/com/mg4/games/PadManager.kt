@@ -1,0 +1,154 @@
+package com.mg4.games
+
+import android.view.InputDevice
+import android.view.KeyEvent
+import android.view.MotionEvent
+import kotlin.math.abs
+
+/**
+ * Legge i pad a livello Android e tiene lo stato di ognuno, con la disposizione
+ * "standard" della Gamepad API (stessi numeri dei tasti che usano i giochi web).
+ * Lo stato viene letto dal gioco tramite mg4pad.js, così non dipendiamo dal WebView.
+ *
+ * Tasti: 0 A, 1 B, 2 X, 3 Y, 4 LB, 5 RB, 6 LT, 7 RT, 8 Select, 9 Start,
+ *        10 L3, 11 R3, 12 su, 13 giù, 14 sinistra, 15 destra, 16 Home.
+ * Assi:  0 stick sx X, 1 stick sx Y, 2 stick dx X, 3 stick dx Y.
+ */
+class PadManager {
+
+    private class Pad(val deviceId: Int, val name: String, val rightOnZ: Boolean) {
+        val keys = FloatArray(17)      // tasti premuti come eventi tasto
+        var hatX = 0f                  // croce come asse (molti pad generici)
+        var hatY = 0f
+        var lt = 0f
+        var rt = 0f
+        val axes = FloatArray(4)
+    }
+
+    private val pads = LinkedHashMap<Int, Pad>()
+    private val lock = Any()
+
+    /** Restituisce true se l'evento arriva da un pad ed è stato usato. */
+    fun onKey(ev: KeyEvent): Boolean {
+        if (!isPadDevice(ev.device)) return false
+        val idx = buttonIndex(ev.keyCode)
+        if (idx < 0) return false
+        val down = ev.action == KeyEvent.ACTION_DOWN
+        synchronized(lock) {
+            val p = padFor(ev.device) ?: return false
+            if (ev.action == KeyEvent.ACTION_DOWN || ev.action == KeyEvent.ACTION_UP) {
+                p.keys[idx] = if (down) 1f else 0f
+            }
+        }
+        return true
+    }
+
+    fun onMotion(ev: MotionEvent): Boolean {
+        val src = ev.source
+        val isJoy = (src and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK ||
+            (src and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+        if (!isJoy || ev.action != MotionEvent.ACTION_MOVE) return false
+        synchronized(lock) {
+            val p = padFor(ev.device) ?: return false
+            p.axes[0] = ev.getAxisValue(MotionEvent.AXIS_X)
+            p.axes[1] = ev.getAxisValue(MotionEvent.AXIS_Y)
+            if (p.rightOnZ) {
+                p.axes[2] = ev.getAxisValue(MotionEvent.AXIS_Z)
+                p.axes[3] = ev.getAxisValue(MotionEvent.AXIS_RZ)
+            } else {
+                p.axes[2] = ev.getAxisValue(MotionEvent.AXIS_RX)
+                p.axes[3] = ev.getAxisValue(MotionEvent.AXIS_RY)
+            }
+            p.hatX = ev.getAxisValue(MotionEvent.AXIS_HAT_X)
+            p.hatY = ev.getAxisValue(MotionEvent.AXIS_HAT_Y)
+            p.lt = maxOf(ev.getAxisValue(MotionEvent.AXIS_LTRIGGER), ev.getAxisValue(MotionEvent.AXIS_BRAKE))
+            p.rt = maxOf(ev.getAxisValue(MotionEvent.AXIS_RTRIGGER), ev.getAxisValue(MotionEvent.AXIS_GAS))
+        }
+        return true
+    }
+
+    /** Toglie i pad scollegati. */
+    fun refresh() {
+        val alive = InputDevice.getDeviceIds().toSet()
+        synchronized(lock) { pads.keys.retainAll(alive) }
+    }
+
+    /** Stato di tutti i pad in JSON compatto, letto dal gioco a ogni fotogramma. */
+    fun json(): String {
+        val sb = StringBuilder(256)
+        synchronized(lock) {
+            sb.append('[')
+            var first = true
+            for (p in pads.values) {
+                if (!first) sb.append(',')
+                first = false
+                val b = FloatArray(17)
+                for (i in 0 until 17) b[i] = p.keys[i]
+                b[6] = maxOf(b[6], p.lt)
+                b[7] = maxOf(b[7], p.rt)
+                if (p.hatY < -0.5f) b[12] = 1f
+                if (p.hatY > 0.5f) b[13] = 1f
+                if (p.hatX < -0.5f) b[14] = 1f
+                if (p.hatX > 0.5f) b[15] = 1f
+                sb.append("{\"id\":").append(p.deviceId)
+                    .append(",\"name\":\"").append(p.name.replace("\\", "").replace("\"", "'")).append('"')
+                    .append(",\"b\":[")
+                for (i in b.indices) { if (i > 0) sb.append(','); sb.append(fmt(b[i])) }
+                sb.append("],\"a\":[")
+                for (i in p.axes.indices) { if (i > 0) sb.append(','); sb.append(fmt(p.axes[i])) }
+                sb.append("]}")
+            }
+            sb.append(']')
+        }
+        return sb.toString()
+    }
+
+    private fun fmt(v: Float): String = if (abs(v) < 0.001f) "0" else String.format(java.util.Locale.US, "%.3f", v)
+
+    private fun padFor(dev: InputDevice?): Pad? {
+        if (dev == null) return null
+        pads[dev.id]?.let { return it }
+        val rightOnZ = dev.getMotionRange(MotionEvent.AXIS_Z) != null && dev.getMotionRange(MotionEvent.AXIS_RZ) != null
+        val p = Pad(dev.id, dev.name ?: "Pad", rightOnZ)
+        pads[dev.id] = p
+        return p
+    }
+
+    companion object {
+        fun isPadDevice(dev: InputDevice?): Boolean {
+            if (dev == null || dev.isVirtual) return false
+            val s = dev.sources
+            return (s and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD ||
+                (s and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
+        }
+
+        fun connectedPadNames(): List<String> =
+            InputDevice.getDeviceIds().toList()
+                .mapNotNull { InputDevice.getDevice(it) }
+                .filter { isPadDevice(it) }
+                .map { it.name }
+                .distinct()
+
+        fun buttonIndex(code: Int): Int = when (code) {
+            KeyEvent.KEYCODE_BUTTON_A -> 0
+            KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK -> 1 // alcuni pad generici mandano "indietro" come B
+            KeyEvent.KEYCODE_BUTTON_X -> 2
+            KeyEvent.KEYCODE_BUTTON_Y -> 3
+            KeyEvent.KEYCODE_BUTTON_L1 -> 4
+            KeyEvent.KEYCODE_BUTTON_R1 -> 5
+            KeyEvent.KEYCODE_BUTTON_L2 -> 6
+            KeyEvent.KEYCODE_BUTTON_R2 -> 7
+            KeyEvent.KEYCODE_BUTTON_SELECT -> 8
+            KeyEvent.KEYCODE_BUTTON_START, KeyEvent.KEYCODE_MENU -> 9
+            KeyEvent.KEYCODE_BUTTON_THUMBL -> 10
+            KeyEvent.KEYCODE_BUTTON_THUMBR -> 11
+            KeyEvent.KEYCODE_DPAD_UP -> 12
+            KeyEvent.KEYCODE_DPAD_DOWN -> 13
+            KeyEvent.KEYCODE_DPAD_LEFT -> 14
+            KeyEvent.KEYCODE_DPAD_RIGHT -> 15
+            KeyEvent.KEYCODE_BUTTON_MODE -> 16
+            KeyEvent.KEYCODE_DPAD_CENTER -> 0
+            else -> -1
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prova-pad",
+  "nome": "Prova pad",
+  "versione": "1.0.0",
+  "descrizione": "Controlla tasti e stick dei pad",
+  "giocatori": "1-4",
+  "input": ["pad"],
+  "colore": "#7DFF9A",
+  "ordine": 90,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false
+}
