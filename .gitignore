@@ -13,3 +13,5 @@ keystore.properties
 tools/store-key.txt
 tools/*.txt
 catalogo/uscita/
+
+*.p12

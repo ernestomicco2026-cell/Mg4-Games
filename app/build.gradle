@@ -11,8 +11,8 @@ android {
         applicationId 'com.mg4.games'
         minSdk 28
         targetSdk 34
-        versionCode 3
-        versionName '0.3.0'
+        versionCode 4
+        versionName '0.3.1'
 
         // Indirizzi dei servizi. La chiave dello Store NON sta nella repo:
         // si legge da tools/store-key.txt (escluso da git) al momento della compilazione.
@@ -25,11 +25,33 @@ android {
 
     buildFeatures { buildConfig true }
 
+    // Stessa chiave delle altre app MG4 (launcher, Clima...). Il file e le password stanno in
+    // tools/keystore.properties e tools/platform.p12, esclusi da git. Se mancano, si usa la chiave di test.
+    def ksFile = rootProject.file('tools/keystore.properties')
+    def ks = new Properties()
+    if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+    signingConfigs {
+        mg4 {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+                storeType 'pkcs12'
+                enableV1Signing true
+                enableV2Signing true
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            // Per ora firmata con la chiave di test (debug). La chiave vera si aggiunge alla pubblicazione.
-            signingConfig signingConfigs.debug
+            signingConfig ksFile.exists() ? signingConfigs.mg4 : signingConfigs.debug
+        }
+        debug {
+            if (ksFile.exists()) signingConfig signingConfigs.mg4
         }
     }
 
