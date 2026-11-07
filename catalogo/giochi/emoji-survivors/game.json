@@ -1,0 +1,17 @@
+{
+  "id": "emoji-survivors",
+  "nome": "Emoji Survivors",
+  "versione": "1.0.0",
+  "descrizione": "Sopravvivi alle ondate",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FFC83D",
+  "ordine": 12,
+  "autore": "Frank Force (LittleJS Arcade)",
+  "licenza": "MIT · emoji Twemoji CC-BY 4.0 (Twitter, Inc)",
+  "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/emojiSurvivors.html",
+  "rete": false,
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+}

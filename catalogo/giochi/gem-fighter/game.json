@@ -1,0 +1,17 @@
+{
+  "id": "gem-fighter",
+  "nome": "Gem Fighter",
+  "versione": "1.0.0",
+  "descrizione": "Sfida di gemme, anche in due",
+  "giocatori": "1-2",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FF3D6E",
+  "ordine": 11,
+  "autore": "Frank Force (LittleJS Arcade)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/gemFighter.html",
+  "rete": false,
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+}

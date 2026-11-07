@@ -11,14 +11,18 @@ android {
         applicationId 'com.mg4.games'
         minSdk 28
         targetSdk 34
-        versionCode 4
-        versionName '0.3.1'
+        versionCode 5
+        versionName '0.4.0'
 
         // Indirizzi dei servizi. La chiave dello Store NON sta nella repo:
         // si legge da tools/store-key.txt (escluso da git) al momento della compilazione.
         def keyFile = rootProject.file('tools/store-key.txt')
         def storeKey = keyFile.exists() ? keyFile.text.trim() : ''
         buildConfigField 'String', 'STORE_KEY', "\"${storeKey}\""
+        // Token del repository privato dei log (stesso del launcher): tools/log-token.txt, escluso da git.
+        def logFile = rootProject.file('tools/log-token.txt')
+        def logToken = logFile.exists() ? logFile.text.trim() : ''
+        buildConfigField 'String', 'LOG_TOKEN', "\"${logToken}\""
         buildConfigField 'String', 'STORE_URL', '"https://store.ernesto-micco2026.workers.dev"'
         buildConfigField 'String', 'CATALOG_URL', '"https://mg4-games.ernesto-micco2026.workers.dev"'
     }

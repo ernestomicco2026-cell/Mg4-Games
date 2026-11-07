@@ -88,7 +88,7 @@
   var roundTimer = 0;
   var roundMsg = '';
   var shake = 0;
-  var showFps = false, fps = 60, fpsAcc = 0, fpsN = 0;
+  var showFps = false, fps = 60, fpsAcc = 0, fpsN = 0, fpsReport = 0;
   var cpuMode = true;
   var pausedBy = 0;
   var roundWinner = 0;
@@ -611,7 +611,14 @@
     if (dt < 0) dt = 0;
 
     fpsAcc += dt; fpsN++;
-    if (fpsAcc >= 0.5) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
+    if (fpsAcc >= 0.5) {
+      fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0;
+      // FPS nei log dell'app (ogni 5 secondi circa)
+      fpsReport++;
+      if (fpsReport % 10 === 0 && window.MG4Host && MG4Host.value) {
+        try { MG4Host.value('fps', String(Math.round(fps))); } catch (e) {}
+      }
+    }
 
     MG4Pad.poll();
     handleMenus();

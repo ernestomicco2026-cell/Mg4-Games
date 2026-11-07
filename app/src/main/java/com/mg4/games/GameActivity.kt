@@ -26,6 +26,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
 
     companion object {
         const val EXTRA_ID = "id"
+        /** Percorso di una ROM scelta in Retro: apre l'emulatore invece di un gioco HTML5. */
+        const val EXTRA_ROM = "rom"
         private const val HOST = "appassets.androidplatform.net"
     }
 
@@ -35,14 +37,15 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
     @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val id = intent.getStringExtra(EXTRA_ID)?.takeIf { it.matches(Regex("[a-z0-9_-]+")) }
+        val romFile = intent.getStringExtra(EXTRA_ROM)?.let { java.io.File(it) }?.takeIf { RomScanner.isAllowed(it) }
+        val id = if (romFile != null) "nes" else intent.getStringExtra(EXTRA_ID)?.takeIf { it.matches(Regex("[a-z0-9_-]+")) }
         if (id == null) { finish(); return }
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         hideBars()
 
-        val game = GameLibrary.find(this, id)
-        if (game == null) { finish(); return }
+        val game = if (romFile != null) null else GameLibrary.find(this, id)
+        if (romFile == null && game == null) { finish(); return }
 
         // Giochi inclusi:   /assets/games/<id>/   (lib in /assets/lib/)
         // Giochi scaricati: /dl/games/<id>/       (lib in /dl/lib/, stessa struttura)
@@ -52,6 +55,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .addPathHandler("/dl/lib/", LibPathHandler())
             .addPathHandler("/dl/games/", WebViewAssetLoader.InternalStoragePathHandler(this, gamesDir))
+            .addPathHandler("/rom/", RomPathHandler(romFile))
             .build()
 
         web = WebView(this)
@@ -69,7 +73,26 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
             useWideViewPort = true
             loadWithOverviewMode = true
         }
+        gameId = id
+        openedAt = System.currentTimeMillis()
+        Diag.event(if (romFile != null) "apre emulatore NES" else "apre gioco $id ${game?.version}")
+        web.webChromeClient = object : android.webkit.WebChromeClient() {
+            override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
+                if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR && jsErrors < 30) {
+                    jsErrors++
+                    val src = (m.sourceId() ?: "").substringAfterLast('/')
+                    Diag.error("js $id", "${m.message()} ($src:${m.lineNumber()})")
+                }
+                return true
+            }
+        }
         web.webViewClient = object : WebViewClient() {
+            override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+                Diag.error("webview $id", if (detail.didCrash()) "processo grafico andato in crash" else "processo grafico chiuso per memoria")
+                finish()
+                return true
+            }
+
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 // Solo i file dell'app: niente richieste verso internet per ora.
                 if (request.url.host != HOST) return WebResourceResponse("text/plain", "utf-8", null)
@@ -81,11 +104,28 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
         }
         web.addJavascriptInterface(Host(), "MG4Host")
         setContentView(web)
-        val base = if (game.downloaded) "dl" else "assets"
-        web.loadUrl("https://$HOST/$base/games/$id/index.html")
+        if (romFile != null) {
+            web.loadUrl("https://$HOST/assets/emu/nes/index.html")
+        } else {
+            val base = if (game!!.downloaded) "dl" else "assets"
+            web.loadUrl("https://$HOST/$base/games/$id/index.html")
+        }
         web.requestFocus()
 
         (getSystemService(INPUT_SERVICE) as InputManager).registerInputDeviceListener(this, null)
+    }
+
+    /** Serve solo la ROM scelta dall'utente, a un indirizzo fisso. Nient'altro della memoria. */
+    private class RomPathHandler(private val rom: java.io.File?) : WebViewAssetLoader.PathHandler {
+        override fun handle(path: String): WebResourceResponse? {
+            if (rom == null || path != "corrente.nes") return null
+            return try {
+                WebResourceResponse("application/octet-stream", null, rom.inputStream())
+            } catch (e: Exception) {
+                Diag.error("rom", e.toString())
+                null
+            }
+        }
     }
 
     /** Serve la libreria comune (mg4pad.js) anche ai giochi scaricati. */
@@ -106,11 +146,41 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
         @JavascriptInterface fun pads(): String = pads.json()
         @JavascriptInterface fun exit() { runOnUiThread { finish() } }
         @JavascriptInterface fun version(): String = AppInfo.versionName(this@GameActivity)
+        /** Il gioco può scrivere nel log (es. FPS medi, eventi importanti). */
+        @JavascriptInterface fun log(msg: String?) { Diag.event("[$gameId] " + (msg ?: "").take(300)) }
+        /** Valore da tenere aggiornato nel log (es. fps). */
+        @JavascriptInterface fun value(key: String?, v: String?) {
+            if (key != null && key.matches(Regex("[a-z0-9._-]{1,30}"))) Diag.put("gioco.$gameId.$key", (v ?: "").take(100))
+        }
     }
+
+    private var gameId = ""
+    private var openedAt = 0L
+    private var jsErrors = 0
 
     // --- Pad: gli eventi vengono intercettati prima del WebView ---
 
+    private var selectDown = false
+    private var startDown = false
+    private var exitAsked = false
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // Uscita col pad, per i giochi che non hanno un'uscita propria:
+        // tasto Home del pad, oppure Select e Start premuti insieme.
+        val down = event.action == KeyEvent.ACTION_DOWN
+        when (event.keyCode) {
+            KeyEvent.KEYCODE_BUTTON_SELECT -> selectDown = down
+            KeyEvent.KEYCODE_BUTTON_START -> startDown = down
+            KeyEvent.KEYCODE_BUTTON_MODE -> {
+                if (!down) askExit()
+                return true
+            }
+        }
+        if (selectDown && startDown && !exitAsked) {
+            selectDown = false; startDown = false
+            askExit()
+            return true
+        }
         if (pads.onKey(event)) return true
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
             if (event.action == KeyEvent.ACTION_UP) askExit()
@@ -129,12 +199,14 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
     override fun onInputDeviceChanged(deviceId: Int) = pads.refresh()
 
     private fun askExit() {
+        if (exitAsked) return
+        exitAsked = true
         callJs("window.mg4OnPause && mg4OnPause()")
         AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle("Uscire dal gioco?")
             .setPositiveButton("Esci") { _, _ -> finish() }
             .setNegativeButton("Continua", null)
-            .setOnDismissListener { hideBars() }
+            .setOnDismissListener { exitAsked = false; hideBars(); callJs("window.mg4OnResume && mg4OnResume()") }
             .show()
     }
 
@@ -155,6 +227,11 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
     }
 
     override fun onDestroy() {
+        if (gameId.isNotEmpty()) {
+            val sec = (System.currentTimeMillis() - openedAt) / 1000
+            Diag.event("chiude gioco $gameId dopo ${sec}s" + if (jsErrors > 0) ", $jsErrors errori js" else "")
+            LogUploader.requestNow()
+        }
         (getSystemService(INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
         if (::web.isInitialized) {
             web.removeJavascriptInterface("MG4Host")

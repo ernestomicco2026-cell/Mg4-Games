@@ -1,0 +1,17 @@
+{
+  "id": "tank-combat",
+  "nome": "Tank Combat",
+  "versione": "1.0.0",
+  "descrizione": "Carri armati a ondate",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#7DBE5A",
+  "ordine": 10,
+  "autore": "Frank Force (LittleJS Arcade)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/tankCombat.html",
+  "rete": false,
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+}

@@ -71,11 +71,14 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener {
             Tiles.make(this, theme, "Giochi", listOf("Giochi HTML5, anche in due")) {
                 startActivity(Intent(this, GamesActivity::class.java))
             },
-            Tiles.make(this, theme, "Retro", listOf("Presto"), enabled = false) {
-                Toast.makeText(this, "Retro: in preparazione", Toast.LENGTH_SHORT).show()
+            Tiles.make(this, theme, "Retro", listOf("NES con le tue ROM", "Da memoria o chiavetta USB")) {
+                startActivity(Intent(this, RetroActivity::class.java))
             },
             Tiles.make(this, theme, "AI", listOf("Presto"), enabled = false) {
                 Toast.makeText(this, "AI: in preparazione", Toast.LENGTH_SHORT).show()
+            },
+            Tiles.make(this, theme, "Info", listOf("Log, pad, crediti")) {
+                startActivity(Intent(this, InfoActivity::class.java))
             },
         )
         sections.forEachIndexed { i, tile ->
@@ -109,17 +112,27 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener {
         return super.onKeyDown(keyCode, event)
     }
 
+    private fun padEvent(what: String, id: Int) {
+        val d = android.view.InputDevice.getDevice(id) ?: return
+        if (PadManager.isPadDevice(d)) Diag.event("pad $what: ${d.name} (vendor ${d.vendorId}, product ${d.productId})")
+    }
+
     private fun updatePadStatus() {
         val names = PadManager.connectedPadNames()
+        Diag.put("pad.collegati", names.joinToString(", ").ifEmpty { "nessuno" })
         padStatus.text = if (names.isEmpty()) "Pad: nessuno collegato" else "Pad: " + names.joinToString(", ")
     }
 
-    override fun onInputDeviceAdded(deviceId: Int) = updatePadStatus()
-    override fun onInputDeviceRemoved(deviceId: Int) = updatePadStatus()
+    override fun onInputDeviceAdded(deviceId: Int) { padEvent("collegato", deviceId); updatePadStatus() }
+    override fun onInputDeviceRemoved(deviceId: Int) { Diag.event("pad scollegato (id $deviceId)"); updatePadStatus() }
     override fun onInputDeviceChanged(deviceId: Int) = updatePadStatus()
 }
 
 object AppInfo {
-    fun versionName(a: Activity): String =
-        try { a.packageManager.getPackageInfo(a.packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
+    fun versionName(c: android.content.Context): String =
+        try { c.packageManager.getPackageInfo(c.packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
+
+    @Suppress("DEPRECATION")
+    fun versionCode(c: android.content.Context): Int =
+        try { c.packageManager.getPackageInfo(c.packageName, 0).versionCode } catch (e: Exception) { 0 }
 }

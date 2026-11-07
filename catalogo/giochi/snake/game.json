@@ -1,0 +1,17 @@
+{
+  "id": "snake",
+  "nome": "Snake",
+  "versione": "1.0.0",
+  "descrizione": "Il serpente, anche contro il computer",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#3DDC84",
+  "ordine": 13,
+  "autore": "Frank Force (LittleJS Arcade)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/snake.html",
+  "rete": false,
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+}

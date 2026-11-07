@@ -63,10 +63,13 @@ class CatalogActivity : Activity() {
             ui.post {
                 loading = false
                 result.onSuccess {
+                    Diag.put("catalogo", "${it.size} giochi")
+                    Diag.event("catalogo letto: ${it.size} giochi")
                     entries = it
                     message = if (it.isEmpty()) "Il catalogo è vuoto per ora" else "${it.size} giochi disponibili"
                 }
                 result.onFailure {
+                    Diag.error("catalogo", "${it.javaClass.simpleName}: ${it.message}")
                     entries = emptyList()
                     message = "Catalogo non disponibile: " + Net.friendly(it) +
                         if (reg != "ok") "  ·  registrazione: $reg" else ""
@@ -166,6 +169,8 @@ class CatalogActivity : Activity() {
             }
             ui.post {
                 busyId = null
+                if (err == null) Diag.event("installato ${e.id} ${e.version}")
+                else Diag.error("installa ${e.id}", "${err.javaClass.simpleName}: ${err.message}")
                 message = if (err == null) "${e.name} installato: premi A per giocare" else "Installazione non riuscita: " + Net.friendly(err)
                 if (!isFinishing) build()
             }

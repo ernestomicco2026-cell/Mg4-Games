@@ -1,0 +1,125 @@
+package com.mg4.games
+
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import android.webkit.WebView
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * Diagnostica di MG4 Games, sul modello di quella del launcher:
+ * valori attuali, eventi recenti, errori dei giochi, crash e logcat dell'app.
+ * Il testo finisce nei log inviati al repository dei log (vedi LogUploader).
+ */
+object Diag {
+
+    private const val MAX_EVENTS = 300
+    private val values = LinkedHashMap<String, String>()
+    private val events = ArrayDeque<String>()
+    private val lock = Any()
+    private val clock = SimpleDateFormat("HH:mm:ss", Locale.ROOT)
+
+    @Volatile private var appCtx: Context? = null
+
+    fun init(ctx: Context) {
+        if (appCtx != null) return
+        appCtx = ctx.applicationContext
+        installCrashHandler(ctx.applicationContext)
+        put("app.versione", AppInfo.versionName(ctx) + " (" + AppInfo.versionCode(ctx) + ")")
+        put("webview", webViewVersion(ctx))
+        put("dispositivo", "${Build.MANUFACTURER} ${Build.MODEL} · ${Build.DISPLAY}")
+        put("pad.collegati", PadManager.connectedPadNames().joinToString(", ").ifEmpty { "nessuno" })
+        event("avvio app")
+    }
+
+    fun put(key: String, value: String) {
+        synchronized(lock) { values[key] = value.take(400) }
+    }
+
+    fun event(text: String) {
+        synchronized(lock) {
+            events.addLast(clock.format(Date()) + "  " + text.take(500))
+            while (events.size > MAX_EVENTS) events.removeFirst()
+        }
+    }
+
+    fun error(where: String, text: String) {
+        event("ERRORE $where: $text")
+        put("errore.ultimo", "$where: ${text.take(200)}")
+    }
+
+    /** Versione del WebView: decide quali giochi HTML5 girano (es. Chrome 80+ per LittleJS). */
+    fun webViewVersion(ctx: Context): String = try {
+        val pkg = WebView.getCurrentWebViewPackage()
+        if (pkg != null) "${pkg.packageName} ${pkg.versionName}" else "sconosciuto"
+    } catch (e: Throwable) {
+        try {
+            val pi = ctx.packageManager.getPackageInfo("com.android.webview", 0)
+            "com.android.webview ${pi.versionName}"
+        } catch (x: PackageManager.NameNotFoundException) {
+            "sconosciuto"
+        }
+    }
+
+    fun buildLog(ctx: Context): String {
+        val sb = StringBuilder()
+        sb.append("MG4 Games ").append(AppInfo.versionName(ctx)).append(" (").append(AppInfo.versionCode(ctx)).append(")\n")
+        sb.append(SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.ITALY).format(Date())).append('\n')
+        sb.append("Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(") · ")
+            .append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(" · ").append(Build.DISPLAY).append("\n\n")
+        sb.append("===== VALORI ATTUALI =====\n")
+        synchronized(lock) { values.forEach { (k, v) -> sb.append(k).append(" = ").append(v).append('\n') } }
+        sb.append("\n===== GIOCHI INSTALLATI =====\n")
+        try {
+            GameLibrary.list(ctx).forEach { g ->
+                sb.append(g.id).append(' ').append(g.version).append(if (g.downloaded) " (scaricato)" else " (incluso)").append('\n')
+            }
+        } catch (e: Exception) {
+            sb.append("errore: ").append(e.message).append('\n')
+        }
+        sb.append("\n===== EVENTI RECENTI =====\n")
+        synchronized(lock) { events.forEach { sb.append(it).append('\n') } }
+        crashFile(ctx).takeIf { it.isFile }?.let {
+            sb.append("\n===== ULTIMO CRASH =====\n").append(it.readText().take(20000)).append('\n')
+        }
+        sb.append("\n===== LOGCAT DELL'APP =====\n").append(logcat())
+        return sb.toString()
+    }
+
+    /** Dopo un invio riuscito il crash è stato consegnato: non va ripetuto. */
+    fun crashDelivered(ctx: Context) {
+        crashFile(ctx).delete()
+    }
+
+    private fun crashFile(ctx: Context) = File(ctx.filesDir, "ultimo-crash.txt")
+
+    private fun installCrashHandler(ctx: Context) {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            try {
+                val sw = java.io.StringWriter()
+                e.printStackTrace(java.io.PrintWriter(sw))
+                crashFile(ctx).writeText(
+                    SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.ITALY).format(Date()) +
+                        " · thread ${t.name} · versione ${AppInfo.versionName(ctx)}\n" + sw
+                )
+            } catch (ignored: Throwable) {
+            }
+            previous?.uncaughtException(t, e)
+        }
+    }
+
+    /** Ultime righe di logcat di questo processo (le app vedono solo le proprie). */
+    private fun logcat(): String = try {
+        val p = ProcessBuilder("logcat", "-d", "-t", "400", "--pid", android.os.Process.myPid().toString())
+            .redirectErrorStream(true).start()
+        val out = p.inputStream.bufferedReader().use { it.readText() }
+        p.waitFor()
+        out.takeLast(120_000)
+    } catch (e: Exception) {
+        "non disponibile: ${e.message}\n"
+    }
+}
