@@ -135,7 +135,7 @@ class InfoActivity : Activity() {
                     WheelKeyService.isEnabled(this@InfoActivity) -> "abilitati, in attesa del sistema"
                     else -> "spenti"
                 }).append('\n')
-            append("Store: ").append(Registration.lastResult).append("\n\n")
+            append("Registrazione auto: ").append(Registration.lastResult).append("\n\n")
             append("I log contengono versioni, eventi dell'app ed errori dei giochi, senza dati personali.\n\n")
             append("Crediti dei giochi\n").append(credits).append('\n')
             append("\nUsare solo con l'auto ferma.")

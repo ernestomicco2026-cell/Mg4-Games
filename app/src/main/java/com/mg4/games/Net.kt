@@ -12,7 +12,7 @@ import java.security.SecureRandom
 /**
  * Identità dell'auto e chiamate ai servizi Cloudflare.
  * - L'ID lo crea l'app la prima volta e lo conserva.
- * - A ogni avvio si registra al Worker "store" (sicuro chiamarlo sempre).
+ * - A ogni avvio si registra al Worker "mg4-games" (sicuro chiamarlo sempre, nessuna chiave).
  * - Catalogo e giochi arrivano dal Worker "mg4-games" con l'header X-Auto-Id.
  */
 object Net {
@@ -44,7 +44,6 @@ object Net {
 
     /** Registra l'auto. Da chiamare fuori dal thread principale. Restituisce un messaggio di esito. */
     fun register(ctx: Context): String {
-        if (BuildConfig.STORE_KEY.isBlank()) return "chiave dello store mancante"
         val body = JSONObject()
             .put("id", autoId(ctx))
             .put("manufacturer", Build.MANUFACTURER ?: "")
@@ -52,12 +51,13 @@ object Net {
             .put("sdk", Build.VERSION.SDK_INT)
             .put("software", (Build.DISPLAY ?: "").take(20))
             .toString()
-        val c = open(BuildConfig.STORE_URL + "/registra")
+        // Registrazione sul Worker dei giochi: nessuna chiave nell'app, solo il controllo leggero
+        // sul tipo di dispositivo (auto MG4). Le auto dei giochi sono separate da quelle dello Store.
+        val c = open(catalogUrl(ctx) + "/registra")
         return try {
             c.requestMethod = "POST"
             c.doOutput = true
             c.setRequestProperty("Content-Type", "application/json")
-            c.setRequestProperty("X-Store-Key", BuildConfig.STORE_KEY)
             c.outputStream.use { it.write(body.toByteArray()) }
             val code = c.responseCode
             val txt = (if (code < 400) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""

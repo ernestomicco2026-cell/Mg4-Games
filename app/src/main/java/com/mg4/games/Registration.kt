@@ -19,8 +19,8 @@ object Registration {
                 Net.friendly(e)
             }
             done = lastResult == "ok"
-            Diag.put("store.registrazione", lastResult)
-            Diag.event("registrazione allo store: $lastResult")
+            Diag.put("registrazione", lastResult)
+            Diag.event("registrazione auto: $lastResult")
             return lastResult
         }
     }
