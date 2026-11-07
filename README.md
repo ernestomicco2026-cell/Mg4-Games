@@ -1,0 +1,335 @@
+# MG4 Games
+
+<p align="center"><img src="screenshots/home.png" alt="Home di MG4 Games (simulazione) · MG4 Games home (mock-up)" width="100%"></p>
+
+<p align="center">
+<b>Giochi con il pad per l'infotainment MG4, anche in due, ad auto ferma</b><br>
+<i>Gamepad games for the MG4 infotainment, two players too, while parked</i>
+</p>
+
+<p align="center">
+<a href="releases/MG4Games-0.4.2.apk"><img alt="Scarica / Download 0.4.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
+</p>
+
+<p align="center">
+🇮🇹 <a href="#italiano">Italiano</a> · 🇬🇧 <a href="#english">English</a> ·
+<a href="#versioni">Novità</a> / <a href="#changelog">What's new</a>
+</p>
+
+> ⚠️ **Solo ad auto ferma · Parked only.** MG4 Games è pensata per le soste, per esempio durante la ricarica.
+> Non usarla mai mentre guidi · MG4 Games is meant for stops, for example while charging. Never use it while driving.
+
+> **Compatibilità / Compatibility:** un'unica app per tutti i software dell'infotainment MG4
+> (**SWI68**, **SWI69**, **SWI132**, **SWI133**), perché usa solo funzioni standard di Android 9.
+> Provata su **MG4 SWI68 R69** · One app for every MG4 infotainment software (**SWI68**, **SWI69**, **SWI132**,
+> **SWI133**), since it only uses standard Android 9 features. Tested on **MG4 SWI68 R69**.
+
+---
+
+## Schermate / Screenshots
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/giochi.png" alt="Elenco giochi" width="100%"><br>
+<sub>Elenco giochi (simulazione) · <i>Game list (mock-up)</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/arena.png" alt="Arena a due giocatori" width="100%"><br>
+<sub>Arena, 1 contro 1 · <i>Arena, one versus one</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/tank-combat.png" alt="Tank Combat" width="100%"><br>
+<sub>Tank Combat (LittleJS Arcade)</sub></td>
+<td width="50%" valign="top"><img src="screenshots/gem-fighter.png" alt="Gem Fighter" width="100%"><br>
+<sub>Gem Fighter, anche in due · <i>two players too</i> (LittleJS Arcade)</sub></td>
+</tr>
+</table>
+
+---
+
+## Italiano
+
+App di giochi per l'infotainment della **MG4** (Android Automotive 9), da usare con il **pad** (USB o Bluetooth)
+o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal pad: croce o stick per spostarsi,
+**A** per aprire, **B** per tornare indietro. Funziona anche il tocco.
+
+**Indice:** [Cosa c'è](#cosa-cè) · [Giochi](#giochi) · [Retro](#retro) · [Comandi al volante](#comandi-al-volante) ·
+[Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Segnalare un problema](#segnalare-un-problema) ·
+[Crediti e licenze](#crediti-e-licenze) · [Sostieni il progetto](#sostieni-il-progetto) · [Versioni](#versioni)
+
+### Cosa c'è
+
+- **Giochi**: giochi in HTML5, alcuni inclusi nell'app e altri da scaricare dal catalogo con **+ Scarica giochi**.
+  I giochi del catalogo si installano, si aggiornano e si rimuovono dall'app, senza installare una nuova versione.
+  Ogni download viene controllato (dimensione e impronta SHA-256) prima di essere installato.
+- **Retro**: emulatore **NES** con le tue ROM, prese dalla memoria interna o da una chiavetta USB.
+- **Info**: versione, WebView, pad collegati, invio dei log, prova dei comandi al volante e crediti di ogni gioco.
+- **Pad**: l'app legge i pad da Android e li passa ai giochi, così funzionano anche i pad generici.
+  Con un solo pad, nei giochi a due l'avversario è il computer.
+- **Uscita da un gioco**: tasto **Home** del pad, oppure **Select + Start** insieme, oppure il tasto indietro dell'auto.
+- **Tema giorno/notte** con la stessa palette di [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
+- **Invio dei log** (attivo di serie, si spegne in Info): solo versione, eventi dell'app ed errori dei giochi,
+  senza posizione, telaio o dati personali. Parte solo sull'auto.
+
+### Giochi
+
+| Gioco | Giocatori | Comandi | Autore | Licenza |
+|---|---|---|---|---|
+| **Arena** (incluso) | 1–2 | pad | MG4 Games | MIT |
+| **Tank Combat** | 1 | pad | Frank Force – [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) | MIT |
+| **Gem Fighter** | 1–2 | pad | Frank Force – LittleJS Arcade | MIT |
+| **Emoji Survivors** | 1 | pad | Frank Force – LittleJS Arcade | MIT · emoji Twemoji CC-BY 4.0 |
+| **Snake** | 1 | pad | Frank Force – LittleJS Arcade | MIT |
+| **Scacchi** | 1–2 | tocco | Frank Force – LittleJS Arcade | MIT |
+| **Dama** | 1–2 | tocco | Frank Force – LittleJS Arcade | MIT |
+| **Forza quattro** | 1–2 | tocco | Frank Force – LittleJS Arcade | MIT |
+| **Prova pad** | 1–4 | pad | MG4 Games | MIT |
+
+I giochi di altri autori sono scelti solo se hanno una licenza che permette di ridistribuirli, e sono adattati
+all'auto (JavaScript convertito per Android 9, pad dell'app, schermo 1920×720). Autore, licenza e link all'originale
+compaiono nell'app. Se sei l'autore di un gioco e vuoi che venga tolto o citato diversamente, apri una segnalazione.
+
+### Retro
+
+1. Copia i tuoi file **.nes** in una cartella, per esempio `ROM`, della chiavetta USB o della memoria interna.
+2. Apri **Retro**: la prima volta l'app chiede il permesso di leggere la memoria.
+3. Scegli il gioco con il pad e premi **A**. **X** cerca di nuovo le ROM.
+
+Comandi: A = A, B o X = B, Select e Start come sul NES; con due pad si gioca in due.
+**L'app non contiene ROM e non dice dove trovarle**: usa solo giochi che possiedi o giochi homebrew liberi.
+Emulatore: [JSNES](https://github.com/bfirsh/jsnes) di Ben Firshman (Apache-2.0).
+
+### Comandi al volante
+
+Il **joystick destro** del volante può fare da pad: direzioni, **OK** = A, **stella sinistra** = B,
+**stella destra** = Start. Va bene per i menu, Snake, i giochi da tavolo e molti giochi NES; per i giochi con
+due stick il pad resta molto meglio.
+
+Si attiva da **Info → Comandi al volante**. Usa un servizio di accessibilità che trattiene i tasti del volante
+**solo mentre MG4 Games è aperta**: nelle altre app volume e brani funzionano come sempre. Non legge lo schermo né
+le altre app. Con **Info → Prova volante** vedi quali tasti arrivano all'app.
+
+Codici dei tasti e metodo ricavati da [MG4Control](https://github.com/SliDeeN/MG4Control) di Slice Denkins.
+
+### Installazione
+
+Scarica l'APK dalla cartella [`releases/`](releases/).
+
+#### Metodo 1 — Da chiavetta USB (senza computer)
+
+Serve poter aprire un file manager sull'infotainment.
+
+1. Copia `MG4Games-0.4.2.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
+3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
+   **Consenti da questa fonte** per il file manager e torna indietro.
+4. Tocca **Installa**. L'app compare tra le app con il nome **MG4 Games**.
+
+#### Metodo 2 — Con adb da computer
+
+Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
+
+```bash
+adb install -r -f MG4Games-0.4.2.apk
+```
+
+### Aggiornamenti
+
+- **Giochi**: si aggiornano da soli dal catalogo, in **Giochi → + Scarica giochi** (serve internet).
+- **App**: per ora si installa la nuova versione sopra quella vecchia, come la prima volta; i giochi scaricati restano.
+
+### Segnalare un problema
+
+Con l'invio dei log attivo i log arrivano da soli. In **Info** trovi il **codice per le segnalazioni**: scrivilo
+nella segnalazione così il tuo log si trova subito. Con **Invia log ora** ne parte uno subito.
+Le segnalazioni si aprono nella sezione [Issues](../../issues) del repository.
+
+### Crediti e licenze
+
+- Giochi di **Frank Force** da [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) e motore
+  [LittleJS](https://github.com/KilledByAPixel/LittleJS) — licenza MIT. Emoji **Twemoji** © Twitter, Inc e
+  collaboratori — CC-BY 4.0.
+- Emulatore [JSNES](https://github.com/bfirsh/jsnes) di **Ben Firshman** e collaboratori — Apache-2.0.
+- Codici dei comandi al volante da [MG4Control](https://github.com/SliDeeN/MG4Control) di **Slice Denkins**.
+- Ogni gioco scaricato contiene il proprio file di licenza.
+
+### Sostieni il progetto
+
+MG4 Games è e resterà **gratuita**. Se ti è utile e ti va di contribuire alle ore passate a svilupparla e provarla
+in auto, puoi lasciare un'offerta: è del tutto **volontaria** e **non c'è un importo minimo**, puoi donare quello che
+vuoi. Anche una stella al repository o una segnalazione di un problema sono un aiuto prezioso. Grazie!
+
+Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provare in auto le nuove versioni.
+
+[![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
+
+### Versioni
+
+#### 0.4.2
+- **Comandi al volante**: il joystick destro del volante fa da pad nei giochi e nei menu. Si attiva da Info.
+
+#### 0.4.1
+- **Prova volante** in Info: mostra quali tasti del volante arrivano all'app.
+
+#### 0.4.0
+- **Log automatici**, come nelle altre app MG4, e nuova schermata **Info** con stato dei log, pad, WebView e crediti.
+- **Sette giochi liberi** nel catalogo: Tank Combat, Gem Fighter, Emoji Survivors, Snake, Scacchi, Dama, Forza quattro.
+- **Retro**: emulatore NES con le tue ROM, da memoria interna o chiavetta USB.
+- **Uscita col pad** da qualsiasi gioco: tasto Home, oppure Select + Start.
+
+#### 0.3.1
+- Firmata con la stessa chiave delle altre app MG4.
+
+#### 0.3.0
+- **Scarica giochi**: catalogo online con installazione, aggiornamento e rimozione dei giochi.
+- Primo gioco del catalogo: **Prova pad**.
+
+#### 0.2.0
+- Elenco giochi e primo gioco, **Arena**, con avversario al computer, potenziamenti e pausa.
+
+#### 0.1.0
+- Prima versione: home a tessere navigabile con il pad.
+
+---
+
+## English
+
+Game app for the **MG4** infotainment (Android Automotive 9), played with a **gamepad** (USB or Bluetooth) or the
+**steering wheel controls**, with **two players** too. Everything works from the pad: D-pad or stick to move,
+**A** to open, **B** to go back. Touch works as well.
+
+**Contents:** [Features](#features) · [Games](#games) · [Retro](#retro-1) · [Steering wheel controls](#steering-wheel-controls) ·
+[Installation](#installation) · [Updates](#updates) · [Reporting a problem](#reporting-a-problem) ·
+[Credits and licences](#credits-and-licences) · [Support the project](#support-the-project) · [Changelog](#changelog)
+
+### Features
+
+- **Games**: HTML5 games, some built in and others downloaded from the catalogue with **+ Scarica giochi**.
+  Catalogue games are installed, updated and removed from the app, with no new app version needed.
+  Every download is checked (size and SHA-256 fingerprint) before it is installed.
+- **Retro**: **NES** emulator with your own ROMs, from internal storage or a USB stick.
+- **Info**: version, WebView, connected pads, log upload, steering wheel test and credits for every game.
+- **Gamepads**: the app reads pads through Android and hands them to the games, so generic pads work too.
+  With a single pad, two-player games put you against the computer.
+- **Leaving a game**: pad **Home** button, or **Select + Start** together, or the car's back button.
+- **Day/night theme** with the same palette as [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
+- **Log upload** (on by default, can be turned off in Info): only version, app events and game errors,
+  no location, VIN or personal data. It only runs on the car.
+
+### Games
+
+| Game | Players | Controls | Author | Licence |
+|---|---|---|---|---|
+| **Arena** (built in) | 1–2 | pad | MG4 Games | MIT |
+| **Tank Combat** | 1 | pad | Frank Force – [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) | MIT |
+| **Gem Fighter** | 1–2 | pad | Frank Force – LittleJS Arcade | MIT |
+| **Emoji Survivors** | 1 | pad | Frank Force – LittleJS Arcade | MIT · Twemoji emoji CC-BY 4.0 |
+| **Snake** | 1 | pad | Frank Force – LittleJS Arcade | MIT |
+| **Chess** | 1–2 | touch | Frank Force – LittleJS Arcade | MIT |
+| **Checkers** | 1–2 | touch | Frank Force – LittleJS Arcade | MIT |
+| **Connect four** | 1–2 | touch | Frank Force – LittleJS Arcade | MIT |
+| **Pad test** | 1–4 | pad | MG4 Games | MIT |
+
+Games by other authors are only included when their licence allows redistribution, and they are adapted to the car
+(JavaScript converted for Android 9, the app's pad handling, 1920×720 screen). Author, licence and a link to the
+original are shown in the app. If you are the author of a game and want it removed or credited differently, open an issue.
+
+### Retro
+
+1. Copy your **.nes** files into a folder, for example `ROM`, on a USB stick or internal storage.
+2. Open **Retro**: the first time, the app asks for permission to read storage.
+3. Pick a game with the pad and press **A**. **X** searches for ROMs again.
+
+Controls: A = A, B or X = B, Select and Start as on the NES; two pads for two players.
+**The app contains no ROMs and does not say where to get them**: only use games you own or free homebrew games.
+Emulator: [JSNES](https://github.com/bfirsh/jsnes) by Ben Firshman (Apache-2.0).
+
+### Steering wheel controls
+
+The **right joystick** on the steering wheel can act as a pad: directions, **OK** = A, **left star** = B,
+**right star** = Start. It works well for menus, Snake, board games and many NES games; for twin-stick games a pad is
+still much better.
+
+Turn it on from **Info → Comandi al volante**. It uses an accessibility service that keeps the steering wheel keys
+**only while MG4 Games is open**: in other apps volume and tracks work as usual. It does not read the screen or other
+apps. **Info → Prova volante** shows which keys reach the app.
+
+Key codes and method taken from [MG4Control](https://github.com/SliDeeN/MG4Control) by Slice Denkins.
+
+### Installation
+
+Download the APK from the [`releases/`](releases/) folder.
+
+#### Method 1 — From a USB stick (no computer)
+
+You need to be able to open a file manager on the infotainment.
+
+1. Copy `MG4Games-0.4.2.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+2. Plug the stick into the car, open the file manager and tap the APK.
+3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
+   the file manager and go back.
+4. Tap **Install**. The app appears among the apps as **MG4 Games**.
+
+#### Method 2 — With adb from a computer
+
+You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
+
+```bash
+adb install -r -f MG4Games-0.4.2.apk
+```
+
+### Updates
+
+- **Games**: they update from the catalogue, in **Giochi → + Scarica giochi** (internet needed).
+- **App**: for now, install the new version over the old one, as the first time; downloaded games are kept.
+
+### Reporting a problem
+
+With log upload on, logs arrive by themselves. In **Info** you find the **report code**: add it to your report so
+your log can be found straight away. **Invia log ora** sends one immediately.
+Reports go in the repository's [Issues](../../issues) section.
+
+### Credits and licences
+
+- Games by **Frank Force** from [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) and the
+  [LittleJS](https://github.com/KilledByAPixel/LittleJS) engine — MIT licence. **Twemoji** emoji © Twitter, Inc and
+  contributors — CC-BY 4.0.
+- [JSNES](https://github.com/bfirsh/jsnes) emulator by **Ben Firshman** and contributors — Apache-2.0.
+- Steering wheel key codes from [MG4Control](https://github.com/SliDeeN/MG4Control) by **Slice Denkins**.
+- Every downloaded game includes its own licence file.
+
+### Support the project
+
+MG4 Games is and will stay **free**. If you find it useful and would like to support the hours spent developing it
+and testing it in the car, you can leave a donation: it is entirely **voluntary** and **there is no minimum amount**,
+give whatever you like. A star on the repository or a bug report help a lot too. Thank you!
+
+Even just **€2** is a real help to keep developing and testing new versions in the car.
+
+[![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
+
+### Changelog
+
+#### 0.4.2
+- **Steering wheel controls**: the wheel's right joystick works as a pad in games and menus. Turn it on from Info.
+
+#### 0.4.1
+- **Steering wheel test** in Info: shows which wheel keys reach the app.
+
+#### 0.4.0
+- **Automatic logs**, as in the other MG4 apps, and a new **Info** screen with log status, pads, WebView and credits.
+- **Seven free games** in the catalogue: Tank Combat, Gem Fighter, Emoji Survivors, Snake, Chess, Checkers, Connect four.
+- **Retro**: NES emulator with your own ROMs, from internal storage or a USB stick.
+- **Leave any game with the pad**: Home button, or Select + Start.
+
+#### 0.3.1
+- Signed with the same key as the other MG4 apps.
+
+#### 0.3.0
+- **Scarica giochi**: online catalogue to install, update and remove games.
+- First catalogue game: **Pad test**.
+
+#### 0.2.0
+- Game list and first game, **Arena**, with a computer opponent, power-ups and pause.
+
+#### 0.1.0
+- First version: tile home screen navigable with the pad.
