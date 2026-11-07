@@ -67,10 +67,21 @@ class PadManager {
         return true
     }
 
-    /** Toglie i pad scollegati. */
+    /** Toglie i pad scollegati (il volante resta). */
     fun refresh() {
-        val alive = InputDevice.getDeviceIds().toSet()
+        val alive = InputDevice.getDeviceIds().toSet() + WHEEL_ID
         synchronized(lock) { pads.keys.retainAll(alive) }
+    }
+
+    /** Comandi al volante come pad: compare dopo il primo tasto premuto, sempre come ultimo giocatore. */
+    fun wheel(button: Int, down: Boolean) {
+        if (button !in 0..16) return
+        synchronized(lock) {
+            val p = pads[WHEEL_ID] ?: Pad(WHEEL_ID, "Volante", false).also { pads[WHEEL_ID] = it }
+            p.keys[button] = if (down) 1f else 0f
+            // il volante va sempre in fondo all'elenco
+            pads.remove(WHEEL_ID); pads[WHEEL_ID] = p
+        }
     }
 
     /** Stato di tutti i pad in JSON compatto, letto dal gioco a ogni fotogramma. */
@@ -115,6 +126,8 @@ class PadManager {
     }
 
     companion object {
+        const val WHEEL_ID = -2
+
         fun isPadDevice(dev: InputDevice?): Boolean {
             if (dev == null || dev.isVirtual) return false
             val s = dev.sources

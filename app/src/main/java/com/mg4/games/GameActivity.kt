@@ -22,7 +22,7 @@ import androidx.webkit.WebViewAssetLoader
  * I file sono serviti in locale (funziona offline) e il WebView non può
  * navigare altrove. Il pad lo legge l'app e lo passa al gioco (mg4pad.js).
  */
-class GameActivity : Activity(), InputManager.InputDeviceListener {
+class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sink {
 
     companion object {
         const val EXTRA_ID = "id"
@@ -165,7 +165,13 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
     private var startDown = false
     private var exitAsked = false
 
+    override fun onWheelKey(code: Int, down: Boolean) {
+        pads.wheel(WheelKeys.padButton(code), down)
+        if (down && seenKeys.add(code)) Diag.event("volante usato nel gioco: tasto $code")
+    }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (WheelKeys.fromActivity(this, event)) return true
         // Uscita col pad, per i giochi che non hanno un'uscita propria:
         // tasto Home del pad, oppure Select e Start premuti insieme.
         val down = event.action == KeyEvent.ACTION_DOWN

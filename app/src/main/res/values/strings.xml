@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MG4 Games</string>
+    <string name="wheel_service_name">MG4 Games – comandi al volante</string>
+    <string name="wheel_service_desc">Permette di giocare con il joystick del volante. I tasti del volante vengono usati da MG4 Games solo mentre l\'app è aperta; in tutte le altre app funzionano come sempre. Non legge lo schermo né i contenuti delle altre app.</string>
 </resources>

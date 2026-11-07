@@ -68,7 +68,7 @@ class InfoActivity : Activity() {
         }
         fun button(title: String, sub: String, action: () -> Unit) {
             val t = Tiles.make(this, theme, title, listOf(sub)) { action() }
-            val lp = LinearLayout.LayoutParams(dp(360), dp(110))
+            val lp = LinearLayout.LayoutParams(dp(360), dp(100))
             if (buttons.isNotEmpty()) lp.topMargin = dp(14)
             col.addView(t, lp)
             buttons.add(t)
@@ -83,13 +83,32 @@ class InfoActivity : Activity() {
             ui.postDelayed({ refresh() }, 4000)
             refresh()
         }
+        button("Comandi al volante", "Usa il joystick del volante") {
+            toggleWheel()
+        }
         button("Prova volante", "Quali tasti arrivano all'app") {
             startActivity(android.content.Intent(this, KeyTestActivity::class.java))
         }
-        body.addView(col, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT))
+        val colScroll = ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false }
+        colScroll.addView(col)
+        body.addView(colScroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT))
 
         setContentView(root)
         buttons.firstOrNull()?.requestFocus()
+        refresh()
+    }
+
+    private fun toggleWheel() {
+        val on = WheelKeyService.isEnabled(this)
+        if (WheelKeyService.canSelfEnable(this)) {
+            WheelKeyService.setEnabled(this, !on)
+            ui.postDelayed({ refresh() }, 1500)
+        } else {
+            // senza il permesso di sistema: si attiva a mano da Impostazioni > Accessibilità
+            try { startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) } catch (e: Exception) {
+                Diag.error("volante", "impostazioni accessibilità non disponibili")
+            }
+        }
         refresh()
     }
 
@@ -110,6 +129,12 @@ class InfoActivity : Activity() {
             append("Pad: ").append(PadManager.connectedPadNames().joinToString(", ").ifEmpty { "nessuno collegato" }).append('\n')
             append("Invio log: ").append(logState).append('\n')
             append("Codice per le segnalazioni: ").append(LogUploader.installId(this@InfoActivity)).append('\n')
+            append("Comandi al volante: ").append(
+                when {
+                    WheelKeys.serviceConnected -> "attivi (joystick destro = direzioni, OK = A, stella sinistra = B, stella destra = Start)"
+                    WheelKeyService.isEnabled(this@InfoActivity) -> "abilitati, in attesa del sistema"
+                    else -> "spenti"
+                }).append('\n')
             append("Store: ").append(Registration.lastResult).append("\n\n")
             append("I log contengono versioni, eventi dell'app ed errori dei giochi, senza dati personali.\n\n")
             append("Crediti dei giochi\n").append(credits).append('\n')

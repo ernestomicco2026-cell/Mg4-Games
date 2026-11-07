@@ -62,6 +62,9 @@ class KeyTestActivity : Activity() {
         Diag.event("prova volante: aperta")
         add("In attesa dei tasti…")
         startMediaSession()
+        WheelKeys.testListener = { via, e -> runOnUiThread { record(via, e) } }
+        add(if (WheelKeys.serviceConnected) "Servizio comandi al volante: attivo (vede i tasti prima del sistema)"
+            else "Servizio comandi al volante: non attivo (si vede solo quello che arriva all'app)")
     }
 
     /** Alcune auto mandano i tasti multimediali solo all'app che ha una sessione media attiva. */
@@ -148,6 +151,7 @@ class KeyTestActivity : Activity() {
     }
 
     override fun onDestroy() {
+        WheelKeys.testListener = null
         session?.let { it.isActive = false; it.release() }
         Diag.event("prova volante: chiusa, $count eventi")
         LogUploader.requestNow(force = true)
