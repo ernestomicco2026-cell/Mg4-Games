@@ -160,6 +160,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
 
     // --- Pad: gli eventi vengono intercettati prima del WebView ---
 
+    private val seenKeys = HashSet<Int>()
     private var selectDown = false
     private var startDown = false
     private var exitAsked = false
@@ -182,6 +183,10 @@ class GameActivity : Activity(), InputManager.InputDeviceListener {
             return true
         }
         if (pads.onKey(event)) return true
+        // tasti che non vengono dal pad (es. volante): annotati nel log una volta per tipo
+        if (down && event.repeatCount == 0 && event.keyCode != KeyEvent.KEYCODE_BACK && seenKeys.add(event.keyCode)) {
+            Diag.event("tasto non del pad nel gioco: ${KeyEvent.keyCodeToString(event.keyCode)} scan=${event.scanCode} da ${event.device?.name}")
+        }
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
             if (event.action == KeyEvent.ACTION_UP) askExit()
             return true

@@ -11,8 +11,8 @@ android {
         applicationId 'com.mg4.games'
         minSdk 28
         targetSdk 34
-        versionCode 5
-        versionName '0.4.0'
+        versionCode 6
+        versionName '0.4.1'
 
         // Indirizzi dei servizi. La chiave dello Store NON sta nella repo:
         // si legge da tools/store-key.txt (escluso da git) al momento della compilazione.

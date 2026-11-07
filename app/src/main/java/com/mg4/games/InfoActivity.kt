@@ -68,8 +68,8 @@ class InfoActivity : Activity() {
         }
         fun button(title: String, sub: String, action: () -> Unit) {
             val t = Tiles.make(this, theme, title, listOf(sub)) { action() }
-            val lp = LinearLayout.LayoutParams(dp(360), dp(150))
-            if (buttons.isNotEmpty()) lp.topMargin = dp(20)
+            val lp = LinearLayout.LayoutParams(dp(360), dp(110))
+            if (buttons.isNotEmpty()) lp.topMargin = dp(14)
             col.addView(t, lp)
             buttons.add(t)
         }
@@ -82,6 +82,9 @@ class InfoActivity : Activity() {
             Diag.event("invio log richiesto dall'utente")
             ui.postDelayed({ refresh() }, 4000)
             refresh()
+        }
+        button("Prova volante", "Quali tasti arrivano all'app") {
+            startActivity(android.content.Intent(this, KeyTestActivity::class.java))
         }
         body.addView(col, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT))
 
