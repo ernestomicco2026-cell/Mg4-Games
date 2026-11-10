@@ -2,7 +2,7 @@ name: Release
 
 # Crea da sola la Release su GitHub quando in releases/latest.json compare una versione nuova.
 # Tag vX.Y.Z, titolo "MG4 Games X.Y.Z", note prese dal changelog del README (italiano e inglese),
-# APK allegato. Se la Release di quella versione esiste già non fa niente.
+# APK allegato. Se la Release di quella versione esiste già, allega solo l'APK se manca.
 on:
   push:
     branches: [main]
@@ -41,6 +41,19 @@ jobs:
             echo "skip=si" >> "$GITHUB_OUTPUT"
           else
             echo "skip=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Se la Release c'è già, allega l'APK se manca
+        if: steps.c.outputs.skip == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME=$(basename "${{ steps.v.outputs.apk }}")
+          if gh release view "v${{ steps.v.outputs.ver }}" --json assets -q '.assets[].name' | grep -qx "$NAME"; then
+            echo "APK già allegato."
+          else
+            gh release upload "v${{ steps.v.outputs.ver }}" "${{ steps.v.outputs.apk }}"
+            echo "APK allegato alla Release esistente."
           fi
 
       - name: Prepara le note dal README
