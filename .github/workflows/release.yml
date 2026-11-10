@@ -1,0 +1,102 @@
+name: Release
+
+# Crea da sola la Release su GitHub quando in releases/latest.json compare una versione nuova.
+# Tag vX.Y.Z, titolo "MG4 Games X.Y.Z", note prese dal changelog del README (italiano e inglese),
+# APK allegato. Se la Release di quella versione esiste già non fa niente.
+on:
+  push:
+    branches: [main]
+    paths: ['releases/latest.json', '.github/workflows/release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leggi la versione
+        id: v
+        run: |
+          VER=$(python3 -c "import json;print(json.load(open('releases/latest.json'))['version'])")
+          APK=$(python3 -c "import json;print(json.load(open('releases/latest.json'))['apk'])")
+          test -f "$APK" || { echo "APK mancante: $APK"; exit 1; }
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+
+      - name: Controlla se la Release esiste già
+        id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.ver }}" >/dev/null 2>&1; then
+            echo "Release v${{ steps.v.outputs.ver }} già presente: niente da fare."
+            echo "skip=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepara le note dal README
+        if: steps.c.outputs.skip == 'no'
+        run: |
+          python3 - "${{ steps.v.outputs.ver }}" "${{ steps.v.outputs.apk }}" <<'PY'
+          import re, sys
+          ver, apk = sys.argv[1], sys.argv[2]
+          readme = open('README.md', encoding='utf-8').read()
+
+          def section(after):
+              # testo tra "#### <ver>" e il titolo successivo, dentro la parte indicata
+              part = readme.split(after, 1)[1] if after in readme else ''
+              m = re.search(r'^#### ' + re.escape(ver) + r'\s*\n(.*?)(?=^#{2,4} )', part + '\n## ', re.S | re.M)
+              return m.group(1).strip() if m else ''
+
+          it = section('### Versioni') or '- Aggiornamento.'
+          en = section('### Changelog') or '- Update.'
+          name = apk.split('/')[-1]
+          paypal = 'https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT'
+          notes = f"""## 🇮🇹 Italiano
+
+          **MG4 Games {ver}** · giochi con il pad per l'infotainment MG4 (SWI68, SWI69, SWI132, SWI133). Solo ad auto ferma.
+
+          ### Novità
+          {it}
+
+          ### Installazione
+          Scarica `{name}` qui sotto e installalo da chiavetta USB, oppure con `adb install -r -f {name}`. Si installa sopra le versioni precedenti.
+
+          ---
+
+          ## 🇬🇧 English
+
+          **MG4 Games {ver}** · gamepad games for the MG4 infotainment (SWI68, SWI69, SWI132, SWI133). Parked only.
+
+          ### What's new
+          {en}
+
+          ### Installation
+          Download `{name}` below and install it from a USB stick, or with `adb install -r -f {name}`. It installs over previous versions.
+
+          [![Sostieni / Support — PayPal](https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)]({paypal})
+          """
+          notes = '\n'.join(l[10:] if l.startswith(' ' * 10) else l for l in notes.split('\n'))
+          open('note-release.md', 'w', encoding='utf-8').write(notes)
+          PY
+          cat note-release.md
+
+      - name: Crea la Release
+        if: steps.c.outputs.skip == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.v.outputs.ver }}" "${{ steps.v.outputs.apk }}" \
+            --target "${{ github.sha }}" \
+            --title "MG4 Games ${{ steps.v.outputs.ver }}" \
+            --notes-file note-release.md \
+            --latest
