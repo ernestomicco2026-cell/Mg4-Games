@@ -2,7 +2,7 @@ name: Release
 
 # Crea da sola la Release su GitHub quando in releases/latest.json compare una versione nuova.
 # Tag vX.Y.Z, titolo "MG4 Games X.Y.Z", note prese dal changelog del README (italiano e inglese),
-# APK allegato. Se la Release di quella versione esiste già, allega solo l'APK se manca.
+# APK allegato. Se la Release esiste già: allega l'APK se manca e scrive le note se la descrizione è vuota.
 on:
   push:
     branches: [main]
@@ -57,7 +57,6 @@ jobs:
           fi
 
       - name: Prepara le note dal README
-        if: steps.c.outputs.skip == 'no'
         run: |
           python3 - "${{ steps.v.outputs.ver }}" "${{ steps.v.outputs.apk }}" <<'PY'
           import re, sys
@@ -102,6 +101,19 @@ jobs:
           open('note-release.md', 'w', encoding='utf-8').write(notes)
           PY
           cat note-release.md
+
+      - name: Se la Release c'è già ma senza descrizione, aggiungi le note
+        if: steps.c.outputs.skip == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY=$(gh release view "v${{ steps.v.outputs.ver }}" --json body -q '.body')
+          if [ -z "$(echo "$BODY" | tr -d '[:space:]')" ]; then
+            gh release edit "v${{ steps.v.outputs.ver }}" --notes-file note-release.md
+            echo "Note aggiunte alla Release esistente."
+          else
+            echo "La Release ha già una descrizione: non la tocco."
+          fi
 
       - name: Crea la Release
         if: steps.c.outputs.skip == 'no'
