@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.4.3.apk"><img alt="Scarica / Download 0.4.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.4.4.apk"><img alt="Scarica / Download 0.4.4" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.4-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -64,6 +64,8 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
 - **Retro**: emulatore **NES** con le tue ROM, prese dalla memoria interna o da una chiavetta USB.
 - **Info**: versione, WebView, pad collegati, invio dei log, prova dei comandi al volante e crediti di ogni gioco.
 - **Pad**: l'app legge i pad da Android e li passa ai giochi, così funzionano anche i pad generici.
+  I pad **USB** (anche senza fili con ricevitore USB) funzionano subito; i pad **Bluetooth** si collegano da
+  **Info → Collega pad Bluetooth**, perché le impostazioni dell'auto mostrano solo i telefoni.
   Con un solo pad, nei giochi a due l'avversario è il computer.
 - **Uscita da un gioco**: tasto **Home** del pad, oppure **Select + Start** insieme, oppure il tasto indietro dell'auto.
 - **Tema giorno/notte** con la stessa palette di [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
@@ -118,7 +120,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.4.3.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.4.4.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -129,7 +131,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.4.3.apk
+adb install -r -f MG4Games-0.4.4.apk
 ```
 
 ### Aggiornamenti
@@ -163,6 +165,10 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.4.4
+- **Collega pad Bluetooth** (in Info): cerca, associa e collega il pad direttamente dall'app, anche se le impostazioni
+  dell'auto mostrano solo i telefoni. Serve che il sistema dell'auto abbia il profilo per i pad (HID): la schermata lo dice.
 
 #### 0.4.3
 - **Registrazione dell'auto** sul servizio dei giochi, senza chiavi dentro l'app; scritta "Registrazione auto" in Info.
@@ -212,6 +218,8 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
 - **Retro**: **NES** emulator with your own ROMs, from internal storage or a USB stick.
 - **Info**: version, WebView, connected pads, log upload, steering wheel test and credits for every game.
 - **Gamepads**: the app reads pads through Android and hands them to the games, so generic pads work too.
+  **USB** pads (including wireless ones with a USB receiver) work straight away; **Bluetooth** pads are paired from
+  **Info → Collega pad Bluetooth**, since the car's settings only show phones.
   With a single pad, two-player games put you against the computer.
 - **Leaving a game**: pad **Home** button, or **Select + Start** together, or the car's back button.
 - **Day/night theme** with the same palette as [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
@@ -266,7 +274,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.4.3.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.4.4.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -277,7 +285,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.4.3.apk
+adb install -r -f MG4Games-0.4.4.apk
 ```
 
 ### Updates
@@ -311,6 +319,10 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.4.4
+- **Pair a Bluetooth pad** (in Info): searches, pairs and connects the pad straight from the app, even though the car's
+  settings only show phones. The car's system needs the pad (HID) profile: the screen tells you.
 
 #### 0.4.3
 - **Car registration** on the games service, with no keys inside the app; "Registrazione auto" line in Info.

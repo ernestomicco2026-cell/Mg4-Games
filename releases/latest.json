@@ -1,6 +1,6 @@
 {
-  "version": "0.4.3",
-  "apk": "releases/MG4Games-0.4.3.apk",
-  "size": 3060371,
-  "notes": "Log automatici, schermata Info, sette giochi liberi nel catalogo, emulatore NES con le tue ROM, comandi al volante, registrazione dell'auto senza chiavi nell'app."
+  "version": "0.4.4",
+  "apk": "releases/MG4Games-0.4.4.apk",
+  "size": 3084507,
+  "notes": "Collega pad Bluetooth dall'app (Info), anche se le impostazioni dell'auto mostrano solo i telefoni."
 }
