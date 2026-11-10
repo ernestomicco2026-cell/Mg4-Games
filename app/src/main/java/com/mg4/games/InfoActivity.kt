@@ -83,6 +83,9 @@ class InfoActivity : Activity() {
             ui.postDelayed({ refresh() }, 4000)
             refresh()
         }
+        button("Collega pad Bluetooth", "Anche se l'auto non lo permette") {
+            startActivity(android.content.Intent(this, BtPadActivity::class.java))
+        }
         button("Comandi al volante", "Usa il joystick del volante") {
             toggleWheel()
         }
