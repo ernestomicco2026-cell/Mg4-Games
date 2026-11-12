@@ -1,6 +1,6 @@
 {
-  "version": "0.4.4",
-  "apk": "releases/MG4Games-0.4.4.apk",
-  "size": 3084507,
-  "notes": "Collega pad Bluetooth dall'app (Info), anche se le impostazioni dell'auto mostrano solo i telefoni."
+  "version": "0.4.5",
+  "apk": "releases/MG4Games-0.4.5.apk",
+  "size": 3105143,
+  "notes": "Attiva profilo pad: accende nel Bluetooth dell'auto il supporto per i pad (sperimentale, reversibile)."
 }
