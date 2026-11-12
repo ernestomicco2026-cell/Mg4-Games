@@ -1,6 +1,6 @@
 {
-  "version": "0.4.5",
-  "apk": "releases/MG4Games-0.4.5.apk",
+  "version": "0.4.6",
+  "apk": "releases/MG4Games-0.4.6.apk",
   "size": 3105143,
-  "notes": "Attiva profilo pad: accende nel Bluetooth dell'auto il supporto per i pad (sperimentale, reversibile)."
+  "notes": "Attiva profilo pad: corretta l'installazione del pacchetto che il sistema dell'auto rifiutava."
 }

@@ -112,12 +112,22 @@ object SystemHid {
     private fun install(c: Context, done: (Boolean, String) -> Unit) {
         try {
             val pi = c.packageManager.packageInstaller
+            val apk = c.assets.open("sistema/bthid-overlay.apk").use { it.readBytes() }
+            val size = apk.size.toLong()
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
+            params.setAppPackageName(OVERLAY_PKG)
+            params.setSize(size)
+            // Il firmware MG rifiuta le app non di sistema sull'archivio "automatico" ("Not allowed to install
+            // non-system apps on internal storage"): memoria interna esplicita, come fa lo Store.
+            params.setInstallLocation(android.content.pm.PackageInfo.INSTALL_LOCATION_INTERNAL_ONLY)
+            // come "adb install -r": INSTALL_REPLACE_EXISTING (0x2) + INSTALL_INTERNAL (0x10)
+            try {
+                val f = PackageInstaller.SessionParams::class.java.getField("installFlags")
+                f.setInt(params, f.getInt(params) or 0x2 or 0x10)
+            } catch (e: Throwable) { Diag.event("bthid: installFlags non impostabili (${e.javaClass.simpleName})") }
             val id = pi.createSession(params)
             pi.openSession(id).use { s ->
-                c.assets.open("sistema/bthid-overlay.apk").use { input ->
-                    s.openWrite("bthid-overlay.apk", 0, -1).use { out -> input.copyTo(out); s.fsync(out) }
-                }
+                s.openWrite("base.apk", 0, size).use { out -> out.write(apk); s.fsync(out) }
                 val receiver = object : BroadcastReceiver() {
                     override fun onReceive(ctx: Context, i: Intent) {
                         val status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)

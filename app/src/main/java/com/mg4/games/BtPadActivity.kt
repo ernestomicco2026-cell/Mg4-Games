@@ -53,6 +53,7 @@ class BtPadActivity : Activity() {
     private val rows = mutableListOf<Pair<View, BluetoothDevice>>()
     private var scanning = false
     private var status = ""
+    private var sysMsg = ""
     private var focusAddr: String? = null
     private lateinit var theme: Theme
 
@@ -338,7 +339,8 @@ class BtPadActivity : Activity() {
         val sys = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
         sys.addView(TextView(this).apply {
             text = "Profilo pad del sistema: overlay ${SystemHid.overlayState(this@BtPadActivity)}" +
-                " · servizio " + if (SystemHid.hidServiceEnabled(this@BtPadActivity)) "abilitato" else "di fabbrica"
+                " · servizio " + if (SystemHid.hidServiceEnabled(this@BtPadActivity)) "abilitato" else "di fabbrica" +
+                (if (sysMsg.isEmpty()) "" else "\n" + sysMsg)
             setTextColor(theme.textDim); textSize = 16f
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         fun chip(label: String, action: () -> Unit) {
@@ -439,6 +441,7 @@ class BtPadActivity : Activity() {
         status = "Attivo il profilo pad…"; build()
         SystemHid.enable(this) { ok, msg ->
             ui.post {
+                sysMsg = msg + (if (ok) "" else " (non attivato)")
                 status = msg + if (ok) " Premi \"Riavvia infotainment\" o spegni e riaccendi l'auto." else ""
                 build()
             }
@@ -449,7 +452,7 @@ class BtPadActivity : Activity() {
         "Ripristinare il Bluetooth?",
         "Spegne il profilo pad e rimuove il pacchetto installato da MG4 Games. Dopo il riavvio il Bluetooth torna come di fabbrica.",
         "Ripristina"
-    ) { status = SystemHid.restore(this); build() }
+    ) { status = SystemHid.restore(this); sysMsg = status; build() }
 
     private fun confirmReboot() = dialog(
         "Riavviare l'infotainment?",
