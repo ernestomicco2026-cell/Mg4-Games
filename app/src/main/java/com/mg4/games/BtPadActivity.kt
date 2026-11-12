@@ -334,6 +334,29 @@ class BtPadActivity : Activity() {
             setTextColor(theme.textDim); textSize = 17f
             setPadding(0, dp(8), 0, dp(10))
         })
+        // Profilo pad spento nel sistema dell'auto: si può accendere (sperimentale, reversibile)
+        val sys = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
+        sys.addView(TextView(this).apply {
+            text = "Profilo pad del sistema: overlay ${SystemHid.overlayState(this@BtPadActivity)}" +
+                " · servizio " + if (SystemHid.hidServiceEnabled(this@BtPadActivity)) "abilitato" else "di fabbrica"
+            setTextColor(theme.textDim); textSize = 16f
+        }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        fun chip(label: String, action: () -> Unit) {
+            sys.addView(TextView(this).apply {
+                text = label
+                setTextColor(theme.text); textSize = 17f; typeface = Typeface.DEFAULT_BOLD
+                setPadding(dp(16), dp(10), dp(16), dp(10))
+                isFocusable = true; isClickable = true
+                background = GradientDrawable().apply { cornerRadius = dp(12).toFloat(); setColor(theme.panel) }
+                setOnFocusChangeListener { v, f -> (v.background as GradientDrawable).setColor(if (f) theme.glow else theme.panel) }
+                setOnClickListener { action() }
+            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(10) })
+        }
+        chip("Attiva profilo pad") { confirmEnable() }
+        chip("Ripristina") { confirmRestore() }
+        chip("Riavvia infotainment") { confirmReboot() }
+        root.addView(sys, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })
+
         val scroll = ScrollView(this).apply { isFocusable = false }
         val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         scroll.addView(list)
@@ -393,6 +416,47 @@ class BtPadActivity : Activity() {
         box.layoutParams = lp
         rows.add(box to d)
         return box
+    }
+
+    // ---------------- profilo pad di sistema (sperimentale) ----------------
+
+    private fun dialog(title: String, msg: String, ok: String, action: () -> Unit) {
+        android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(title).setMessage(msg)
+            .setPositiveButton(ok) { _, _ -> action() }
+            .setNegativeButton("Annulla", null)
+            .show()
+    }
+
+    private fun confirmEnable() = dialog(
+        "Attivare il profilo pad?",
+        "Il Bluetooth dell'auto ha già il supporto per pad e tastiere, ma è spento dal produttore. " +
+            "MG4 Games installa un piccolo pacchetto che lo accende. Poi serve riavviare l'infotainment.\n\n" +
+            "È sperimentale: se il Bluetooth del telefono, CarPlay o Android Auto si comportano in modo strano, " +
+            "torna qui e premi Ripristina, poi riavvia. Usare solo ad auto ferma.",
+        "Attiva"
+    ) {
+        status = "Attivo il profilo pad…"; build()
+        SystemHid.enable(this) { ok, msg ->
+            ui.post {
+                status = msg + if (ok) " Premi \"Riavvia infotainment\" o spegni e riaccendi l'auto." else ""
+                build()
+            }
+        }
+    }
+
+    private fun confirmRestore() = dialog(
+        "Ripristinare il Bluetooth?",
+        "Spegne il profilo pad e rimuove il pacchetto installato da MG4 Games. Dopo il riavvio il Bluetooth torna come di fabbrica.",
+        "Ripristina"
+    ) { status = SystemHid.restore(this); build() }
+
+    private fun confirmReboot() = dialog(
+        "Riavviare l'infotainment?",
+        "Lo schermo si spegne e si riaccende in circa un minuto. Fallo solo ad auto ferma.",
+        "Riavvia"
+    ) {
+        if (!SystemHid.reboot(this)) { status = "Riavvio non permesso: spegni l'auto, chiudila, aspetta qualche minuto e riaccendila."; build() }
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
