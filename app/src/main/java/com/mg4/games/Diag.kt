@@ -85,6 +85,7 @@ object Diag {
         crashFile(ctx).takeIf { it.isFile }?.let {
             sb.append("\n===== ULTIMO CRASH =====\n").append(it.readText().take(20000)).append('\n')
         }
+        sb.append("\n===== BLUETOOTH DEL SISTEMA =====\n").append(btLogcat())
         sb.append("\n===== LOGCAT DELL'APP =====\n").append(logcat())
         return sb.toString()
     }
@@ -110,6 +111,20 @@ object Diag {
             }
             previous?.uncaughtException(t, e)
         }
+    }
+
+    private val btRegex = Regex("(?i)(bt_|btif|bta_|btm|smp|l2c|sdp|hid|bond|pair|bluetooth|nfore|gap)")
+
+    /** Messaggi del Bluetooth dell'auto (serve READ_LOGS, concesso dalla chiave delle app MG4). */
+    private fun btLogcat(): String = try {
+        val p = ProcessBuilder("logcat", "-d", "-t", "6000", "-v", "time", "-b", "main,system")
+            .redirectErrorStream(true).start()
+        val lines = p.inputStream.bufferedReader().use { it.readLines() }
+        p.waitFor()
+        val bt = lines.filter { btRegex.containsMatchIn(it) && !it.contains("com.mg4.games") }.takeLast(500)
+        if (bt.isEmpty()) "nessuna riga (permesso READ_LOGS mancante?)\n" else bt.joinToString("\n").takeLast(80_000) + "\n"
+    } catch (e: Exception) {
+        "non disponibile: ${e.message}\n"
     }
 
     /** Ultime righe di logcat di questo processo (le app vedono solo le proprie). */

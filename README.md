@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.4.6.apk"><img alt="Scarica / Download 0.4.6" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.6-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.4.7.apk"><img alt="Scarica / Download 0.4.7" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.7-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -120,7 +120,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.4.6.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.4.7.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -131,7 +131,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.4.6.apk
+adb install -r -f MG4Games-0.4.7.apk
 ```
 
 ### Aggiornamenti
@@ -165,6 +165,9 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.4.7
+- **Collega pad Bluetooth**: associazione solo su Bluetooth classico dopo aver fermato la ricerca; se l'auto la rifiuta, l'app prova a collegare direttamente il pad. Il log riporta il motivo dell'errore e i messaggi del Bluetooth dell'auto.
 
 #### 0.4.6
 - **Attiva profilo pad**: corretta l'installazione del pacchetto, che il sistema dell'auto rifiutava ("Not allowed to install non-system apps on internal storage"). L'esito resta scritto nella schermata.
@@ -282,7 +285,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.4.6.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.4.7.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -293,7 +296,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.4.6.apk
+adb install -r -f MG4Games-0.4.7.apk
 ```
 
 ### Updates
@@ -327,6 +330,9 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.4.7
+- **Connect Bluetooth pad**: pairing over classic Bluetooth only, after the scan has stopped; if the car rejects it, the app tries to connect the pad directly. The log records the failure reason and the car's Bluetooth messages.
 
 #### 0.4.6
 - **Enable pad profile**: fixed the package install, which the car system rejected ("Not allowed to install non-system apps on internal storage"). The result now stays on screen.
