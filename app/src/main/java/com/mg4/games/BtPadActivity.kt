@@ -63,6 +63,7 @@ class BtPadActivity : Activity() {
         super.onCreate(savedInstanceState)
         theme = Theme.of(this)
         Diag.event("bt pad: schermata aperta")
+        BtLogCapture.start()
         val f = IntentFilter().apply {
             addAction(BluetoothDevice.ACTION_FOUND)
             addAction(BluetoothDevice.ACTION_NAME_CHANGED)
