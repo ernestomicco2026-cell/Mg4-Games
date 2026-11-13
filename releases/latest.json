@@ -1,6 +1,6 @@
 {
-  "version": "0.4.11",
-  "apk": "releases/MG4Games-0.4.11.apk",
-  "size": 3120348,
-  "notes": "Collega pad Bluetooth: collegamento dopo l'associazione corretto (modalità Switch), crash e riavvii nei log."
+  "version": "0.4.12",
+  "apk": "releases/MG4Games-0.4.12.apk",
+  "size": 3121336,
+  "notes": "Log: crash e riavvii recenti dell'infotainment in ogni invio."
 }

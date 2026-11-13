@@ -136,7 +136,7 @@ object Diag {
         p.waitFor()
         // solo le voci che contano: crash del sistema, dei servizi, del kernel e riavvii
         val keep = Regex("(SYSTEM_|system_server|system_app_crash|system_app_native_crash|data_app_native_crash|SYSTEM_TOMBSTONE|kernel|watchdog|BOOT)")
-        val blocks = out.split(Regex("\n(?=={20,}|\d{4}-\d\d-\d\d \d\d:\d\d:\d\d )"))
+        val blocks = out.split(Regex("""\n(?=={20,}|\d{4}-\d\d-\d\d \d\d:\d\d:\d\d )"""))
         val sel = blocks.filter { keep.containsMatchIn(it.lineSequence().take(3).joinToString(" ")) }
         (if (sel.isEmpty()) out.takeLast(20_000) else sel.joinToString("\n").takeLast(120_000)) + "\n"
     } catch (e: Exception) {
