@@ -42,7 +42,11 @@ class BtPadActivity : Activity() {
         private const val SCAN_MS = 25_000L
         private val PAD_WORDS = listOf("pad", "controller", "gamepad", "joy", "xbox", "8bitdo", "dualshock", "dualsense",
             "wireless controller", "gamesir", "ipega", "flydigi", "shanwan", "stadia", "nimbus", "moga")
+        /** Solo la schermata aperta per ultima risponde agli eventi (prima ne restavano due aperte insieme). */
+        @Volatile private var current: BtPadActivity? = null
     }
+
+    private var hidTries = 0
 
     private val ui = Handler(Looper.getMainLooper())
     private val adapter: BluetoothAdapter? = BluetoothAdapter.getDefaultAdapter()
@@ -63,6 +67,8 @@ class BtPadActivity : Activity() {
         super.onCreate(savedInstanceState)
         theme = Theme.of(this)
         Diag.event("bt pad: schermata aperta")
+        current?.let { if (it !== this) it.finish() }
+        current = this
         BtLogCapture.start()
         BtConfigProbe.collect()
         val f = IntentFilter().apply {
@@ -97,6 +103,7 @@ class BtPadActivity : Activity() {
         try { unregisterReceiver(receiver) } catch (e: Exception) {}
         stopScan()
         hid?.let { adapter?.closeProfileProxy(HID_HOST, it) }
+        if (current === this) current = null
         Diag.event("bt pad: schermata chiusa")
         LogUploader.requestNow(force = true)
         super.onDestroy()
@@ -259,6 +266,7 @@ class BtPadActivity : Activity() {
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
+            if (current !== this@BtPadActivity) return
             @Suppress("DEPRECATION")
             val d: BluetoothDevice? = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
             when (i.action) {
@@ -272,8 +280,12 @@ class BtPadActivity : Activity() {
                     Diag.event("bt pad: stato associazione ${nameOf(it)} = ${bondName(s)}" +
                         if (s == BluetoothDevice.BOND_NONE && reason >= 0) " (motivo $reason: ${reasonName(reason)})" else "")
                     if (s == BluetoothDevice.BOND_BONDED) {
-                        status = "${nameOf(it)} associato. Collego…"
-                        hidConnect(it)
+                        // aspettare che l'auto finisca di leggere i servizi del pad: collegarsi subito
+                        // fa fallire la lettura del profilo pad (log 0.4.10, errore SDP 7)
+                        status = "${nameOf(it)} associato. Collego tra qualche secondo…"
+                        hidTries = 0
+                        val dev = it
+                        ui.postDelayed({ hidConnect(dev); build() }, 4000)
                     } else if (s == BluetoothDevice.BOND_NONE && it.address == focusAddr) {
                         if (!hidFallbackDone) {
                             // secondo tentativo, sempre in Bluetooth classico, dopo una pausa
@@ -293,6 +305,12 @@ class BtPadActivity : Activity() {
                     if (s == BluetoothProfile.STATE_CONNECTED) {
                         status = "${nameOf(it)} collegato! Premi un tasto del pad: in basso nella home deve comparire il suo nome."
                         Diag.put("bt.pad", "collegato: ${nameOf(it)}")
+                    } else if (s == BluetoothProfile.STATE_DISCONNECTED && it.address == focusAddr &&
+                        it.bondState == BluetoothDevice.BOND_BONDED && hidTries < 2) {
+                        hidTries++
+                        status = "Collegamento di ${nameOf(it)} non riuscito, riprovo ($hidTries)…"
+                        val dev = it
+                        ui.postDelayed({ hidConnect(dev); build() }, 3000)
                     }
                     build()
                 }

@@ -32,7 +32,11 @@ object BtConfigProbe {
                 sb.append("--- opzioni in $lib ---\n").append(strings(f)).append('\n')
                 break
             }
-            sb.append("--- dumpsys bluetooth_manager ---\n").append(run("dumpsys", "bluetooth_manager").lines().take(400).joinToString("\n")).append('\n')
+            // riavvii e crash recenti (restano dopo un riavvio dell'infotainment)
+            sb.append("--- crash e riavvii recenti (dropbox) ---\n").append(
+                run("dumpsys", "dropbox", "--print").lines()
+                    .filter { it.isNotBlank() }.joinToString("\n").takeLast(60_000)).append('\n')
+                        sb.append("--- dumpsys bluetooth_manager ---\n").append(run("dumpsys", "bluetooth_manager").lines().take(400).joinToString("\n")).append('\n')
             text = sb.toString().take(150_000)
         }, "bt-config").apply { isDaemon = true; start() }
     }

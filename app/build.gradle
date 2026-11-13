@@ -11,8 +11,8 @@ android {
         applicationId 'com.mg4.games'
         minSdk 28
         targetSdk 34
-        versionCode 15
-        versionName '0.4.10'
+        versionCode 16
+        versionName '0.4.11'
 
         // Token del repository privato dei log (stesso del launcher): tools/log-token.txt, escluso da git.
         def logFile = rootProject.file('tools/log-token.txt')
