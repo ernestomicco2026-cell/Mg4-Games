@@ -22,7 +22,7 @@ object BtConfigProbe {
                 sb.append("--- $dir ---\n")
                 files.forEach { f ->
                     sb.append("· ${f.name} (${f.length()} byte)\n")
-                    if (f.isFile && f.canRead() && f.length() < 20_000 && Regex("(?i)\\.(conf|txt|xml|ini|cfg)$").containsMatchIn(f.name))
+                    if (f.isFile && f.canRead() && f.length() < 20_000 && Regex("(?i)\\.(conf|txt|xml|ini|cfg|properties)$").containsMatchIn(f.name))
                         sb.append(f.readText().lines().filter { it.isNotBlank() && !it.trimStart().startsWith("#") }.joinToString("\n")).append('\n')
                 }
             }

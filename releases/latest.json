@@ -1,6 +1,6 @@
 {
-  "version": "0.4.9",
-  "apk": "releases/MG4Games-0.4.9.apk",
-  "size": 3118396,
-  "notes": "Collega pad Bluetooth: solo Bluetooth classico, secondo tentativo automatico, configurazione del Bluetooth dell'auto nei log."
+  "version": "0.4.10",
+  "apk": "releases/MG4Games-0.4.10.apk",
+  "size": 3118465,
+  "notes": "Collega pad Bluetooth: scritte più grandi e messaggio chiaro se l'auto rifiuta il pad."
 }

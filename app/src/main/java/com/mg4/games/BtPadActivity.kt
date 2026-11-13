@@ -282,7 +282,7 @@ class BtPadActivity : Activity() {
                             val dev = it
                             ui.postDelayed({ bond(dev) }, 2500)
                         } else {
-                            status = "Associazione di ${nameOf(it)} non riuscita (motivo $reason). Rimetti il pad in associazione e premi A."
+                            status = "L'auto rifiuta ${nameOf(it)} in questa modalità. Spegni il pad e riaccendilo in modalità Android o PC, poi riprova. In alternativa usa un pad USB."
                         }
                     }
                     build()
@@ -366,7 +366,7 @@ class BtPadActivity : Activity() {
             text = "Profilo pad (HID) nel sistema dell'auto: $hidState" +
                 (if (hidState == "assente" || hidState == "non risponde") "  ·  senza questo profilo nessuna app può collegare pad Bluetooth: usa un pad USB o con ricevitore USB." else "") +
                 "\n" + status + (if (scanning) "  (ricerca in corso)" else "")
-            setTextColor(theme.textDim); textSize = 17f
+            setTextColor(theme.text); textSize = 22f
             setPadding(0, dp(8), 0, dp(10))
         })
         // Profilo pad spento nel sistema dell'auto: si può accendere (sperimentale, reversibile)
@@ -375,7 +375,7 @@ class BtPadActivity : Activity() {
             text = "Profilo pad del sistema: overlay ${SystemHid.overlayState(this@BtPadActivity)}" +
                 " · servizio " + if (SystemHid.hidServiceEnabled(this@BtPadActivity)) "abilitato" else "di fabbrica" +
                 (if (sysMsg.isEmpty()) "" else "\n" + sysMsg)
-            setTextColor(theme.textDim); textSize = 16f
+            setTextColor(theme.textDim); textSize = 19f
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         fun chip(label: String, action: () -> Unit) {
             sys.addView(TextView(this).apply {
