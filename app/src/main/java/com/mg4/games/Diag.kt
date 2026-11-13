@@ -85,6 +85,7 @@ object Diag {
         crashFile(ctx).takeIf { it.isFile }?.let {
             sb.append("\n===== ULTIMO CRASH =====\n").append(it.readText().take(20000)).append('\n')
         }
+        sb.append("\n===== CRASH E RIAVVII RECENTI =====\n").append(crashes())
         BtConfigProbe.dump().takeIf { it.isNotEmpty() }?.let { sb.append("\n===== CONFIGURAZIONE BLUETOOTH DELL'AUTO =====\n").append(it) }
         sb.append("\n===== BLUETOOTH DEL SISTEMA =====\n").append(if (BtLogCapture.isEmpty()) btLogcat() else BtLogCapture.dump())
         sb.append("\n===== LOGCAT DELL'APP =====\n").append(logcat())
@@ -124,6 +125,20 @@ object Diag {
         p.waitFor()
         val bt = lines.filter { btRegex.containsMatchIn(it) && !it.contains("com.mg4.games") }.takeLast(500)
         if (bt.isEmpty()) "nessuna riga (permesso READ_LOGS mancante?)\n" else bt.joinToString("\n").takeLast(80_000) + "\n"
+    } catch (e: Exception) {
+        "non disponibile: ${e.message}\n"
+    }
+
+    /** Crash e riavvii registrati da Android (restano anche dopo un riavvio dell'infotainment). Serve DUMP. */
+    private fun crashes(): String = try {
+        val p = ProcessBuilder("dumpsys", "dropbox", "--print").redirectErrorStream(true).start()
+        val out = p.inputStream.bufferedReader().use { it.readText() }
+        p.waitFor()
+        // solo le voci che contano: crash del sistema, dei servizi, del kernel e riavvii
+        val keep = Regex("(SYSTEM_|system_server|system_app_crash|system_app_native_crash|data_app_native_crash|SYSTEM_TOMBSTONE|kernel|watchdog|BOOT)")
+        val blocks = out.split(Regex("\n(?=={20,}|\d{4}-\d\d-\d\d \d\d:\d\d:\d\d )"))
+        val sel = blocks.filter { keep.containsMatchIn(it.lineSequence().take(3).joinToString(" ")) }
+        (if (sel.isEmpty()) out.takeLast(20_000) else sel.joinToString("\n").takeLast(120_000)) + "\n"
     } catch (e: Exception) {
         "non disponibile: ${e.message}\n"
     }
