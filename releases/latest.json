@@ -1,6 +1,6 @@
 {
-  "version": "0.4.8",
-  "apk": "releases/MG4Games-0.4.8.apk",
-  "size": 3114337,
-  "notes": "Collega pad Bluetooth: registrazione completa dei messaggi del Bluetooth dell'auto durante la prova."
+  "version": "0.4.9",
+  "apk": "releases/MG4Games-0.4.9.apk",
+  "size": 3118396,
+  "notes": "Collega pad Bluetooth: solo Bluetooth classico, secondo tentativo automatico, configurazione del Bluetooth dell'auto nei log."
 }

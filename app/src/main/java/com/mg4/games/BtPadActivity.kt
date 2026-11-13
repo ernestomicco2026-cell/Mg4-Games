@@ -64,6 +64,7 @@ class BtPadActivity : Activity() {
         theme = Theme.of(this)
         Diag.event("bt pad: schermata aperta")
         BtLogCapture.start()
+        BtConfigProbe.collect()
         val f = IntentFilter().apply {
             addAction(BluetoothDevice.ACTION_FOUND)
             addAction(BluetoothDevice.ACTION_NAME_CHANGED)
@@ -185,7 +186,8 @@ class BtPadActivity : Activity() {
         scanning = true
         status = "Metti il pad in modalità associazione (di solito tieni premuti Home e Share, o il tasto di accoppiamento)…"
         val classic = try { a.startDiscovery() } catch (e: Exception) { Diag.error("bt pad", "startDiscovery: $e"); false }
-        try { a.bluetoothLeScanner?.startScan(leCallback) } catch (e: Exception) { Diag.error("bt pad", "BLE: $e") }
+        // niente ricerca BLE: i pad usano il Bluetooth classico, e se l'auto vede il pad anche in BLE
+        // poi prova ad associarlo in BLE, cosa che il suo Bluetooth rifiuta (log 0.4.8)
         Diag.event("bt pad: ricerca avviata (classico: $classic)")
         ui.postDelayed({ stopScan(); status = if (found.isEmpty()) "Nessun dispositivo trovato. Premi X per riprovare." else "Ricerca finita. Scegli il pad e premi A."; build() }, SCAN_MS)
         build()
@@ -240,11 +242,7 @@ class BtPadActivity : Activity() {
             try { d.createBond() } catch (x: Exception) { Diag.error("bt pad", "createBond: $x"); false }
         }
         Diag.event("bt pad: associazione richiesta per ${nameOf(d)} (classico) → $ok")
-        if (!ok) {
-            status = "L'auto non ha accettato l'associazione di ${nameOf(d)}. Provo a collegarlo direttamente…"
-            hidFallbackDone = true
-            hidConnect(d)
-        }
+        if (!ok) status = "L'auto non ha accettato l'associazione di ${nameOf(d)}."
         build()
     }
 
@@ -278,11 +276,11 @@ class BtPadActivity : Activity() {
                         hidConnect(it)
                     } else if (s == BluetoothDevice.BOND_NONE && it.address == focusAddr) {
                         if (!hidFallbackDone) {
-                            // secondo tentativo: chiedere direttamente il collegamento del profilo pad, che associa da sé
+                            // secondo tentativo, sempre in Bluetooth classico, dopo una pausa
                             hidFallbackDone = true
-                            status = "Associazione di ${nameOf(it)} rifiutata. Provo a collegarlo direttamente…"
+                            status = "Associazione di ${nameOf(it)} rifiutata. Riprovo…"
                             val dev = it
-                            ui.postDelayed({ hidConnect(dev); build() }, 1000)
+                            ui.postDelayed({ bond(dev) }, 2500)
                         } else {
                             status = "Associazione di ${nameOf(it)} non riuscita (motivo $reason). Rimetti il pad in associazione e premi A."
                         }

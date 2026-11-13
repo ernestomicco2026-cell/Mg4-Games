@@ -85,6 +85,7 @@ object Diag {
         crashFile(ctx).takeIf { it.isFile }?.let {
             sb.append("\n===== ULTIMO CRASH =====\n").append(it.readText().take(20000)).append('\n')
         }
+        BtConfigProbe.dump().takeIf { it.isNotEmpty() }?.let { sb.append("\n===== CONFIGURAZIONE BLUETOOTH DELL'AUTO =====\n").append(it) }
         sb.append("\n===== BLUETOOTH DEL SISTEMA =====\n").append(if (BtLogCapture.isEmpty()) btLogcat() else BtLogCapture.dump())
         sb.append("\n===== LOGCAT DELL'APP =====\n").append(logcat())
         return sb.toString()

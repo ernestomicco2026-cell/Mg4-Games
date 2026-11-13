@@ -30,7 +30,7 @@ object LogUploader {
     private const val PERIOD_MS = 30 * 60_000L
     private const val MIN_GAP_MS = 2 * 60_000L
     private const val MAX_QUEUE = 20
-    private const val MAX_BYTES = 400_000
+    private const val MAX_BYTES = 700_000
 
     @Volatile var status: String = ""
         private set
