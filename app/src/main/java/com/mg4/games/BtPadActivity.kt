@@ -475,11 +475,10 @@ class BtPadActivity : Activity() {
     // ---------------- profilo pad di sistema (sperimentale) ----------------
 
     private fun dialog(title: String, msg: String, ok: String, action: () -> Unit) {
-        android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        Immersive.show(android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(title).setMessage(msg)
             .setPositiveButton(ok) { _, _ -> action() }
-            .setNegativeButton("Annulla", null)
-            .show()
+            .setNegativeButton("Annulla", null))
     }
 
     private fun confirmEnable() = dialog(

@@ -190,7 +190,7 @@ class CatalogActivity : Activity() {
 
     private fun askRemove(e: CatalogEntry) {
         if (busyId != null || Installer.installedVersion(this, e.id) == null) return
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        Immersive.show(AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle("Rimuovere ${e.name}?")
             .setMessage("Si potrà scaricare di nuovo quando vuoi.")
             .setPositiveButton("Rimuovi") { _, _ ->
@@ -198,8 +198,7 @@ class CatalogActivity : Activity() {
                 message = "${e.name} rimosso"
                 build()
             }
-            .setNegativeButton("Annulla", null)
-            .show()
+            .setNegativeButton("Annulla", null))
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {

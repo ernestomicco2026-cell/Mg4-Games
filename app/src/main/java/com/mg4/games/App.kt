@@ -8,11 +8,11 @@ class App : Application() {
         super.onCreate()
         Diag.init(this)
         LogUploader.start(this)
-        // i comandi al volante vanno alla schermata di MG4 Games in primo piano, e a nessun'altra
+        // tutto schermo in ogni schermata; i comandi al volante vanno alla schermata di MG4 Games in primo piano, e a nessun'altra
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
-            override fun onActivityResumed(a: android.app.Activity) { WheelKeys.current = a }
+            override fun onActivityResumed(a: android.app.Activity) { WheelKeys.current = a; Immersive.apply(a.window) }
             override fun onActivityPaused(a: android.app.Activity) { if (WheelKeys.current === a) WheelKeys.current = null }
-            override fun onActivityCreated(a: android.app.Activity, b: android.os.Bundle?) {}
+            override fun onActivityCreated(a: android.app.Activity, b: android.os.Bundle?) { Immersive.attach(a) }
             override fun onActivityStarted(a: android.app.Activity) {}
             override fun onActivityStopped(a: android.app.Activity) {}
             override fun onActivitySaveInstanceState(a: android.app.Activity, b: android.os.Bundle) {}

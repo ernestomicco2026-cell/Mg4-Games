@@ -1,6 +1,6 @@
 {
-  "version": "0.4.12",
-  "apk": "releases/MG4Games-0.4.12.apk",
-  "size": 3121336,
-  "notes": "Log: crash e riavvii recenti dell'infotainment in ogni invio."
+  "version": "0.4.13",
+  "apk": "releases/MG4Games-0.4.13.apk",
+  "size": 3124043,
+  "notes": "Tutto schermo in ogni schermata, anche nei menu e nelle finestre di conferma."
 }

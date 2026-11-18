@@ -213,12 +213,11 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         if (exitAsked) return
         exitAsked = true
         callJs("window.mg4OnPause && mg4OnPause()")
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        Immersive.show(AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle("Uscire dal gioco?")
             .setPositiveButton("Esci") { _, _ -> finish() }
             .setNegativeButton("Continua", null)
-            .setOnDismissListener { exitAsked = false; hideBars(); callJs("window.mg4OnResume && mg4OnResume()") }
-            .show()
+            .setOnDismissListener { exitAsked = false; hideBars(); callJs("window.mg4OnResume && mg4OnResume()") })
     }
 
     private fun callJs(code: String) {
