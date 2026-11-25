@@ -154,11 +154,18 @@ object Diag {
         val p = ProcessBuilder("dumpsys", "dropbox", "--print").redirectErrorStream(true).start()
         val out = p.inputStream.bufferedReader().use { it.readText() }
         p.waitFor()
-        // solo le voci che contano: crash del sistema, dei servizi, del kernel e riavvii
-        val keep = Regex("(SYSTEM_|system_server|system_app_crash|system_app_native_crash|data_app_native_crash|SYSTEM_TOMBSTONE|kernel|watchdog|BOOT)")
-        val blocks = out.split(Regex("""\n(?=={20,}|\d{4}-\d\d-\d\d \d\d:\d\d:\d\d )"""))
-        val sel = blocks.filter { keep.containsMatchIn(it.lineSequence().take(3).joinToString(" ")) }
-        (if (sel.isEmpty()) out.takeLast(20_000) else sel.joinToString("\n").takeLast(120_000)) + "\n"
+        val head = Regex("""^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d (\S+)""")
+        val blocks = out.split(Regex("""\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d \S+ \()"""))
+            .filter { head.containsMatchIn(it) }
+        // 1) elenco di tutte le voci (solo data e tipo), per vedere quando e come si è riavviato
+        val idx = blocks.joinToString("\n") { it.lineSequence().first().take(120) }.takeLast(15_000)
+        // 2) testo completo solo di riavvii, crash del sistema e del kernel (senza gli avvisi "wtf" che riempiono tutto)
+        val important = Regex("^(SYSTEM_BOOT|SYSTEM_RESTART|SYSTEM_LAST_KMSG|SYSTEM_TOMBSTONE|SYSTEM_RECOVERY_LOG|" +
+            "system_server_crash|system_server_native_crash|system_server_watchdog|system_server_anr|" +
+            "system_app_native_crash|data_app_native_crash|SYSTEM_FSCK|kernel\\S*|.*panic.*)$")
+        val full = blocks.filter { b -> head.find(b)?.groupValues?.get(1)?.let { important.matches(it) } == true }
+            .joinToString("\n") { it.take(40_000) }.takeLast(200_000)
+        "--- elenco voci ---\n$idx\n--- dettagli di riavvii e crash del sistema ---\n" + (if (full.isEmpty()) "nessuno\n" else full + "\n")
     } catch (e: Exception) {
         "non disponibile: ${e.message}\n"
     }

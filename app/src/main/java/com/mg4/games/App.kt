@@ -8,6 +8,7 @@ class App : Application() {
         super.onCreate()
         Diag.init(this)
         LogUploader.start(this)
+        PadTestFlag.afterBoot(this)
         // tutto schermo in ogni schermata; i comandi al volante vanno alla schermata di MG4 Games in primo piano, e a nessun'altra
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityResumed(a: android.app.Activity) { WheelKeys.current = a; Immersive.apply(a.window) }

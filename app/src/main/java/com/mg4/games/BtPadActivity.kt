@@ -152,6 +152,7 @@ class BtPadActivity : Activity() {
     }
 
     private fun hidConnect(d: BluetoothDevice) {
+        PadTestFlag.mark(this)
         val p = hid
         if (p == null) {
             Diag.event("bt pad: collegamento HID impossibile, profilo assente (${nameOf(d)})")

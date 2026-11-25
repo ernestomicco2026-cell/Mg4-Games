@@ -1,6 +1,6 @@
 {
-  "version": "0.4.14",
-  "apk": "releases/MG4Games-0.4.14.apk",
-  "size": 3125402,
-  "notes": "Log: crash salvati da Android e motivo dell'ultimo riavvio dell'infotainment."
+  "version": "0.4.15",
+  "apk": "releases/MG4Games-0.4.15.apk",
+  "size": 3128519,
+  "notes": "Log inviato da solo dopo un riavvio durante la prova del pad, con i dettagli dei crash del sistema."
 }
