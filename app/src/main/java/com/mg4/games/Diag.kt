@@ -86,6 +86,7 @@ object Diag {
             sb.append("\n===== ULTIMO CRASH =====\n").append(it.readText().take(20000)).append('\n')
         }
         sb.append("\n===== CRASH E RIAVVII RECENTI =====\n").append(crashes())
+        sb.append("\n===== MOTIVO DELL'ULTIMO RIAVVIO =====\n").append(bootReason())
         BtConfigProbe.dump().takeIf { it.isNotEmpty() }?.let { sb.append("\n===== CONFIGURAZIONE BLUETOOTH DELL'AUTO =====\n").append(it) }
         sb.append("\n===== BLUETOOTH DEL SISTEMA =====\n").append(if (BtLogCapture.isEmpty()) btLogcat() else BtLogCapture.dump())
         sb.append("\n===== LOGCAT DELL'APP =====\n").append(logcat())
@@ -127,6 +128,25 @@ object Diag {
         if (bt.isEmpty()) "nessuna riga (permesso READ_LOGS mancante?)\n" else bt.joinToString("\n").takeLast(80_000) + "\n"
     } catch (e: Exception) {
         "non disponibile: ${e.message}\n"
+    }
+
+    /** Perché l'infotainment si è riavviato l'ultima volta (proprietà di sistema, file del kernel se leggibili). */
+    private fun bootReason(): String {
+        val sb = StringBuilder()
+        try {
+            val p = ProcessBuilder("getprop").redirectErrorStream(true).start()
+            p.inputStream.bufferedReader().readLines()
+                .filter { Regex("(?i)(boot.*reason|bootreason|reboot|shutdown|sys\\.boot_completed|uptime|panic|watchdog)").containsMatchIn(it) }
+                .forEach { sb.append(it).append('\n') }
+            p.waitFor()
+        } catch (e: Exception) { sb.append("getprop: ${e.message}\n") }
+        for (path in listOf("/proc/last_kmsg", "/sys/fs/pstore/console-ramoops", "/sys/fs/pstore/console-ramoops-0",
+                "/sys/fs/pstore/dmesg-ramoops-0", "/data/misc/reboot/last_reboot_reason", "/cache/recovery/last_kmsg")) {
+            val f = java.io.File(path)
+            if (f.exists()) sb.append("--- $path ").append(if (f.canRead()) "---\n" + f.readText().takeLast(15_000) + "\n" else "(non leggibile)\n")
+        }
+        sb.append("acceso da ${android.os.SystemClock.elapsedRealtime() / 1000} s\n")
+        return sb.toString()
     }
 
     /** Crash e riavvii registrati da Android (restano anche dopo un riavvio dell'infotainment). Serve DUMP. */

@@ -1,6 +1,6 @@
 {
-  "version": "0.4.13",
-  "apk": "releases/MG4Games-0.4.13.apk",
-  "size": 3124043,
-  "notes": "Tutto schermo in ogni schermata, anche nei menu e nelle finestre di conferma."
+  "version": "0.4.14",
+  "apk": "releases/MG4Games-0.4.14.apk",
+  "size": 3125402,
+  "notes": "Log: crash salvati da Android e motivo dell'ultimo riavvio dell'infotainment."
 }
