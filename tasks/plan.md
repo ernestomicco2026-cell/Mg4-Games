@@ -68,6 +68,17 @@ T5 Lingue: struttura + Home/Giochi/Info
 - [ ] Catalogo aggiornato senza nuova versione dell'app
 - [ ] Ogni gioco nuovo ha autore, licenza e sorgente in game.json e LICENSE.txt
 
+### Fase AI (richiesta del 26/11, dopo l'aggiornamento della WebView a 138)
+- [ ] A1: Worker `mg4-games`: rotte `/ai/quiz`, `/ai/storia`, `/ai/immagine`, `/ai/stato` con Workers AI, limiti per auto e totali, riuso delle domande (codice in `cloudflare/ai.js`, da pubblicare con `cloudflare/prompt-cloudflare-ai.md`)
+- [ ] A2: App 0.4.17: ponte `MG4Host.ai(id, percorso, json)` che chiama il Worker con l'ID dell'auto e restituisce il risultato al gioco; `MG4Host.lang()`
+- [ ] A3: Quiz AI nel catalogo (1–4 giocatori, categorie, difficoltà, round con immagine)
+- [ ] A4: Avventura illustrata nel catalogo (5 generi, 3 scelte col pad, voto in più giocatori, un'immagine per scena)
+
+### Checkpoint AI
+- [ ] Le quattro rotte rispondono con l'ID di prova e rifiutano senza ID
+- [ ] Una partita di quiz e una di avventura complete in auto, in italiano e in inglese
+- [ ] Contatori del giorno sotto i limiti, nessun costo su Cloudflare
+
 ## Rischi
 
 | Rischio | Impatto | Cosa si fa |
@@ -76,6 +87,8 @@ T5 Lingue: struttura + Home/Giochi/Info
 | L'auto si riavvia di nuovo durante T2 | Medio | Prova ad auto ferma. Con la 0.4.15 il log parte da solo dopo il riavvio e contiene `SYSTEM_LAST_KMSG` |
 | Il ripristino automatico non riesce a togliere l'overlay | Medio | Il log riporta l'esito. Resta il pulsante "Ripristina" a mano |
 | I giochi LittleJS hanno testi nel codice, difficili da tradurre | Basso | Si traduce solo il testo a schermo (titolo, istruzioni, punteggio) con una piccola tabella per gioco |
+| L'AI sbaglia una risposta del quiz | Medio | Modello grande (Llama 3.3 70B), regola "non inventare", controllo del formato. Più avanti, segnalazione col pad |
+| Quota gratuita di Workers AI finita | Medio | Limiti per auto e totali, riuso delle serie di domande, messaggio chiaro nel gioco |
 | Il catalogo pubblica un gioco rotto per tutti | Medio | Prima si prova con l'ID di prova `mg4g-prova-claude-01`, poi si pubblica |
 
 ## Domande aperte
