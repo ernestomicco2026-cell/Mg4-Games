@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Avventura illustrata</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0b12; color: #f1ecf7; font-family: Georgia, "Times New Roman", serif; overflow: hidden; }
+  #app { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; }
+  #pic { flex: none; width: 660px; height: 100%; position: relative; background: linear-gradient(160deg, #2a1f44, #120f19 70%); overflow: hidden; }
+  #pic img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+  #pic img.on { opacity: 1; }
+  #pic .ph { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; color: #8b80a3; font: 18px sans-serif; }
+  #side { flex: 1; display: flex; flex-direction: column; padding: 26px 40px 22px; min-width: 0; }
+  h1 { margin: 0; font-size: 26px; color: #c8a2ff; font-weight: normal; letter-spacing: 1px; }
+  #text { flex: 1; font-size: 29px; line-height: 1.45; margin: 16px 0; overflow: hidden; }
+  .ch { display: flex; align-items: center; background: #1c1726; border-radius: 14px; padding: 13px 18px; font: 24px sans-serif; margin-bottom: 10px; border: 3px solid transparent; }
+  .ch.win { border-color: #c8a2ff; background: #2c2240; }
+  .k { flex: none; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #0d0b12; margin-right: 16px; }
+  .kA { background: #5fd068; } .kB { background: #ff6461; } .kX { background: #4ea2ff; }
+  .votes { margin-left: auto; display: flex; }
+  .dot { width: 26px; height: 26px; border-radius: 50%; margin-left: 6px; color: #0d0b12; font: bold 14px sans-serif; display: flex; align-items: center; justify-content: center; }
+  .hint { color: #8b80a3; font: 18px sans-serif; }
+  .menu .row { display: flex; background: #1c1726; border-radius: 14px; padding: 16px 22px; font: 26px sans-serif; margin-bottom: 12px; border: 3px solid transparent; }
+  .menu .row.sel { border-color: #c8a2ff; }
+  .spin { width: 54px; height: 54px; border: 6px solid #2a2338; border-top-color: #c8a2ff; border-radius: 50%; animation: s 1s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="pic"><img id="i1"><img id="i2"><div class="ph" id="ph"></div></div>
+  <div id="side"><h1 id="title"></h1><div id="text"></div><div id="choices"></div><div class="hint" id="hint"></div></div>
+</div>
+<script src="../../lib/mg4pad.js"></script>
+<script src="mg4ai.js"></script>
+<script src="avventura.js"></script>
+</body>
+</html>

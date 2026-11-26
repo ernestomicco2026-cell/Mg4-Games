@@ -1,0 +1,14 @@
+{
+  "id": "quiz-ai",
+  "nome": "Quiz AI",
+  "versione": "1.0.0",
+  "descrizione": "Domande sempre nuove create dall'intelligenza artificiale, da 1 a 4 giocatori",
+  "giocatori": "1-4",
+  "input": ["pad"],
+  "colore": "#FFB547",
+  "ordine": 3,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": true
+}

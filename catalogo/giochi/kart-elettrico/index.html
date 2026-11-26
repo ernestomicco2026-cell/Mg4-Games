@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kart elettrico</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Roboto", "Segoe UI", sans-serif; color: #fff; }
+  canvas { display: block; }
+  #hud { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+  .vp { position: absolute; }
+  .vp .pos { position: absolute; left: 16px; top: 10px; font-size: 44px; font-weight: 900; text-shadow: 0 3px 0 rgba(0,0,0,.5); }
+  .vp .pos small { font-size: 20px; }
+  .vp .lap { position: absolute; right: 16px; top: 14px; font-size: 22px; font-weight: 700; text-shadow: 0 2px 0 rgba(0,0,0,.5); text-align: right; }
+  .vp .item { position: absolute; left: 16px; bottom: 14px; font-size: 20px; font-weight: 800; background: rgba(0,0,0,.45); border-radius: 10px; padding: 6px 12px; }
+  .vp .bat { position: absolute; right: 16px; bottom: 16px; width: 150px; height: 16px; border: 2px solid rgba(255,255,255,.8); border-radius: 5px; }
+  .vp .bat i { display: block; height: 100%; background: #35e07a; }
+  .vp .msg { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font-size: 64px; font-weight: 900; text-shadow: 0 4px 0 rgba(0,0,0,.5); }
+  #menu { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 70px; background: linear-gradient(100deg, rgba(5,12,20,.92) 40%, rgba(5,12,20,.2)); }
+  #menu h1 { font-size: 56px; margin: 0 0 6px; font-weight: 900; letter-spacing: 1px; }
+  #menu h1 span { color: #35e07a; }
+  #menu .sub { color: #9fb0c0; font-size: 20px; margin-bottom: 26px; }
+  .row { display: flex; width: 640px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 16px 22px; font-size: 26px; margin-bottom: 12px; border: 3px solid transparent; }
+  .row.sel { border-color: #35e07a; }
+  .row .v { margin-left: auto; color: #35e07a; font-weight: 800; }
+  .hint { color: #9fb0c0; font-size: 18px; margin-top: 10px; }
+  #res { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(5,12,20,.85); }
+  #res h2 { font-size: 52px; margin: 0 0 20px; }
+  #res .r { display: flex; width: 620px; font-size: 28px; background: rgba(255,255,255,.07); border-radius: 12px; padding: 12px 20px; margin-bottom: 8px; }
+  #res .r b { margin-left: auto; }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<div id="menu"></div>
+<div id="res"></div>
+<script src="../../lib/mg4pad.js"></script>
+<script type="module" src="kart.js"></script>
+</body>
+</html>

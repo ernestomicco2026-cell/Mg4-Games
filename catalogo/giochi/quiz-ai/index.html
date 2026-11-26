@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Quiz AI</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d12; color: #eef1f6; font-family: "Roboto", "Segoe UI", sans-serif; overflow: hidden; }
+  #app { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; padding: 18px 32px 0; }
+  header h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: .5px; }
+  header h1 span { color: #ffb547; }
+  header .meta { margin-left: auto; color: #8c94a3; font-size: 18px; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 32px; min-height: 0; }
+  .q { font-size: 36px; font-weight: 700; line-height: 1.25; margin: 0 0 22px; max-width: 1500px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ans { display: flex; align-items: center; background: #171b23; border-radius: 16px; padding: 16px 20px; font-size: 27px; min-height: 52px; transition: background .25s, opacity .25s; }
+  .ans .k { flex: none; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; margin-right: 18px; color: #0b0d12; }
+  .kA { background: #5fd068; } .kB { background: #ff6461; } .kX { background: #4ea2ff; } .kY { background: #ffcf3f; }
+  .ans.good { background: #1f5a2f; } .ans.bad { opacity: .35; }
+  .ans .who { margin-left: auto; display: flex; } .ans .who .dot { margin-left: 6px; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: #0b0d12; }
+  .bar { height: 8px; background: #171b23; border-radius: 4px; margin: 20px 0 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #ffb547; width: 100%; transition: width .2s linear; }
+  footer { display: flex; padding: 14px 25px 20px; }
+  .pl { flex: 1; margin: 0 7px; background: #171b23; border-radius: 14px; padding: 10px 16px; display: flex; align-items: center; font-size: 20px; } .pl > * { margin-right: 12px; }
+  .pl b { font-size: 26px; margin-left: auto; }
+  .pl .ok { width: 14px; height: 14px; border-radius: 50%; background: #2a303b; }
+  .pl .ok.on { background: #ffb547; }
+  .menu { display: flex; flex-direction: column; max-width: 980px; } .menu .row { margin-bottom: 14px; }
+  .row { display: flex; align-items: center; background: #171b23; border-radius: 16px; padding: 18px 24px; font-size: 26px; border: 3px solid transparent; }
+  .row.sel { border-color: #ffb547; }
+  .row .v { margin-left: auto; color: #ffb547; font-weight: 700; }
+  .row .v:before { content: "◀  "; color: #4b5260; } .row .v:after { content: "  ▶"; color: #4b5260; }
+  .hint { color: #8c94a3; font-size: 19px; margin-top: 18px; }
+  .big { font-size: 40px; font-weight: 800; margin: 0 0 12px; }
+  .center { align-items: center; text-align: center; }
+  .spin { width: 64px; height: 64px; border: 7px solid #232833; border-top-color: #ffb547; border-radius: 50%; animation: s 1s linear infinite; margin: 0 auto 22px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .imgq { display: flex; align-items: center; } .imgq img { margin-right: 32px; }
+  .imgq img { width: 400px; height: 400px; border-radius: 18px; object-fit: cover; background: #171b23; flex: none; }
+  .imgq .grid { flex: 1; grid-template-columns: 1fr; }
+  .rank { font-size: 32px; display: flex; flex-direction: column; min-width: 700px; } .rank div { margin-bottom: 10px; }
+  .rank div { display: flex; background: #171b23; border-radius: 14px; padding: 14px 22px; }
+  .rank div b { margin-left: auto; color: #ffb547; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>Quiz <span>AI</span></h1><div class="meta" id="meta"></div></header>
+  <main id="main"></main>
+  <footer id="players"></footer>
+</div>
+<script src="../../lib/mg4pad.js"></script>
+<script src="mg4ai.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

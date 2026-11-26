@@ -1,0 +1,14 @@
+{
+  "id": "kart-elettrico",
+  "nome": "Kart elettrico",
+  "versione": "1.0.0",
+  "descrizione": "Gara arcade 3D su tre piste, fino a 4 giocatori a schermo diviso. Serve una WebView aggiornata",
+  "giocatori": "1-4",
+  "input": ["pad"],
+  "colore": "#35E07A",
+  "ordine": 1,
+  "autore": "MG4 Games · three.js (three.js authors, MIT)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false
+}

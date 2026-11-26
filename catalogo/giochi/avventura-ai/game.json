@@ -1,0 +1,14 @@
+{
+  "id": "avventura-ai",
+  "nome": "Avventura illustrata",
+  "versione": "1.0.0",
+  "descrizione": "Una storia a bivi scritta e disegnata dall'intelligenza artificiale: scegli tu come va avanti",
+  "giocatori": "1-4",
+  "input": ["pad"],
+  "colore": "#C8A2FF",
+  "ordine": 4,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": true
+}

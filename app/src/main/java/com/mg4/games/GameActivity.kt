@@ -152,8 +152,37 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         @JavascriptInterface fun value(key: String?, v: String?) {
             if (key != null && key.matches(Regex("[a-z0-9._-]{1,30}"))) Diag.put("gioco.$gameId.$key", (v ?: "").take(100))
         }
+        /** Lingua dell'auto ("it", "en", ...), per i testi dei giochi. */
+        @JavascriptInterface fun lang(): String = java.util.Locale.getDefault().language
+
+        /**
+         * Giochi AI: il gioco chiede una cosa al Worker (percorso /ai/...), l'app la invia con l'ID dell'auto
+         * (che il gioco non vede). Quando arriva la risposta l'app chiama mg4AiReady(id) nel gioco,
+         * che la prende con aiTake(id). Così anche le immagini grandi non passano da evaluateJavascript.
+         */
+        @JavascriptInterface fun ai(id: String?, path: String?, body: String?) {
+            val rid = (id ?: "").take(40)
+            val p = path ?: ""
+            if (!p.matches(Regex("/ai/[a-z]{2,20}")) || rid.isEmpty()) return
+            Thread({
+                val res = try {
+                    val (code, txt) = Net.aiPost(this@GameActivity, p, (body ?: "{}").take(20_000))
+                    "{\"stato\":$code,\"corpo\":" + org.json.JSONObject.quote(txt) + "}"
+                } catch (e: Exception) {
+                    Diag.event("[$gameId] AI $p non riuscita: ${e.javaClass.simpleName}")
+                    "{\"stato\":0,\"corpo\":" + org.json.JSONObject.quote(Net.friendly(e)) + "}"
+                }
+                aiResults[rid] = res
+                runOnUiThread {
+                    if (!isFinishing) web.evaluateJavascript("window.mg4AiReady&&mg4AiReady(" + org.json.JSONObject.quote(rid) + ")", null)
+                }
+            }, "gioco-ai").start()
+        }
+
+        @JavascriptInterface fun aiTake(id: String?): String = aiResults.remove(id ?: "") ?: ""
     }
 
+    private val aiResults = java.util.concurrent.ConcurrentHashMap<String, String>()
     private var gameId = ""
     private var openedAt = 0L
     private var jsErrors = 0

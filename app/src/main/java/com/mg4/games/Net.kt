@@ -112,6 +112,27 @@ object Net {
         }
     }
 
+    /**
+     * Richiesta di un gioco AI al Worker (/ai/...): POST JSON con l'ID dell'auto.
+     * Restituisce (stato HTTP, corpo). Le immagini possono essere grandi: tempo di lettura più lungo.
+     */
+    fun aiPost(ctx: Context, path: String, body: String): Pair<Int, String> {
+        val c = open(catalogUrl(ctx) + path)
+        c.readTimeout = 60_000
+        c.requestMethod = "POST"
+        c.doOutput = true
+        c.setRequestProperty("Content-Type", "application/json")
+        c.setRequestProperty("X-Auto-Id", autoId(ctx))
+        try {
+            c.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+            val code = c.responseCode
+            val txt = (if (code in 200..299) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""
+            return Pair(code, txt)
+        } finally {
+            c.disconnect()
+        }
+    }
+
     private fun open(url: String): HttpURLConnection {
         val u = URL(url)
         if (u.protocol != "https") throw IOException("serve un indirizzo https")

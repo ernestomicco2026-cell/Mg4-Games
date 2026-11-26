@@ -1,0 +1,14 @@
+{
+  "id": "arena-laser",
+  "nome": "Arena laser",
+  "versione": "1.0.0",
+  "descrizione": "Laser game 3D in prima persona contro i bot, anche in due a schermo diviso. Serve una WebView aggiornata",
+  "giocatori": "1-2",
+  "input": ["pad"],
+  "colore": "#FF4FD8",
+  "ordine": 2,
+  "autore": "MG4 Games · three.js (three.js authors, MIT)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false
+}

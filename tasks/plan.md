@@ -40,7 +40,7 @@ T5 Lingue: struttura + Home/Giochi/Info
 
 ### Fase 1: Pad (rischio alto, prima di tutto)
 - [ ] T1: Release v0.4.15 su GitHub
-- [ ] T3: Ripristino automatico del profilo pad e collegamento diretto (0.4.16)
+- [x] T3: Ripristino automatico del profilo pad e collegamento diretto (0.4.16)
 - [ ] T3b: Lettura dei tasti in modalità Switch rifinita con i dati del log (assi, croce, A/B)
 - [ ] T2: Prova del pad USB in auto (facoltativa, serve solo se il diretto non va)
 - [ ] T4: Pad USB rifiniti (solo se si usa l'USB)
@@ -70,9 +70,9 @@ T5 Lingue: struttura + Home/Giochi/Info
 
 ### Fase AI (richiesta del 26/11, dopo l'aggiornamento della WebView a 138)
 - [ ] A1: Worker `mg4-games`: rotte `/ai/quiz`, `/ai/storia`, `/ai/immagine`, `/ai/stato` con Workers AI, limiti per auto e totali, riuso delle domande (codice in `cloudflare/ai.js`, da pubblicare con `cloudflare/prompt-cloudflare-ai.md`)
-- [ ] A2: App 0.4.17: ponte `MG4Host.ai(id, percorso, json)` che chiama il Worker con l'ID dell'auto e restituisce il risultato al gioco; `MG4Host.lang()`
-- [ ] A3: Quiz AI nel catalogo (1–4 giocatori, categorie, difficoltà, round con immagine)
-- [ ] A4: Avventura illustrata nel catalogo (5 generi, 3 scelte col pad, voto in più giocatori, un'immagine per scena)
+- [x] A2: App 0.5.0: ponte `MG4Host.ai(id, percorso, json)` che chiama il Worker con l'ID dell'auto e restituisce il risultato al gioco; `MG4Host.lang()`
+- [x] A3: Quiz AI nel catalogo (1–4 giocatori, categorie, difficoltà, round con immagine)
+- [x] A4: Avventura illustrata nel catalogo (5 generi, 3 scelte col pad, voto in più giocatori, un'immagine per scena)
 
 ### Checkpoint AI
 - [ ] Le quattro rotte rispondono con l'ID di prova e rifiutano senza ID
@@ -80,8 +80,8 @@ T5 Lingue: struttura + Home/Giochi/Info
 - [ ] Contatori del giorno sotto i limiti, nessun costo su Cloudflare
 
 ### Fase 3D (richiesta del 26/11)
-- [ ] G1: Kart elettrico (three.js, low-poly, piste inventate, 1–4 giocatori a schermo diviso, potenziamenti; modelli CC0 di Kenney/Quaternius con autori citati)
-- [ ] G2: Arena laser (prima persona stile laser game, niente sangue, contro il computer o in 2 a schermo diviso)
+- [x] G1: Kart elettrico (three.js, low-poly, piste inventate, 1–4 giocatori a schermo diviso, potenziamenti; modelli CC0 di Kenney/Quaternius con autori citati)
+- [x] G2: Arena laser (prima persona stile laser game, niente sangue, contro il computer o in 2 a schermo diviso)
 
 ### Fase giochi PC liberi (WebAssembly)
 - [ ] P1: Freedoom (motore Doom libero + dati Freedoom BSD) come prova delle prestazioni WebAssembly sull'auto

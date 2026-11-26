@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Arena laser</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Roboto", "Segoe UI", sans-serif; color: #fff; }
+  canvas { display: block; }
+  #hud { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+  .vp { position: absolute; overflow: hidden; }
+  .vp .cross { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 3px solid rgba(255,255,255,.85); border-radius: 50%; }
+  .vp .cross:after { content: ""; position: absolute; left: 10px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .vp .score { position: absolute; left: 16px; top: 10px; font-size: 30px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+  .vp .time { position: absolute; right: 16px; top: 12px; font-size: 26px; font-weight: 800; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+  .vp .energy { position: absolute; left: 16px; bottom: 16px; width: 200px; height: 14px; border: 2px solid rgba(255,255,255,.8); border-radius: 5px; }
+  .vp .energy i { display: block; height: 100%; background: #3df2ff; }
+  .vp .flash { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,60,200,.35); opacity: 0; transition: opacity .3s; }
+  .vp .msg { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-size: 46px; font-weight: 900; text-shadow: 0 3px 0 rgba(0,0,0,.6); }
+  #menu, #res { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 70px; background: linear-gradient(100deg, rgba(6,4,18,.93) 40%, rgba(6,4,18,.25)); }
+  #res { display: none; align-items: center; padding: 0; background: rgba(6,4,18,.85); }
+  h1 { font-size: 56px; margin: 0 0 6px; font-weight: 900; } h1 span { color: #ff4fd8; }
+  .sub, .hint { color: #a99cc4; font-size: 19px; } .sub { margin-bottom: 24px; } .hint { margin-top: 8px; }
+  .row { display: flex; width: 640px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 16px 22px; font-size: 26px; margin-bottom: 12px; border: 3px solid transparent; }
+  .row.sel { border-color: #ff4fd8; } .row .v { margin-left: auto; color: #ff4fd8; font-weight: 800; }
+  #res h2 { font-size: 50px; margin: 0 0 18px; }
+  #res .r { display: flex; width: 600px; font-size: 28px; background: rgba(255,255,255,.07); border-radius: 12px; padding: 12px 20px; margin-bottom: 8px; } #res .r b { margin-left: auto; }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<div id="menu"></div>
+<div id="res"></div>
+<script src="../../lib/mg4pad.js"></script>
+<script type="module" src="arena.js"></script>
+</body>
+</html>

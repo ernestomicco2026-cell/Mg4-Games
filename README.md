@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.4.16.apk"><img alt="Scarica / Download 0.4.16" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.16-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.5.0.apk"><img alt="Scarica / Download 0.5.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.5.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -41,6 +41,18 @@
 <sub>Tank Combat (LittleJS Arcade)</sub></td>
 <td width="50%" valign="top"><img src="screenshots/gem-fighter.png" alt="Gem Fighter" width="100%"><br>
 <sub>Gem Fighter, anche in due · <i>two players too</i> (LittleJS Arcade)</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/kart-elettrico.png" alt="Kart elettrico" width="100%"><br>
+<sub>Kart elettrico, schermo diviso · <i>Electric kart, split screen</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/arena-laser.png" alt="Arena laser" width="100%"><br>
+<sub>Arena laser · <i>Laser arena</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/quiz-ai.png" alt="Quiz AI" width="100%"><br>
+<sub>Quiz AI (domande dell'intelligenza artificiale) · <i>AI-written questions</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/avventura-ai.png" alt="Avventura illustrata" width="100%"><br>
+<sub>Avventura illustrata (testo e disegni dell'AI) · <i>Illustrated adventure</i></sub></td>
 </tr>
 </table>
 
@@ -76,6 +88,10 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
 
 | Gioco | Giocatori | Comandi | Autore | Licenza |
 |---|---|---|---|---|
+| **Kart elettrico** (3D) | 1–4 | pad | MG4 Games · [three.js](https://threejs.org) | MIT |
+| **Arena laser** (3D) | 1–2 | pad | MG4 Games · three.js | MIT |
+| **Quiz AI** (serve internet) | 1–4 | pad | MG4 Games · domande di Workers AI | MIT |
+| **Avventura illustrata** (serve internet) | 1–4 | pad | MG4 Games · testi e disegni di Workers AI | MIT |
 | **Arena** (incluso) | 1–2 | pad | MG4 Games | MIT |
 | **Tank Combat** | 1 | pad | Frank Force – [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) | MIT |
 | **Gem Fighter** | 1–2 | pad | Frank Force – LittleJS Arcade | MIT |
@@ -120,7 +136,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.4.16.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.5.0.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -131,7 +147,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.4.16.apk
+adb install -r -f MG4Games-0.5.0.apk
 ```
 
 ### Aggiornamenti
@@ -150,6 +166,9 @@ Le segnalazioni si aprono nella sezione [Issues](../../issues) del repository.
 - Giochi di **Frank Force** da [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) e motore
   [LittleJS](https://github.com/KilledByAPixel/LittleJS) — licenza MIT. Emoji **Twemoji** © Twitter, Inc e
   collaboratori — CC-BY 4.0.
+- Grafica 3D con [three.js](https://github.com/mrdoob/three.js) degli **autori di three.js** — licenza MIT.
+- Giochi AI con **Cloudflare Workers AI** (modelli Llama 3.3 di Meta e FLUX.1 schnell di Black Forest Labs), gratis
+  entro la quota giornaliera: ogni auto ha un limite di richieste al giorno.
 - Emulatore [JSNES](https://github.com/bfirsh/jsnes) di **Ben Firshman** e collaboratori — Apache-2.0.
 - Codici dei comandi al volante da [MG4Control](https://github.com/SliDeeN/MG4Control) di **Slice Denkins**.
 - Ogni gioco scaricato contiene il proprio file di licenza.
@@ -165,6 +184,11 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.5.0
+- **Quattro giochi nuovi** nel catalogo: **Kart elettrico** e **Arena laser** in 3D, **Quiz AI** e **Avventura illustrata** con l'intelligenza artificiale (servono internet; gratis, con un limite al giorno per auto).
+- I giochi possono usare l'AI tramite l'app, senza vedere l'identificativo dell'auto, e conoscono la lingua dell'auto.
+- I giochi 3D chiedono una WebView aggiornata: con quella di serie dell'auto possono non partire.
 
 #### 0.4.16
 - **Pad Bluetooth collegato direttamente dall'app**: il pad non passa più dal profilo pad di Android, che sulla MG4 fa andare in errore il kernel e riavviare l'infotainment. L'app legge da sola i tasti del pad (per ora in modalità Switch).
@@ -270,6 +294,10 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
 
 | Game | Players | Controls | Author | Licence |
 |---|---|---|---|---|
+| **Electric kart** (3D) | 1–4 | pad | MG4 Games · [three.js](https://threejs.org) | MIT |
+| **Laser arena** (3D) | 1–2 | pad | MG4 Games · three.js | MIT |
+| **AI Quiz** (internet needed) | 1–4 | pad | MG4 Games · questions by Workers AI | MIT |
+| **Illustrated adventure** (internet needed) | 1–4 | pad | MG4 Games · text and pictures by Workers AI | MIT |
 | **Arena** (built in) | 1–2 | pad | MG4 Games | MIT |
 | **Tank Combat** | 1 | pad | Frank Force – [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) | MIT |
 | **Gem Fighter** | 1–2 | pad | Frank Force – LittleJS Arcade | MIT |
@@ -314,7 +342,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.4.16.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.5.0.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -325,7 +353,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.4.16.apk
+adb install -r -f MG4Games-0.5.0.apk
 ```
 
 ### Updates
@@ -344,6 +372,9 @@ Reports go in the repository's [Issues](../../issues) section.
 - Games by **Frank Force** from [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) and the
   [LittleJS](https://github.com/KilledByAPixel/LittleJS) engine — MIT licence. **Twemoji** emoji © Twitter, Inc and
   contributors — CC-BY 4.0.
+- 3D graphics with [three.js](https://github.com/mrdoob/three.js) by the **three.js authors** — MIT licence.
+- AI games with **Cloudflare Workers AI** (Meta Llama 3.3 and Black Forest Labs FLUX.1 schnell models), free within
+  the daily quota: every car has a daily request limit.
 - [JSNES](https://github.com/bfirsh/jsnes) emulator by **Ben Firshman** and contributors — Apache-2.0.
 - Steering wheel key codes from [MG4Control](https://github.com/SliDeeN/MG4Control) by **Slice Denkins**.
 - Every downloaded game includes its own licence file.
@@ -359,6 +390,11 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.5.0
+- **Four new games** in the catalogue: **Electric kart** and **Laser arena** in 3D, **AI Quiz** and **Illustrated adventure** with artificial intelligence (internet needed; free, with a daily limit per car).
+- Games can use the AI through the app, without seeing the car identifier, and know the car language.
+- The 3D games need an updated WebView: with the car's stock one they may not start.
 
 #### 0.4.16
 - **Bluetooth pad connected directly by the app**: the pad no longer goes through Android's pad profile, which on the MG4 crashes the kernel and reboots the infotainment. The app reads the pad's buttons itself (Switch mode for now).
