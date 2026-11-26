@@ -37,9 +37,12 @@ Codice del modulo:
 const MODELLO_TESTO = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const MODELLO_IMMAGINE = "@cf/black-forest-labs/flux-1-schnell";
 
-// limiti per auto al giorno, e totale di tutte le auto (protegge la quota gratuita)
-const LIMITI_AUTO = { quiz: 40, storia: 80, immagine: 40 };
-const LIMITI_TOTALI = { quiz: 1500, storia: 3000, immagine: 800 };
+// Limiti per auto al giorno e totali per tutte le auto, calcolati sulla quota gratuita di Workers AI
+// (10.000 neuroni al giorno; oltre, sul piano Free le richieste falliscono e non si paga nulla).
+// Costo stimato: serie di 5 domande ~130 neuroni, passo di storia ~80, immagine 1024x1024 a 4 passi ~58.
+// Totali: 25 x 130 + 45 x 80 + 40 x 58 = circa 9.200 neuroni. Le serie di domande riusate non costano nulla.
+const LIMITI_AUTO = { quiz: 10, storia: 30, immagine: 15 };
+const LIMITI_TOTALI = { quiz: 25, storia: 45, immagine: 40 };
 
 const LINGUE = { it: "italiano", en: "English" };
 const CATEGORIE = ["generale", "geografia", "storia", "scienza", "sport", "cinema", "musica", "auto", "animali", "cibo"];
