@@ -79,6 +79,16 @@ T5 Lingue: struttura + Home/Giochi/Info
 - [ ] Una partita di quiz e una di avventura complete in auto, in italiano e in inglese
 - [ ] Contatori del giorno sotto i limiti, nessun costo su Cloudflare
 
+### Fase 3D (richiesta del 26/11)
+- [ ] G1: Kart elettrico (three.js, low-poly, piste inventate, 1–4 giocatori a schermo diviso, potenziamenti; modelli CC0 di Kenney/Quaternius con autori citati)
+- [ ] G2: Arena laser (prima persona stile laser game, niente sangue, contro il computer o in 2 a schermo diviso)
+
+### Fase giochi PC liberi (WebAssembly)
+- [ ] P1: Freedoom (motore Doom libero + dati Freedoom BSD) come prova delle prestazioni WebAssembly sull'auto
+- [ ] P2: OpenArena (ioquake3 + dati liberi), se P1 gira bene
+- [ ] P3: valutare SuperTuxKart (probabilmente troppo pesante)
+- Regola: solo giochi con codice e dati liberi, oppure motori liberi con i dati messi dall'utente (come le ROM). Mai reverse engineering di giochi commerciali.
+
 ## Rischi
 
 | Rischio | Impatto | Cosa si fa |
