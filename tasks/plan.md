@@ -14,7 +14,7 @@ WebView, giochi con AI e prova 3D restano fuori da questo piano (vedi "Fuori dal
 
 ## Decisioni
 
-- **Il collegamento dei pad Bluetooth si blocca nell'app.** Finché il kernel è quello di fabbrica, collegare un pad Bluetooth significa riavviare l'auto. L'app non deve più farlo: la schermata resta solo per spiegare il motivo e per il ripristino.
+- **Pad Bluetooth senza il kernel (scelta del 26/11).** Il crash avviene solo quando Android crea il dispositivo di input (`uhid`). L'app quindi apre da sola i due canali L2CAP del profilo HID del pad (0x11 controllo, 0x13 dati), legge i pacchetti e li passa a `PadManager` come un pad in più. Il profilo pad di sistema resta spento. Si parte dalla modalità Switch (S), che ha un formato documentato; la modalità Xbox (X) per ora viene solo registrata nel log.
 - **Ripristino automatico al primo avvio della versione nuova.** Con l'overlay acceso, un pad già associato si ricollega da solo appena viene acceso e fa ripartire l'auto in loop. Quindi la versione nuova spegne l'overlay, rimette il servizio HID di fabbrica e dimentica i pad associati, una volta sola, scrivendolo nel log.
 - **Lingue con il sistema Android standard.** `values/` per l'italiano (lingua base, come oggi) e `values-en/` per l'inglese. L'app segue la lingua dell'auto. Nei giochi la lingua passa da `MG4Host.lang()`. In `game.json` i campi `nome` e `descrizione` possono diventare oggetti `{ "it": ..., "en": ... }`, e la stringa semplice continua a funzionare per i giochi già pubblicati.
 - **Le fette sono verticali.** Ogni compito lascia una versione installabile e provabile in auto (schermate tradotte a gruppi, giochi portati a gruppi di tre).
@@ -40,9 +40,10 @@ T5 Lingue: struttura + Home/Giochi/Info
 
 ### Fase 1: Pad (rischio alto, prima di tutto)
 - [ ] T1: Release v0.4.15 su GitHub
-- [ ] T2: Prova del pad USB in auto
-- [ ] T3: Pad Bluetooth bloccati e ripristino automatico (0.4.16)
-- [ ] T4: Pad USB rifiniti (se T2 va bene)
+- [ ] T3: Ripristino automatico del profilo pad e collegamento diretto (0.4.16)
+- [ ] T3b: Lettura dei tasti in modalità Switch rifinita con i dati del log (assi, croce, A/B)
+- [ ] T2: Prova del pad USB in auto (facoltativa, serve solo se il diretto non va)
+- [ ] T4: Pad USB rifiniti (solo se si usa l'USB)
 
 ### Checkpoint 1
 - [ ] Nessun riavvio aprendo "Collega pad" o accendendo il pad già associato

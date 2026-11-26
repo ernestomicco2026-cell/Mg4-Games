@@ -28,10 +28,14 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener {
         Registration.startInBackground(this) // l'auto si registra al servizio (sicuro farlo a ogni avvio)
         build()
         (getSystemService(INPUT_SERVICE) as InputManager).registerInputDeviceListener(this, null)
+        DirectPad.addListener(padListener)
     }
+
+    private val padListener: () -> Unit = { updatePadStatus() }
 
     override fun onDestroy() {
         (getSystemService(INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
+        DirectPad.removeListener(padListener)
         super.onDestroy()
     }
 

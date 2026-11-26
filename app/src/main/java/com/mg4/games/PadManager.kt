@@ -84,34 +84,44 @@ class PadManager {
         }
     }
 
-    /** Stato di tutti i pad in JSON compatto, letto dal gioco a ogni fotogramma. */
+    /** Stato di tutti i pad in JSON compatto, letto dal gioco a ogni fotogramma. Ordine: pad Android, pad Bluetooth diretto, volante. */
     fun json(): String {
         val sb = StringBuilder(256)
-        synchronized(lock) {
-            sb.append('[')
-            var first = true
-            for (p in pads.values) {
-                if (!first) sb.append(',')
-                first = false
-                val b = FloatArray(17)
-                for (i in 0 until 17) b[i] = p.keys[i]
-                b[6] = maxOf(b[6], p.lt)
-                b[7] = maxOf(b[7], p.rt)
-                if (p.hatY < -0.5f) b[12] = 1f
-                if (p.hatY > 0.5f) b[13] = 1f
-                if (p.hatX < -0.5f) b[14] = 1f
-                if (p.hatX > 0.5f) b[15] = 1f
-                sb.append("{\"id\":").append(p.deviceId)
-                    .append(",\"name\":\"").append(p.name.replace("\\", "").replace("\"", "'")).append('"')
-                    .append(",\"b\":[")
-                for (i in b.indices) { if (i > 0) sb.append(','); sb.append(fmt(b[i])) }
-                sb.append("],\"a\":[")
-                for (i in p.axes.indices) { if (i > 0) sb.append(','); sb.append(fmt(p.axes[i])) }
-                sb.append("]}")
-            }
-            sb.append(']')
+        sb.append('[')
+        var first = true
+        fun emit(id: Int, name: String, b: FloatArray, a: FloatArray) {
+            if (!first) sb.append(',')
+            first = false
+            sb.append("{\"id\":").append(id)
+                .append(",\"name\":\"").append(name.replace("\\", "").replace("\"", "'")).append('"')
+                .append(",\"b\":[")
+            for (i in b.indices) { if (i > 0) sb.append(','); sb.append(fmt(b[i])) }
+            sb.append("],\"a\":[")
+            for (i in a.indices) { if (i > 0) sb.append(','); sb.append(fmt(a[i])) }
+            sb.append("]}")
         }
+        synchronized(lock) {
+            for (p in pads.values) {
+                if (p.deviceId == WHEEL_ID) continue
+                emit(p.deviceId, p.name, buttons(p), p.axes)
+            }
+            DirectPad.snapshot()?.let { (b, a) -> emit(DirectPad.ID, DirectPad.name ?: "Pad Bluetooth", b, a) }
+            pads[WHEEL_ID]?.let { emit(it.deviceId, it.name, buttons(it), it.axes) }
+        }
+        sb.append(']')
         return sb.toString()
+    }
+
+    private fun buttons(p: Pad): FloatArray {
+        val b = FloatArray(17)
+        for (i in 0 until 17) b[i] = p.keys[i]
+        b[6] = maxOf(b[6], p.lt)
+        b[7] = maxOf(b[7], p.rt)
+        if (p.hatY < -0.5f) b[12] = 1f
+        if (p.hatY > 0.5f) b[13] = 1f
+        if (p.hatX < -0.5f) b[14] = 1f
+        if (p.hatX > 0.5f) b[15] = 1f
+        return b
     }
 
     private fun fmt(v: Float): String = if (abs(v) < 0.001f) "0" else String.format(java.util.Locale.US, "%.3f", v)
@@ -140,6 +150,7 @@ class PadManager {
                 .mapNotNull { InputDevice.getDevice(it) }
                 .filter { isPadDevice(it) }
                 .map { it.name }
+                .plus(listOfNotNull(DirectPad.name))
                 .distinct()
 
         fun buttonIndex(code: Int): Int = when (code) {

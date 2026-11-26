@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.4.15.apk"><img alt="Scarica / Download 0.4.15" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.15-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.4.16.apk"><img alt="Scarica / Download 0.4.16" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.4.16-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -120,7 +120,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.4.15.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.4.16.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -131,7 +131,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.4.15.apk
+adb install -r -f MG4Games-0.4.16.apk
 ```
 
 ### Aggiornamenti
@@ -165,6 +165,11 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.4.16
+- **Pad Bluetooth collegato direttamente dall'app**: il pad non passa più dal profilo pad di Android, che sulla MG4 fa andare in errore il kernel e riavviare l'infotainment. L'app legge da sola i tasti del pad (per ora in modalità Switch).
+- Al primo avvio l'app spegne il profilo pad di sistema acceso dalle versioni precedenti e riavvia il Bluetooth una volta.
+- Tolto il pulsante "Attiva profilo pad".
 
 #### 0.4.15
 - **Log**: se l'infotainment si riavvia durante la prova del pad, al riavvio l'app manda il log da sola; nei log ci sono l'elenco dei crash e il dettaglio di riavvii e crash del sistema.
@@ -309,7 +314,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.4.15.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.4.16.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -320,7 +325,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.4.15.apk
+adb install -r -f MG4Games-0.4.16.apk
 ```
 
 ### Updates
@@ -354,6 +359,11 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.4.16
+- **Bluetooth pad connected directly by the app**: the pad no longer goes through Android's pad profile, which on the MG4 crashes the kernel and reboots the infotainment. The app reads the pad's buttons itself (Switch mode for now).
+- On first start the app turns off the system pad profile enabled by earlier versions and restarts Bluetooth once.
+- Removed the "Enable pad profile" button.
 
 #### 0.4.15
 - **Logs**: if the infotainment reboots while testing the pad, the app sends the log by itself after the reboot; logs list all crashes and give details of reboots and system crashes.

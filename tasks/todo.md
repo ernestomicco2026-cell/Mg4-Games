@@ -30,19 +30,29 @@ Pubblicazione di ogni versione: APK in `releases/`, `latest.json`, changelog del
 **File:** nessuno
 **Dimensione:** XS
 
-### T3: Pad Bluetooth bloccati e ripristino automatico (0.4.16)
-**Descrizione:** nella schermata "Collega pad Bluetooth" si toglie il collegamento e resta una spiegazione chiara (il kernel dell'auto si blocca con i pad Bluetooth; usa un pad USB se T2 è andata bene). Al primo avvio della 0.4.16 l'app fa da sola il ripristino: overlay spento e disinstallato, HidHostService di fabbrica, pad associati dimenticati.
+### T3: Ripristino automatico e collegamento diretto del pad (0.4.16)
+**Descrizione:** al primo avvio la 0.4.16 spegne e toglie l'overlay, rimette HidHostService di fabbrica e riavvia il Bluetooth, così il kernel non crea più dispositivi `uhid` e non va in panic. Poi l'app collega il pad da sola: apre i canali L2CAP 0x11 e 0x13 (in uscita, e in ascolto per quando il pad si ricollega col tasto Home), legge i pacchetti, decodifica i report Switch 0x3F e 0x30 e passa tasti e levette a `PadManager` (id -3). Croce, A, B, Select, Start e Home muovono anche i menu e fanno uscire dal gioco. Il tasto "Attiva profilo pad" sparisce.
 **Criteri di accettazione:**
-- [ ] Dalla schermata non si può più associare né collegare un pad
-- [ ] Al primo avvio il ripristino parte una volta sola e il log lo riporta con l'esito
-- [ ] Accendere il pad già associato non fa più ripartire l'auto
+- [ ] Al primo avvio il ripristino parte una volta sola e il log riporta l'esito
+- [ ] Con il pad associato in modalità S, entro 10 secondi la Home mostra il pad collegato, senza riavvii
+- [ ] Il log contiene i primi pacchetti grezzi del pad (per rifinire la decodifica)
 **Verifica:**
 - [ ] Compilazione ok
-- [ ] Log dopo l'aggiornamento: `bt.hid.overlay = non installato · servizio di fabbrica`, nessun dispositivo associato con classe 0x5xx
-- [ ] Prova in auto: pad acceso in modalità S vicino all'auto per 2 minuti, nessun riavvio
-**Dipendenze:** nessuna (i testi dipendono da T2)
-**File:** `BtPadActivity.kt`, `SystemHid.kt`, `App.kt`, `InfoActivity.kt`, `README.md`
+- [ ] Log: `bt.hid.overlay = non installato`, `bt.diretto = collegato`, righe `pad diretto: report`
+- [ ] In auto: Prova pad mostra i tasti premuti
+**Dipendenze:** nessuna
+**File:** `DirectPad.kt` (nuovo), `PadManager.kt`, `App.kt`, `BtPadActivity.kt`, `HomeActivity.kt`
 **Dimensione:** M
+
+### T3b: Modalità Switch rifinita
+**Descrizione:** con i pacchetti veri del log si correggono verso degli assi, zona morta, croce e posizione di A/B/X/Y. Se il pad manda solo il report semplice 0x3F, si valuta di attivare il report completo 0x30.
+**Criteri di accettazione:**
+- [ ] In Prova pad levette e tasti corrispondono ai movimenti reali
+**Verifica:**
+- [ ] Prova in auto con Prova pad e un gioco (Tank Combat)
+**Dipendenze:** T3
+**File:** `DirectPad.kt`
+**Dimensione:** S
 
 ### T4: Pad USB rifiniti (solo se T2 va bene)
 **Descrizione:** la Home mostra il pad USB col suo nome. La mappa dei tasti è corretta per Xbox (X) e Switch (S), con A/B e X/Y nella posizione giusta. Le istruzioni in Info spiegano come collegarlo.

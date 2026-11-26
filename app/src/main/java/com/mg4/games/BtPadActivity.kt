@@ -47,6 +47,11 @@ class BtPadActivity : Activity() {
     }
 
     private var hidTries = 0
+    private val padListener: () -> Unit = {
+        if (DirectPad.name != null) status = "${DirectPad.name} collegato! Premi un tasto del pad: in basso nella home deve comparire il suo nome."
+        else if (DirectPad.status.startsWith("collegamento non riuscito")) status = DirectPad.status
+        build()
+    }
 
     private val ui = Handler(Looper.getMainLooper())
     private val adapter: BluetoothAdapter? = BluetoothAdapter.getDefaultAdapter()
@@ -67,6 +72,7 @@ class BtPadActivity : Activity() {
         super.onCreate(savedInstanceState)
         theme = Theme.of(this)
         Diag.event("bt pad: schermata aperta")
+        DirectPad.addListener(padListener)
         current?.let { if (it !== this) it.finish() }
         current = this
         BtLogCapture.start()
@@ -104,6 +110,7 @@ class BtPadActivity : Activity() {
         stopScan()
         hid?.let { adapter?.closeProfileProxy(HID_HOST, it) }
         if (current === this) current = null
+        DirectPad.removeListener(padListener)
         Diag.event("bt pad: schermata chiusa")
         LogUploader.requestNow(force = true)
         super.onDestroy()
@@ -151,23 +158,11 @@ class BtPadActivity : Activity() {
         }
     }
 
+    /** Dalla 0.4.16 il pad non passa più dal profilo pad di Android (fa andare in panic il kernel): lo legge l'app. */
     private fun hidConnect(d: BluetoothDevice) {
         PadTestFlag.mark(this)
-        val p = hid
-        if (p == null) {
-            Diag.event("bt pad: collegamento HID impossibile, profilo assente (${nameOf(d)})")
-            return
-        }
-        try {
-            p.javaClass.getMethod("setPriority", BluetoothDevice::class.java, Int::class.javaPrimitiveType).invoke(p, d, 100)
-        } catch (e: Exception) { /* non indispensabile */ }
-        try {
-            val r = p.javaClass.getMethod("connect", BluetoothDevice::class.java).invoke(p, d)
-            Diag.event("bt pad: richiesta collegamento HID a ${nameOf(d)} → $r")
-        } catch (e: Exception) {
-            Diag.error("bt pad", "connect HID ${nameOf(d)}: ${e.cause ?: e}")
-            status = "Il sistema ha rifiutato il collegamento: ${(e.cause ?: e).javaClass.simpleName}"
-        }
+        status = "Collego ${nameOf(d)} direttamente…"
+        DirectPad.connect(d)
     }
 
     // ---------------- ricerca ----------------
@@ -258,6 +253,7 @@ class BtPadActivity : Activity() {
         try {
             val r = d.javaClass.getMethod("removeBond").invoke(d)
             Diag.event("bt pad: dimenticato ${nameOf(d)} → $r")
+            DirectPad.forget()
             status = "${nameOf(d)} dimenticato."
         } catch (e: Exception) {
             Diag.error("bt pad", "removeBond: ${e.cause ?: e}")
@@ -391,7 +387,8 @@ class BtPadActivity : Activity() {
         // Profilo pad spento nel sistema dell'auto: si può accendere (sperimentale, reversibile)
         val sys = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
         sys.addView(TextView(this).apply {
-            text = "Profilo pad del sistema: overlay ${SystemHid.overlayState(this@BtPadActivity)}" +
+            text = "Pad diretto: ${DirectPad.status}\n" +
+                "Profilo pad del sistema (deve restare spento): overlay ${SystemHid.overlayState(this@BtPadActivity)}" +
                 " · servizio " + if (SystemHid.hidServiceEnabled(this@BtPadActivity)) "abilitato" else "di fabbrica" +
                 (if (sysMsg.isEmpty()) "" else "\n" + sysMsg)
             setTextColor(theme.textDim); textSize = 19f
@@ -407,7 +404,6 @@ class BtPadActivity : Activity() {
                 setOnClickListener { action() }
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(10) })
         }
-        chip("Attiva profilo pad") { confirmEnable() }
         chip("Ripristina") { confirmRestore() }
         chip("Riavvia infotainment") { confirmReboot() }
         root.addView(sys, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })

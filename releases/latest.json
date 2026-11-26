@@ -1,6 +1,6 @@
 {
-  "version": "0.4.15",
-  "apk": "releases/MG4Games-0.4.15.apk",
-  "size": 3128519,
-  "notes": "Log inviato da solo dopo un riavvio durante la prova del pad, con i dettagli dei crash del sistema."
+  "version": "0.4.16",
+  "apk": "releases/MG4Games-0.4.16.apk",
+  "size": 3143109,
+  "notes": "Pad Bluetooth collegato direttamente dall'app, senza il profilo pad di Android che fa riavviare l'auto."
 }
