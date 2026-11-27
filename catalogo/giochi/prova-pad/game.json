@@ -1,14 +1,36 @@
 {
   "id": "prova-pad",
   "nome": "Prova pad",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Controlla tasti e stick dei pad",
   "giocatori": "1-4",
-  "input": ["pad"],
+  "input": [
+    "pad"
+  ],
   "colore": "#7DFF9A",
   "ordine": 90,
   "autore": "MG4 Games",
   "licenza": "MIT",
   "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
-  "rete": false
+  "rete": false,
+  "nomi": {
+    "it": "Prova pad",
+    "en": "Pad test",
+    "es": "Prueba de mandos",
+    "de": "Controller-Test",
+    "fr": "Test des manettes",
+    "pl": "Test pada",
+    "tr": "Oyun kolu testi",
+    "pt": "Teste de comandos"
+  },
+  "descrizioni": {
+    "it": "Controlla tasti e stick dei pad",
+    "en": "Check pad buttons and sticks",
+    "es": "Comprueba botones y palancas de los mandos",
+    "de": "Prüft Tasten und Sticks der Controller",
+    "fr": "Vérifie les touches et les sticks des manettes",
+    "pl": "Sprawdź przyciski i gałki padów",
+    "tr": "Oyun kolu tuşlarını ve çubuklarını kontrol et",
+    "pt": "Verifica botões e manípulos dos comandos"
+  }
 }

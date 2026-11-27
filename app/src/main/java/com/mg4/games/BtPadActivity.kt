@@ -48,13 +48,14 @@ class BtPadActivity : Activity() {
 
     private var hidTries = 0
     private val padListener: () -> Unit = {
-        if (DirectPad.name != null) status = "${DirectPad.name} collegato! Premi un tasto del pad: in basso nella home deve comparire il suo nome."
-        else if (DirectPad.status.startsWith("collegamento non riuscito")) status = DirectPad.status
+        val n = DirectPad.name
+        if (n != null) status = getString(R.string.bt_connected_home, n)
+        else if (DirectPad.failed) status = DirectPad.status
         build()
     }
 
     private val ui = Handler(Looper.getMainLooper())
-    private val adapter: BluetoothAdapter? = BluetoothAdapter.getDefaultAdapter()
+    private val adapter: BluetoothAdapter? = BtAdapter.get()
     private var hid: BluetoothProfile? = null
     private var hidState = "verifico…"
     private val found = LinkedHashMap<String, BluetoothDevice>()
@@ -88,7 +89,7 @@ class BtPadActivity : Activity() {
         }
         registerReceiver(receiver, f)
         if (adapter == null) {
-            status = "Questo sistema non ha il Bluetooth."
+            status = getString(R.string.bt_no_bt)
             Diag.error("bt pad", "nessun adattatore Bluetooth")
             build(); return
         }
@@ -161,7 +162,7 @@ class BtPadActivity : Activity() {
     /** Dalla 0.4.16 il pad non passa più dal profilo pad di Android (fa andare in panic il kernel): lo legge l'app. */
     private fun hidConnect(d: BluetoothDevice) {
         PadTestFlag.mark(this)
-        status = "Collego ${nameOf(d)} direttamente…"
+        status = getString(R.string.bt_connecting_direct, nameOf(d))
         DirectPad.connect(d)
     }
 
@@ -180,19 +181,19 @@ class BtPadActivity : Activity() {
     private fun startScan() {
         val a = adapter ?: return
         if (!a.isEnabled) {
-            status = "Il Bluetooth dell'auto è spento: accendilo e premi X."
+            status = getString(R.string.bt_off)
             Diag.event("bt pad: Bluetooth spento")
             build(); return
         }
         stopScan()
         a.bondedDevices?.forEach { add(it, it.name, "associato") }
         scanning = true
-        status = "Metti il pad in modalità associazione (di solito tieni premuti Home e Share, o il tasto di accoppiamento)…"
+        status = getString(R.string.bt_pairing_mode)
         val classic = try { a.startDiscovery() } catch (e: Exception) { Diag.error("bt pad", "startDiscovery: $e"); false }
         // niente ricerca BLE: i pad usano il Bluetooth classico, e se l'auto vede il pad anche in BLE
         // poi prova ad associarlo in BLE, cosa che il suo Bluetooth rifiuta (log 0.4.8)
         Diag.event("bt pad: ricerca avviata (classico: $classic)")
-        ui.postDelayed({ stopScan(); status = if (found.isEmpty()) "Nessun dispositivo trovato. Premi X per riprovare." else "Ricerca finita. Scegli il pad e premi A."; build() }, SCAN_MS)
+        ui.postDelayed({ stopScan(); status = getString(if (found.isEmpty()) R.string.bt_none_found else R.string.bt_scan_done); build() }, SCAN_MS)
         build()
     }
 
@@ -209,7 +210,7 @@ class BtPadActivity : Activity() {
         found[key] = d
         if (!name.isNullOrBlank()) names[key] = name
         if (isNew) {
-            Diag.event("bt pad: trovato ${nameOf(d)} [$via] classe=${classOf(d)} tipo=${d.type} associato=${d.bondState == BluetoothDevice.BOND_BONDED}")
+            Diag.event("bt pad: trovato ${logName(d)} [$via] classe=${classOf(d)} tipo=${d.type} associato=${d.bondState == BluetoothDevice.BOND_BONDED}")
             ui.post { build() }
         }
     }
@@ -221,11 +222,11 @@ class BtPadActivity : Activity() {
         stopScan()
         when (d.bondState) {
             BluetoothDevice.BOND_BONDED -> {
-                status = "Collego ${nameOf(d)}…"
+                status = getString(R.string.bt_connecting, nameOf(d))
                 hidConnect(d)
             }
             else -> {
-                status = "Associo ${nameOf(d)}…"
+                status = getString(R.string.bt_pairing, nameOf(d))
                 hidFallbackDone = false
                 // la ricerca deve essere davvero ferma prima di associare, altrimenti alcuni stack rifiutano subito
                 ui.postDelayed({ bond(d) }, 1500)
@@ -244,17 +245,17 @@ class BtPadActivity : Activity() {
             Diag.event("bt pad: createBond(classico) non disponibile (${(e.cause ?: e).javaClass.simpleName}), uso quello standard")
             try { d.createBond() } catch (x: Exception) { Diag.error("bt pad", "createBond: $x"); false }
         }
-        Diag.event("bt pad: associazione richiesta per ${nameOf(d)} (classico) → $ok")
-        if (!ok) status = "L'auto non ha accettato l'associazione di ${nameOf(d)}."
+        Diag.event("bt pad: associazione richiesta per ${logName(d)} (classico) → $ok")
+        if (!ok) status = getString(R.string.bt_pair_refused, nameOf(d))
         build()
     }
 
     private fun forget(d: BluetoothDevice) {
         try {
             val r = d.javaClass.getMethod("removeBond").invoke(d)
-            Diag.event("bt pad: dimenticato ${nameOf(d)} → $r")
+            Diag.event("bt pad: dimenticato ${logName(d)} → $r")
             DirectPad.forget()
-            status = "${nameOf(d)} dimenticato."
+            status = getString(R.string.bt_forgotten, nameOf(d))
         } catch (e: Exception) {
             Diag.error("bt pad", "removeBond: ${e.cause ?: e}")
         }
@@ -274,12 +275,12 @@ class BtPadActivity : Activity() {
                 BluetoothDevice.ACTION_BOND_STATE_CHANGED -> d?.let {
                     val s = i.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1)
                     val reason = i.getIntExtra("android.bluetooth.device.extra.REASON", -1)
-                    Diag.event("bt pad: stato associazione ${nameOf(it)} = ${bondName(s)}" +
+                    Diag.event("bt pad: stato associazione ${logName(it)} = ${bondName(s)}" +
                         if (s == BluetoothDevice.BOND_NONE && reason >= 0) " (motivo $reason: ${reasonName(reason)})" else "")
                     if (s == BluetoothDevice.BOND_BONDED) {
                         // aspettare che l'auto finisca di leggere i servizi del pad: collegarsi subito
                         // fa fallire la lettura del profilo pad (log 0.4.10, errore SDP 7)
-                        status = "${nameOf(it)} associato. Collego tra qualche secondo…"
+                        status = getString(R.string.bt_paired_wait, nameOf(it))
                         hidTries = 0
                         val dev = it
                         ui.postDelayed({ hidConnect(dev); build() }, 4000)
@@ -287,25 +288,25 @@ class BtPadActivity : Activity() {
                         if (!hidFallbackDone) {
                             // secondo tentativo, sempre in Bluetooth classico, dopo una pausa
                             hidFallbackDone = true
-                            status = "Associazione di ${nameOf(it)} rifiutata. Riprovo…"
+                            status = getString(R.string.bt_pair_retry, nameOf(it))
                             val dev = it
                             ui.postDelayed({ bond(dev) }, 2500)
                         } else {
-                            status = "L'auto rifiuta ${nameOf(it)} in questa modalità. Spegni il pad e riaccendilo in modalità Android o PC, poi riprova. In alternativa usa un pad USB."
+                            status = getString(R.string.bt_pair_mode_wrong, nameOf(it))
                         }
                     }
                     build()
                 }
                 ACTION_HID_STATE -> d?.let {
                     val s = i.getIntExtra(BluetoothProfile.EXTRA_STATE, -1)
-                    Diag.event("bt pad: stato HID ${nameOf(it)} = $s")
+                    Diag.event("bt pad: stato HID ${logName(it)} = $s")
                     if (s == BluetoothProfile.STATE_CONNECTED) {
-                        status = "${nameOf(it)} collegato! Premi un tasto del pad: in basso nella home deve comparire il suo nome."
-                        Diag.put("bt.pad", "collegato: ${nameOf(it)}")
+                        status = getString(R.string.bt_connected_home, nameOf(it))
+                        Diag.put("bt.pad", "collegato: ${logName(it)}")
                     } else if (s == BluetoothProfile.STATE_DISCONNECTED && it.address == focusAddr &&
                         it.bondState == BluetoothDevice.BOND_BONDED && hidTries < 2) {
                         hidTries++
-                        status = "Collegamento di ${nameOf(it)} non riuscito, riprovo ($hidTries)…"
+                        status = getString(R.string.bt_conn_retry, nameOf(it), hidTries)
                         val dev = it
                         ui.postDelayed({ hidConnect(dev); build() }, 3000)
                     }
@@ -324,7 +325,7 @@ class BtPadActivity : Activity() {
     /** Con i permessi di sistema confermiamo noi l'associazione (pad senza schermo né PIN). */
     private fun onPairingRequest(d: BluetoothDevice, i: Intent) {
         val variant = i.getIntExtra(BluetoothDevice.EXTRA_PAIRING_VARIANT, -1)
-        Diag.event("bt pad: richiesta di associazione da ${nameOf(d)}, variante $variant")
+        Diag.event("bt pad: richiesta di associazione da ${logName(d)}, variante $variant")
         try {
             when (variant) {
                 BluetoothDevice.PAIRING_VARIANT_PIN -> d.setPin("0000".toByteArray())
@@ -341,6 +342,8 @@ class BtPadActivity : Activity() {
 
     private fun dp(v: Int) = Tiles.dp(this, v)
     private fun nameOf(d: BluetoothDevice) = names[d.address] ?: d.name ?: d.address
+    /** Nome per i log: solo per i pad. Telefoni e altri dispositivi vicini non finiscono nei log (dati personali). */
+    private fun logName(d: BluetoothDevice) = if (looksLikePad(d)) nameOf(d) else "dispositivo non pad"
     private fun classOf(d: BluetoothDevice): String = try {
         val c = d.bluetoothClass
         if (c == null) "?" else "0x" + Integer.toHexString(c.deviceClass)
@@ -374,28 +377,26 @@ class BtPadActivity : Activity() {
             setPadding(dp(48), dp(28), dp(48), dp(20))
         }
         root.addView(TextView(this).apply {
-            text = "Collega pad Bluetooth"
+            text = getString(R.string.bt_title)
             setTextColor(theme.text); textSize = 32f; typeface = Typeface.DEFAULT_BOLD
         })
         root.addView(TextView(this).apply {
-            text = "Profilo pad (HID) nel sistema dell'auto: $hidState" +
-                (if (hidState == "assente" || hidState == "non risponde") "  ·  senza questo profilo nessuna app può collegare pad Bluetooth: usa un pad USB o con ricevitore USB." else "") +
-                "\n" + status + (if (scanning) "  (ricerca in corso)" else "")
+            text = status + (if (scanning) getString(R.string.bt_scanning_tail) else "")
             setTextColor(theme.text); textSize = 22f
             setPadding(0, dp(8), 0, dp(10))
         })
-        // Profilo pad spento nel sistema dell'auto: si può accendere (sperimentale, reversibile)
+        // Pad diretto (letto dall'app) e profilo pad del sistema, che deve restare spento (fa riavviare l'auto)
         val sys = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
         sys.addView(TextView(this).apply {
-            text = "Pad diretto: ${DirectPad.status}\n" +
-                "Profilo pad del sistema (deve restare spento): overlay ${SystemHid.overlayState(this@BtPadActivity)}" +
-                " · servizio " + if (SystemHid.hidServiceEnabled(this@BtPadActivity)) "abilitato" else "di fabbrica" +
+            val sysOn = SystemHid.overlayInstalled(this@BtPadActivity) || SystemHid.hidServiceEnabled(this@BtPadActivity)
+            text = getString(R.string.bt_direct, DirectPad.status) + "\n" +
+                getString(if (sysOn) R.string.bt_sys_on else R.string.bt_sys_off) +
                 (if (sysMsg.isEmpty()) "" else "\n" + sysMsg)
             setTextColor(theme.textDim); textSize = 19f
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        fun chip(label: String, action: () -> Unit) {
+        fun chip(label: Int, action: () -> Unit) {
             sys.addView(TextView(this).apply {
-                text = label
+                text = getString(label)
                 setTextColor(theme.text); textSize = 17f; typeface = Typeface.DEFAULT_BOLD
                 setPadding(dp(16), dp(10), dp(16), dp(10))
                 isFocusable = true; isClickable = true
@@ -404,8 +405,8 @@ class BtPadActivity : Activity() {
                 setOnClickListener { action() }
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(10) })
         }
-        chip("Ripristina") { confirmRestore() }
-        chip("Riavvia infotainment") { confirmReboot() }
+        chip(R.string.bt_restore) { confirmRestore() }
+        chip(R.string.bt_reboot) { confirmReboot() }
         root.addView(sys, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })
 
         val scroll = ScrollView(this).apply { isFocusable = false }
@@ -417,11 +418,11 @@ class BtPadActivity : Activity() {
         sorted.forEach { d -> list.addView(row(d)) }
         val foot = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
         foot.addView(TextView(this).apply {
-            text = "Tocca un dispositivo per collegarlo · tienilo premuto per dimenticarlo  ·  pad: A collega, X cerca, Y dimentica, B indietro"
+            text = getString(R.string.bt_help)
             setTextColor(theme.textDim); textSize = 16f
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         foot.addView(TextView(this).apply {
-            text = "  Cerca di nuovo  "
+            text = getString(R.string.bt_rescan)
             setTextColor(theme.text); textSize = 18f; typeface = Typeface.DEFAULT_BOLD
             setPadding(dp(18), dp(10), dp(18), dp(10))
             background = GradientDrawable().apply { cornerRadius = dp(12).toFloat(); setColor(theme.panel) }
@@ -444,10 +445,10 @@ class BtPadActivity : Activity() {
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         box.addView(TextView(this).apply {
             text = when {
-                connectedNow(d) -> "collegato"
-                d.bondState == BluetoothDevice.BOND_BONDED -> "associato"
-                d.bondState == BluetoothDevice.BOND_BONDING -> "associazione…"
-                else -> "nuovo"
+                connectedNow(d) -> getString(R.string.dev_connected)
+                d.bondState == BluetoothDevice.BOND_BONDED -> getString(R.string.dev_paired)
+                d.bondState == BluetoothDevice.BOND_BONDING -> getString(R.string.dev_pairing)
+                else -> getString(R.string.dev_new)
             }
             setTextColor(theme.textDim); textSize = 16f
         })
@@ -469,45 +470,23 @@ class BtPadActivity : Activity() {
         return box
     }
 
-    // ---------------- profilo pad di sistema (sperimentale) ----------------
+    // ---------------- profilo pad di sistema: solo ripristino ----------------
 
-    private fun dialog(title: String, msg: String, ok: String, action: () -> Unit) {
+    private fun dialog(title: Int, msg: Int, ok: Int, action: () -> Unit) {
         Immersive.show(android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(title).setMessage(msg)
             .setPositiveButton(ok) { _, _ -> action() }
-            .setNegativeButton("Annulla", null))
-    }
-
-    private fun confirmEnable() = dialog(
-        "Attivare il profilo pad?",
-        "Il Bluetooth dell'auto ha già il supporto per pad e tastiere, ma è spento dal produttore. " +
-            "MG4 Games installa un piccolo pacchetto che lo accende. Poi serve riavviare l'infotainment.\n\n" +
-            "È sperimentale: se il Bluetooth del telefono, CarPlay o Android Auto si comportano in modo strano, " +
-            "torna qui e premi Ripristina, poi riavvia. Usare solo ad auto ferma.",
-        "Attiva"
-    ) {
-        status = "Attivo il profilo pad…"; build()
-        SystemHid.enable(this) { ok, msg ->
-            ui.post {
-                sysMsg = msg + (if (ok) "" else " (non attivato)")
-                status = msg + if (ok) " Premi \"Riavvia infotainment\" o spegni e riaccendi l'auto." else ""
-                build()
-            }
-        }
+            .setNegativeButton(R.string.cancel, null))
     }
 
     private fun confirmRestore() = dialog(
-        "Ripristinare il Bluetooth?",
-        "Spegne il profilo pad e rimuove il pacchetto installato da MG4 Games. Dopo il riavvio il Bluetooth torna come di fabbrica.",
-        "Ripristina"
+        R.string.bt_restore_q, R.string.bt_restore_msg, R.string.bt_restore
     ) { status = SystemHid.restore(this); sysMsg = status; build() }
 
     private fun confirmReboot() = dialog(
-        "Riavviare l'infotainment?",
-        "Lo schermo si spegne e si riaccende in circa un minuto. Fallo solo ad auto ferma.",
-        "Riavvia"
+        R.string.bt_reboot_q, R.string.bt_reboot_msg, R.string.bt_reboot_ok
     ) {
-        if (!SystemHid.reboot(this)) { status = "Riavvio non permesso: spegni l'auto, chiudila, aspetta qualche minuto e riaccendila."; build() }
+        if (!SystemHid.reboot(this)) { status = getString(R.string.bt_reboot_denied); build() }
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {

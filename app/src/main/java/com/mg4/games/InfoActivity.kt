@@ -43,7 +43,7 @@ class InfoActivity : Activity() {
             setPadding(dp(48), dp(32), dp(48), dp(24))
         }
         root.addView(TextView(this).apply {
-            text = "Info"
+            text = getString(R.string.info_title)
             setTextColor(theme.text)
             textSize = 34f
             typeface = Typeface.DEFAULT_BOLD
@@ -66,30 +66,30 @@ class InfoActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        fun button(title: String, sub: String, action: () -> Unit) {
-            val t = Tiles.make(this, theme, title, listOf(sub)) { action() }
+        fun button(title: Int, sub: Int, action: () -> Unit) {
+            val t = Tiles.make(this, theme, getString(title), listOf(getString(sub))) { action() }
             val lp = LinearLayout.LayoutParams(dp(360), dp(100))
             if (buttons.isNotEmpty()) lp.topMargin = dp(14)
             col.addView(t, lp)
             buttons.add(t)
         }
-        button("Invio log", "Attiva o disattiva") {
+        button(R.string.info_btn_log, R.string.info_btn_log_sub) {
             LogUploader.setEnabled(this, !LogUploader.enabled(this))
             refresh()
         }
-        button("Invia log ora", "Per una segnalazione") {
+        button(R.string.info_btn_send, R.string.info_btn_send_sub) {
             LogUploader.requestNow(force = true)
             Diag.event("invio log richiesto dall'utente")
             ui.postDelayed({ refresh() }, 4000)
             refresh()
         }
-        button("Collega pad Bluetooth", "Anche se l'auto non lo permette") {
+        button(R.string.info_btn_bt, R.string.info_btn_bt_sub) {
             startActivity(android.content.Intent(this, BtPadActivity::class.java))
         }
-        button("Comandi al volante", "Usa il joystick del volante") {
+        button(R.string.info_btn_wheel, R.string.info_btn_wheel_sub) {
             toggleWheel()
         }
-        button("Prova volante", "Quali tasti arrivano all'app") {
+        button(R.string.info_btn_keytest, R.string.info_btn_keytest_sub) {
             startActivity(android.content.Intent(this, KeyTestActivity::class.java))
         }
         val colScroll = ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false }
@@ -117,31 +117,31 @@ class InfoActivity : Activity() {
 
     private fun refresh() {
         val logState = when {
-            !LogUploader.configured() -> "non disponibile in questa versione"
-            LogUploader.notACar() != null -> "disattivato (${LogUploader.notACar()})"
-            !LogUploader.enabled(this) -> "spento"
-            LogUploader.status.isNotEmpty() -> "acceso · ${LogUploader.status}"
-            else -> "acceso · primo invio entro un minuto dall'avvio"
+            !LogUploader.configured() -> getString(R.string.log_state_unavailable)
+            LogUploader.notACar() != null -> getString(R.string.log_state_disabled, LogUploader.notACar() ?: "")
+            !LogUploader.enabled(this) -> getString(R.string.log_state_off)
+            LogUploader.status.isNotEmpty() -> getString(R.string.log_state_on, LogUploader.status)
+            else -> getString(R.string.log_state_first)
         }
         val credits = GameLibrary.list(this).joinToString("\n") { g ->
             "  ${g.name} ${g.version} · ${g.author} · ${g.license}" + if (g.source.isNotBlank()) "\n    ${g.source}" else ""
         }
         infoText.text = buildString {
-            append("MG4 Games ").append(AppInfo.versionName(this@InfoActivity)).append('\n')
-            append("WebView: ").append(Diag.webViewVersion(this@InfoActivity)).append('\n')
-            append("Pad: ").append(PadManager.connectedPadNames().joinToString(", ").ifEmpty { "nessuno collegato" }).append('\n')
-            append("Invio log: ").append(logState).append('\n')
-            append("Codice per le segnalazioni: ").append(LogUploader.installId(this@InfoActivity)).append('\n')
-            append("Comandi al volante: ").append(
-                when {
-                    WheelKeys.serviceConnected -> "attivi (joystick destro = direzioni, OK = A, stella sinistra = B, stella destra = Start)"
-                    WheelKeyService.isEnabled(this@InfoActivity) -> "abilitati, in attesa del sistema"
-                    else -> "spenti"
-                }).append('\n')
-            append("Registrazione auto: ").append(Registration.lastResult).append("\n\n")
-            append("I log contengono versioni, eventi dell'app ed errori dei giochi, senza dati personali.\n\n")
-            append("Crediti dei giochi\n").append(credits).append('\n')
-            append("\nUsare solo con l'auto ferma.")
+            val a = this@InfoActivity
+            append(getString(R.string.info_version, AppInfo.versionName(a))).append('\n')
+            append(getString(R.string.info_webview, Diag.webViewVersion(a))).append('\n')
+            append(getString(R.string.info_pad, PadManager.connectedPadNames().joinToString(", ").ifEmpty { getString(R.string.none_connected) })).append('\n')
+            append(getString(R.string.info_log, logState)).append('\n')
+            append(getString(R.string.info_code, LogUploader.installId(a))).append('\n')
+            append(getString(R.string.info_wheel, getString(when {
+                WheelKeys.serviceConnected -> R.string.wheel_active
+                WheelKeyService.isEnabled(a) -> R.string.wheel_enabled
+                else -> R.string.wheel_off
+            }))).append('\n')
+            append(getString(R.string.info_reg, Registration.lastResult)).append("\n\n")
+            append(getString(R.string.info_privacy)).append("\n\n")
+            append(getString(R.string.info_credits)).append('\n').append(credits).append('\n')
+            append('\n').append(getString(R.string.info_parked))
         }
     }
 

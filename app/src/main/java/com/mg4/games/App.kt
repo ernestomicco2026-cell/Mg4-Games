@@ -6,6 +6,7 @@ import android.app.Application
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
+        Txt.init(this)
         Diag.init(this)
         LogUploader.start(this)
         PadTestFlag.afterBoot(this)

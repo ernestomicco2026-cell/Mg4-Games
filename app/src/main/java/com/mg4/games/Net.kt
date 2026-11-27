@@ -42,8 +42,8 @@ object Net {
         }.apply()
     }
 
-    /** Registra l'auto. Da chiamare fuori dal thread principale. Restituisce un messaggio di esito. */
-    fun register(ctx: Context): String {
+    /** Registra l'auto. Da chiamare fuori dal thread principale. null = registrata, altrimenti il motivo. */
+    fun register(ctx: Context): String? {
         val body = JSONObject()
             .put("id", autoId(ctx))
             .put("manufacturer", Build.MANUFACTURER ?: "")
@@ -61,7 +61,7 @@ object Net {
             c.outputStream.use { it.write(body.toByteArray()) }
             val code = c.responseCode
             val txt = (if (code < 400) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""
-            if (code == 200) "ok" else "registrazione rifiutata ($code): " + errorText(txt)
+            if (code == 200) null else Txt.s(R.string.reg_refused, code) + ": " + errorText(txt)
         } finally {
             c.disconnect()
         }
@@ -101,7 +101,7 @@ object Net {
                         val n = input.read(buf)
                         if (n < 0) break
                         total += n
-                        if (total > maxBytes) throw IOException("file più grande del previsto")
+                        if (total > maxBytes) throw IOException(Txt.s(R.string.net_too_big))
                         out.write(buf, 0, n)
                         progress(total)
                     }
@@ -135,7 +135,7 @@ object Net {
 
     private fun open(url: String): HttpURLConnection {
         val u = URL(url)
-        if (u.protocol != "https") throw IOException("serve un indirizzo https")
+        if (u.protocol != "https") throw IOException(Txt.s(R.string.net_https))
         return (u.openConnection() as HttpURLConnection).apply {
             connectTimeout = TIMEOUT
             readTimeout = TIMEOUT
@@ -152,12 +152,12 @@ object Net {
 
     /** Messaggio comprensibile per l'utente. */
     fun friendly(e: Throwable): String = when {
-        e is HttpError && e.code == 403 -> "Auto non riconosciuta dal servizio (${e.message})"
-        e is HttpError && e.code == 404 -> "File non trovato sul servizio"
-        e is HttpError -> "Errore del servizio (${e.code})"
-        e is javax.net.ssl.SSLException -> "Connessione sicura non riuscita (certificato)"
-        e is java.net.UnknownHostException -> "Nessuna connessione a internet"
-        e is java.net.SocketTimeoutException -> "Il servizio non risponde"
+        e is HttpError && e.code == 403 -> Txt.s(R.string.net_403, e.message ?: "")
+        e is HttpError && e.code == 404 -> Txt.s(R.string.net_404)
+        e is HttpError -> Txt.s(R.string.net_http, e.code)
+        e is javax.net.ssl.SSLException -> Txt.s(R.string.net_ssl)
+        e is java.net.UnknownHostException -> Txt.s(R.string.net_offline)
+        e is java.net.SocketTimeoutException -> Txt.s(R.string.net_timeout)
         else -> e.message ?: e.javaClass.simpleName
     }
 }

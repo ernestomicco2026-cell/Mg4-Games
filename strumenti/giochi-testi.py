@@ -1,0 +1,108 @@
+# Nomi e descrizioni dei giochi in 8 lingue (it, en, es, de, fr, pl, tr, pt).
+# Scrive i campi "nomi" e "descrizioni" in ogni game.json (catalogo e giochi inclusi nell'app):
+#   python3 strumenti/giochi-testi.py
+# "nome" e "descrizione" restano in italiano per le versioni vecchie dell'app, che non leggono i campi nuovi.
+import json, os
+
+L = ["it", "en", "es", "de", "fr", "pl", "tr", "pt"]
+
+G = {
+ "arena": (
+  ["Arena", "Arena", "Arena", "Arena", "Arène", "Arena", "Arena", "Arena"],
+  ["Sfida 1 contro 1 con potenziamenti", "1 versus 1 duel with power-ups", "Duelo 1 contra 1 con potenciadores", "1-gegen-1-Duell mit Power-ups",
+   "Duel 1 contre 1 avec bonus", "Pojedynek 1 na 1 z ulepszeniami", "Güçlendirmeli 1'e 1 düello", "Duelo 1 contra 1 com bónus"]),
+ "prova-pad": (
+  ["Prova pad", "Pad test", "Prueba de mandos", "Controller-Test", "Test des manettes", "Test pada", "Oyun kolu testi", "Teste de comandos"],
+  ["Controlla tasti e stick dei pad", "Check pad buttons and sticks", "Comprueba botones y palancas de los mandos", "Prüft Tasten und Sticks der Controller",
+   "Vérifie les touches et les sticks des manettes", "Sprawdź przyciski i gałki padów", "Oyun kolu tuşlarını ve çubuklarını kontrol et", "Verifica botões e manípulos dos comandos"]),
+ "kart-elettrico": (
+  ["Kart elettrico", "Electric kart", "Kart eléctrico", "Elektro-Kart", "Kart électrique", "Elektryczny gokart", "Elektrikli kart", "Kart elétrico"],
+  ["Gara arcade 3D su tre piste, fino a 4 giocatori a schermo diviso. Serve una WebView aggiornata",
+   "Arcade 3D racing on three tracks, up to 4 players in split screen. Needs an updated WebView",
+   "Carreras arcade 3D en tres circuitos, hasta 4 jugadores en pantalla dividida. Necesita una WebView actualizada",
+   "3D-Arcade-Rennen auf drei Strecken, bis zu 4 Spieler im geteilten Bildschirm. Benötigt eine aktuelle WebView",
+   "Course arcade 3D sur trois circuits, jusqu'à 4 joueurs en écran partagé. Nécessite une WebView à jour",
+   "Wyścigi 3D arcade na trzech torach, do 4 graczy na podzielonym ekranie. Wymaga aktualnego WebView",
+   "Üç pistte 3B arcade yarış, bölünmüş ekranda 4 oyuncuya kadar. Güncel bir WebView gerekir",
+   "Corridas arcade 3D em três pistas, até 4 jogadores em ecrã dividido. Precisa de uma WebView atualizada"]),
+ "arena-laser": (
+  ["Arena laser", "Laser arena", "Arena láser", "Laser-Arena", "Arène laser", "Arena laserowa", "Lazer arenası", "Arena laser"],
+  ["Laser game 3D in prima persona contro i bot, anche in due a schermo diviso. Serve una WebView aggiornata",
+   "First person 3D laser tag against bots, two players in split screen too. Needs an updated WebView",
+   "Láser tag 3D en primera persona contra bots, también para dos en pantalla dividida. Necesita una WebView actualizada",
+   "3D-Lasertag in der Ich-Perspektive gegen Bots, auch zu zweit im geteilten Bildschirm. Benötigt eine aktuelle WebView",
+   "Laser game 3D à la première personne contre des bots, à deux aussi en écran partagé. Nécessite une WebView à jour",
+   "Laser tag 3D z perspektywy pierwszej osoby przeciw botom, także we dwoje na podzielonym ekranie. Wymaga aktualnego WebView",
+   "Botlara karşı birinci şahıs 3B lazer oyunu, bölünmüş ekranda iki kişilik de. Güncel bir WebView gerekir",
+   "Laser tag 3D na primeira pessoa contra bots, também a dois em ecrã dividido. Precisa de uma WebView atualizada"]),
+ "quiz-ai": (
+  ["Quiz AI", "AI Quiz", "Quiz IA", "KI-Quiz", "Quiz IA", "Quiz AI", "YZ Bilgi Yarışması", "Quiz IA"],
+  ["Domande sempre nuove create dall'intelligenza artificiale, da 1 a 4 giocatori",
+   "Always new questions written by artificial intelligence, 1 to 4 players",
+   "Preguntas siempre nuevas creadas por la inteligencia artificial, de 1 a 4 jugadores",
+   "Immer neue Fragen von der künstlichen Intelligenz, 1 bis 4 Spieler",
+   "Des questions toujours nouvelles créées par l'intelligence artificielle, de 1 à 4 joueurs",
+   "Zawsze nowe pytania tworzone przez sztuczną inteligencję, od 1 do 4 graczy",
+   "Yapay zekânın hazırladığı hep yeni sorular, 1-4 oyuncu",
+   "Perguntas sempre novas criadas pela inteligência artificial, de 1 a 4 jogadores"]),
+ "avventura-ai": (
+  ["Avventura illustrata", "Illustrated adventure", "Aventura ilustrada", "Illustriertes Abenteuer", "Aventure illustrée", "Ilustrowana przygoda",
+   "Resimli macera", "Aventura ilustrada"],
+  ["Una storia a bivi scritta e disegnata dall'intelligenza artificiale: scegli tu come va avanti",
+   "A branching story written and drawn by artificial intelligence: you choose how it goes on",
+   "Una historia con decisiones escrita y dibujada por la inteligencia artificial: tú eliges cómo sigue",
+   "Eine verzweigte Geschichte, geschrieben und gezeichnet von der künstlichen Intelligenz: Du entscheidest, wie es weitergeht",
+   "Une histoire à embranchements écrite et dessinée par l'intelligence artificielle : à vous de choisir la suite",
+   "Historia z wyborami pisana i rysowana przez sztuczną inteligencję: ty decydujesz, co dalej",
+   "Yapay zekânın yazıp çizdiği dallanan bir hikâye: nasıl devam edeceğini sen seç",
+   "Uma história com escolhas escrita e desenhada pela inteligência artificial: tu escolhes como continua"]),
+ "tank-combat": (
+  ["Tank Combat"] * 8,
+  ["Carri armati a ondate", "Tanks in waves", "Tanques en oleadas", "Panzer in Wellen", "Chars d'assaut par vagues", "Czołgi falami", "Dalgalar hâlinde tanklar",
+   "Tanques em vagas"]),
+ "gem-fighter": (
+  ["Gem Fighter"] * 8,
+  ["Sfida di gemme, anche in due", "Gem duel, two players too", "Duelo de gemas, también para dos", "Edelstein-Duell, auch zu zweit", "Duel de gemmes, à deux aussi",
+   "Pojedynek klejnotów, także we dwoje", "Mücevher düellosu, iki kişilik de", "Duelo de gemas, também a dois"]),
+ "emoji-survivors": (
+  ["Emoji Survivors"] * 8,
+  ["Sopravvivi alle ondate", "Survive the waves", "Sobrevive a las oleadas", "Überlebe die Wellen", "Survivez aux vagues", "Przetrwaj fale", "Dalgalardan sağ çık",
+   "Sobrevive às vagas"]),
+ "snake": (
+  ["Snake"] * 8,
+  ["Il serpente, anche contro il computer", "The snake, also against the computer", "La serpiente, también contra el ordenador", "Die Schlange, auch gegen den Computer",
+   "Le serpent, aussi contre l'ordinateur", "Wąż, także przeciw komputerowi", "Yılan, bilgisayara karşı da", "A cobra, também contra o computador"]),
+ "scacchi": (
+  ["Scacchi", "Chess", "Ajedrez", "Schach", "Échecs", "Szachy", "Satranç", "Xadrez"],
+  ["Contro il computer o in due · col tocco", "Against the computer or two players · touch", "Contra el ordenador o para dos · táctil", "Gegen den Computer oder zu zweit · Touch",
+   "Contre l'ordinateur ou à deux · tactile", "Przeciw komputerowi lub we dwoje · dotyk", "Bilgisayara karşı veya iki kişi · dokunmatik", "Contra o computador ou a dois · toque"]),
+ "dama": (
+  ["Dama", "Checkers", "Damas", "Dame", "Dames", "Warcaby", "Dama", "Damas"],
+  ["Contro il computer o in due · col tocco", "Against the computer or two players · touch", "Contra el ordenador o para dos · táctil", "Gegen den Computer oder zu zweit · Touch",
+   "Contre l'ordinateur ou à deux · tactile", "Przeciw komputerowi lub we dwoje · dotyk", "Bilgisayara karşı veya iki kişi · dokunmatik", "Contra o computador ou a dois · toque"]),
+ "forza-quattro": (
+  ["Forza quattro", "Four in a row", "Cuatro en raya", "Vier in einer Reihe", "Quatre en ligne", "Cztery w rzędzie", "Dörtlü sıra", "Quatro em linha"],
+  ["Contro il computer o in due · col tocco", "Against the computer or two players · touch", "Contra el ordenador o para dos · táctil", "Gegen den Computer oder zu zweit · Touch",
+   "Contre l'ordinateur ou à deux · tactile", "Przeciw komputerowi lub we dwoje · dotyk", "Bilgisayara karşı veya iki kişi · dokunmatik", "Contra o computador ou a dois · toque"]),
+}
+
+if __name__ == "__main__":
+    qui = os.path.dirname(os.path.abspath(__file__))
+    radice = os.path.join(qui, "..")
+    cartelle = [os.path.join(radice, "catalogo", "giochi"), os.path.join(radice, "app", "src", "main", "assets", "games")]
+    fatti = 0
+    for base in cartelle:
+        for gid in sorted(os.listdir(base)):
+            p = os.path.join(base, gid, "game.json")
+            if not os.path.isfile(p):
+                continue
+            assert gid in G, "mancano i testi per " + gid
+            nomi, descr = G[gid]
+            assert len(nomi) == len(L) and len(descr) == len(L), gid
+            j = json.load(open(p, encoding="utf-8"))
+            j["nome"], j["descrizione"] = nomi[0], descr[0]
+            j["nomi"] = dict(zip(L, nomi))
+            j["descrizioni"] = dict(zip(L, descr))
+            open(p, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, indent=2) + "\n")
+            fatti += 1
+    print(f"{fatti} game.json aggiornati in {len(L)} lingue")

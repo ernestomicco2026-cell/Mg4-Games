@@ -1,7 +1,7 @@
 {
   "id": "emoji-survivors",
   "nome": "Emoji Survivors",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Sopravvivi alle ondate",
   "giocatori": "1",
   "input": [
@@ -13,5 +13,25 @@
   "licenza": "MIT · emoji Twemoji CC-BY 4.0 (Twitter, Inc)",
   "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/emojiSurvivors.html",
   "rete": false,
-  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log",
+  "nomi": {
+    "it": "Emoji Survivors",
+    "en": "Emoji Survivors",
+    "es": "Emoji Survivors",
+    "de": "Emoji Survivors",
+    "fr": "Emoji Survivors",
+    "pl": "Emoji Survivors",
+    "tr": "Emoji Survivors",
+    "pt": "Emoji Survivors"
+  },
+  "descrizioni": {
+    "it": "Sopravvivi alle ondate",
+    "en": "Survive the waves",
+    "es": "Sobrevive a las oleadas",
+    "de": "Überlebe die Wellen",
+    "fr": "Survivez aux vagues",
+    "pl": "Przetrwaj fale",
+    "tr": "Dalgalardan sağ çık",
+    "pt": "Sobrevive às vagas"
+  }
 }

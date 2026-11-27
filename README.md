@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.5.0.apk"><img alt="Scarica / Download 0.5.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.5.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.5.1.apk"><img alt="Scarica / Download 0.5.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.5.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -65,7 +65,7 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
 **A** per aprire, **B** per tornare indietro. Funziona anche il tocco.
 
 **Indice:** [Cosa c'è](#cosa-cè) · [Giochi](#giochi) · [Retro](#retro) · [Comandi al volante](#comandi-al-volante) ·
-[Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Segnalare un problema](#segnalare-un-problema) ·
+[Installazione](#installazione) · [MG4 Store](#mg4-store) · [Aggiornamenti](#aggiornamenti) · [Segnalare un problema](#segnalare-un-problema) ·
 [Crediti e licenze](#crediti-e-licenze) · [Sostieni il progetto](#sostieni-il-progetto) · [Versioni](#versioni)
 
 ### Cosa c'è
@@ -136,7 +136,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.5.0.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.5.1.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -147,13 +147,19 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.5.0.apk
+adb install -r -f MG4Games-0.5.1.apk
 ```
+
+### MG4 Store
+
+**MG4 Store** scarica e aggiorna tutte le app MG4, compresa MG4 Games.
+Si apre anche dal **launcher MG4**, con l'icona **Store**.
+Lo trovi qui: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
 
 ### Aggiornamenti
 
 - **Giochi**: si aggiornano da soli dal catalogo, in **Giochi → + Scarica giochi** (serve internet).
-- **App**: per ora si installa la nuova versione sopra quella vecchia, come la prima volta; i giochi scaricati restano.
+- **App**: si aggiorna da **MG4 Store**. Senza lo Store, si installa la nuova versione sopra quella vecchia, come la prima volta; i giochi scaricati restano.
 
 ### Segnalare un problema
 
@@ -184,6 +190,14 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.5.1
+- Invio dei log più sicuro (tramite server ponte).
+- **App e giochi in 8 lingue**: italiano, inglese, spagnolo, tedesco, francese, polacco, turco e portoghese. Si usa la lingua dell'auto; per le altre lingue, l'inglese.
+- Quiz AI e Avventura illustrata scrivono nella lingua dell'auto.
+- Il riquadro **AI** della home apre il catalogo dei giochi.
+- Icona con i colori MG4.
+- Tolto il vecchio codice che attivava il profilo pad di sistema: resta solo il ripristino. L'app non chiede più il permesso di installare app.
 
 #### 0.5.0
 - **Quattro giochi nuovi** nel catalogo: **Kart elettrico** e **Arena laser** in 3D, **Quiz AI** e **Avventura illustrata** con l'intelligenza artificiale (servono internet; gratis, con un limite al giorno per auto).
@@ -271,19 +285,19 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
 **A** to open, **B** to go back. Touch works as well.
 
 **Contents:** [Features](#features) · [Games](#games) · [Retro](#retro-1) · [Steering wheel controls](#steering-wheel-controls) ·
-[Installation](#installation) · [Updates](#updates) · [Reporting a problem](#reporting-a-problem) ·
+[Installation](#installation) · [MG4 Store](#mg4-store-1) · [Updates](#updates) · [Reporting a problem](#reporting-a-problem) ·
 [Credits and licences](#credits-and-licences) · [Support the project](#support-the-project) · [Changelog](#changelog)
 
 ### Features
 
-- **Games**: HTML5 games, some built in and others downloaded from the catalogue with **+ Scarica giochi**.
+- **Games**: HTML5 games, some built in and others downloaded from the catalogue with **+ Get games**.
   Catalogue games are installed, updated and removed from the app, with no new app version needed.
   Every download is checked (size and SHA-256 fingerprint) before it is installed.
 - **Retro**: **NES** emulator with your own ROMs, from internal storage or a USB stick.
 - **Info**: version, WebView, connected pads, log upload, steering wheel test and credits for every game.
 - **Gamepads**: the app reads pads through Android and hands them to the games, so generic pads work too.
   **USB** pads (including wireless ones with a USB receiver) work straight away; **Bluetooth** pads are paired from
-  **Info → Collega pad Bluetooth**, since the car's settings only show phones.
+  **Info → Connect Bluetooth pad**, since the car's settings only show phones.
   With a single pad, two-player games put you against the computer.
 - **Leaving a game**: pad **Home** button, or **Select + Start** together, or the car's back button.
 - **Day/night theme** with the same palette as [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
@@ -342,7 +356,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.5.0.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.5.1.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -353,18 +367,24 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.5.0.apk
+adb install -r -f MG4Games-0.5.1.apk
 ```
+
+### MG4 Store
+
+**MG4 Store** downloads and updates all MG4 apps, MG4 Games included.
+You can also open it from the **MG4 launcher**, with the **Store** icon.
+Find it here: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
 
 ### Updates
 
-- **Games**: they update from the catalogue, in **Giochi → + Scarica giochi** (internet needed).
-- **App**: for now, install the new version over the old one, as the first time; downloaded games are kept.
+- **Games**: they update from the catalogue, in **Games → + Get games** (internet needed).
+- **App**: it updates from **MG4 Store**. Without the Store, install the new version over the old one, as the first time; downloaded games are kept.
 
 ### Reporting a problem
 
 With log upload on, logs arrive by themselves. In **Info** you find the **report code**: add it to your report so
-your log can be found straight away. **Invia log ora** sends one immediately.
+your log can be found straight away. **Send logs now** sends one immediately.
 Reports go in the repository's [Issues](../../issues) section.
 
 ### Credits and licences
@@ -390,6 +410,14 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.5.1
+- Safer log upload (through a relay server).
+- **App and games in 8 languages**: Italian, English, Spanish, German, French, Polish, Turkish and Portuguese. The car language is used; for other languages, English.
+- AI Quiz and Illustrated adventure write in the car language.
+- The home **AI** tile opens the games catalogue.
+- Icon in MG4 colours.
+- Removed the old code that turned on the system pad profile: only the restore is left. The app no longer asks for permission to install apps.
 
 #### 0.5.0
 - **Four new games** in the catalogue: **Electric kart** and **Laser arena** in 3D, **AI Quiz** and **Illustrated adventure** with artificial intelligence (internet needed; free, with a daily limit per car).

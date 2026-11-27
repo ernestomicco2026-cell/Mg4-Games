@@ -16,7 +16,7 @@ const MODELLO_IMMAGINE = "@cf/black-forest-labs/flux-1-schnell";
 const LIMITI_AUTO = { quiz: 10, storia: 30, immagine: 15 };
 const LIMITI_TOTALI = { quiz: 25, storia: 45, immagine: 40 };
 
-const LINGUE = { it: "italiano", en: "English" };
+const LINGUE = { it: "italiano", en: "English", es: "español", de: "Deutsch", fr: "français", pl: "polski", tr: "Türkçe", pt: "português europeu" };
 const CATEGORIE = ["generale", "geografia", "storia", "scienza", "sport", "cinema", "musica", "auto", "animali", "cibo"];
 
 const REGOLE = {
@@ -97,7 +97,7 @@ async function quiz(env, kv, autoId, body) {
   if (stop) return json({ errore: stop }, 429);
 
   const nomeCat = { generale: "cultura generale", auto: "automobili e motori" }[cat] || cat;
-  const sistema = `Sei l'autore di un quiz per un gioco in auto (a veicolo fermo). Scrivi in ${LINGUE[lang]}. ${REGOLE[lang]} ` +
+  const sistema = `Sei l'autore di un quiz per un gioco in auto (a veicolo fermo). Scrivi in ${LINGUE[lang]}. ${REGOLE[lang] || REGOLE.en} ` +
     `Rispondi SOLO con JSON: {"domande":[{"d":"domanda","r":["risposta1","risposta2","risposta3","risposta4"],"giusta":indice 0-3}]}. ` +
     `Risposte brevi (massimo 6 parole), una sola giusta, le altre plausibili. Posizione della giusta varia.`;
   const utente = `Crea 5 domande di ${nomeCat}, difficoltà ${diff}. Varia gli argomenti. Seme: ${Math.random().toString(36).slice(2, 8)}`;
@@ -136,8 +136,8 @@ async function storia(env, kv, autoId, body) {
   const stop = await consuma(kv, autoId, "storia");
   if (stop) return json({ errore: stop }, 429);
 
-  const sistema = `Sei il narratore di un'avventura a bivi per un gioco in auto (a veicolo fermo). Scrivi in ${LINGUE[lang]}. ${REGOLE[lang]} ` +
-    `Genere: ${GENERI[genere][lang]}. Ogni passo: 3-5 frasi vivaci in seconda persona, poi 3 scelte brevi e diverse tra loro. ` +
+  const sistema = `Sei il narratore di un'avventura a bivi per un gioco in auto (a veicolo fermo). Scrivi in ${LINGUE[lang]}. ${REGOLE[lang] || REGOLE.en} ` +
+    `Genere: ${GENERI[genere][lang] || GENERI[genere].en}. Ogni passo: 3-5 frasi vivaci in seconda persona, poi 3 scelte brevi e diverse tra loro. ` +
     `La storia dura circa 8 passi: dal passo 7 avvia il finale, al passo 9 chiudi con "fine": true e nessuna scelta. ` +
     `Rispondi SOLO con JSON: {"testo":"...","scelte":["...","...","..."],"fine":false,"immagine":"descrizione della scena in inglese per un illustratore, max 30 parole"}.`;
   const storiaFinora = passi.map((p, i) => `Passo ${i + 1}: ${String(p.testo || "").slice(0, 600)}\nScelta: ${String(p.scelta || "").slice(0, 90)}`).join("\n\n");

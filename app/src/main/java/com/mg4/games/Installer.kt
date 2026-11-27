@@ -51,7 +51,7 @@ object Installer {
             if (!sha.matches(Regex("^[0-9a-f]{64}$")) || size <= 0 || size > MAX_ZIP) continue
             out.add(
                 CatalogEntry(
-                    id, g.optString("nome", id), version, g.optString("descrizione"),
+                    id, Txt.pick(g, "nome", "nomi", id), version, Txt.pick(g, "descrizione", "descrizioni"),
                     g.optString("giocatori", "1"), g.optString("autore"), g.optString("licenza"),
                     g.optString("sorgente"), g.optString("colore"), zip, sha, size,
                 )
@@ -62,7 +62,7 @@ object Installer {
 
     /** Versione installata (dal catalogo) o null. */
     fun installedVersion(ctx: Context, id: String): String? = try {
-        JSONObject(File(File(gamesDir(ctx), id), ".mg4.json").readText()).optString("versione", null)
+        JSONObject(File(File(gamesDir(ctx), id), ".mg4.json").readText()).optString("versione", "").ifEmpty { null }
     } catch (e: Exception) {
         null
     }
@@ -82,14 +82,14 @@ object Installer {
         try {
             tmpZip.delete()
             Net.download(ctx, e.zip, tmpZip, e.size) { got -> progress(((got * 100) / e.size).toInt().coerceIn(0, 100)) }
-            if (tmpZip.length() != e.size) throw IOException("dimensione diversa dal catalogo")
-            if (sha256(tmpZip) != e.sha256) throw IOException("impronta SHA-256 diversa: file danneggiato o modificato")
+            if (tmpZip.length() != e.size) throw IOException(Txt.s(R.string.inst_size))
+            if (sha256(tmpZip) != e.sha256) throw IOException(Txt.s(R.string.inst_sha))
 
             tmpDir.deleteRecursively()
             tmpDir.mkdirs()
             unzipSafely(tmpZip, tmpDir)
             if (!File(tmpDir, "index.html").isFile || !File(tmpDir, "game.json").isFile) {
-                throw IOException("il gioco non contiene index.html e game.json")
+                throw IOException(Txt.s(R.string.inst_missing))
             }
             File(tmpDir, ".mg4.json").writeText(
                 JSONObject()
@@ -99,7 +99,7 @@ object Installer {
             )
             val dest = File(base, e.id)
             dest.deleteRecursively()
-            if (!tmpDir.renameTo(dest)) throw IOException("installazione non riuscita")
+            if (!tmpDir.renameTo(dest)) throw IOException(Txt.s(R.string.inst_fail))
         } finally {
             tmpZip.delete()
             tmpDir.deleteRecursively()
@@ -116,7 +116,7 @@ object Installer {
                 md.update(buf, 0, n)
             }
         }
-        return md.digest().joinToString("") { "%02x".format(it) }
+        return md.digest().joinToString("") { String.format(java.util.Locale.US, "%02x", it) }
     }
 
     /** Scompatta impedendo percorsi fuori dalla cartella (zip slip) e archivi enormi. */
@@ -129,11 +129,11 @@ object Installer {
                 val entry = zin.nextEntry ?: break
                 val name = entry.name
                 if (name.startsWith("/") || name.contains("\\") || name.split('/').any { it == ".." } || name.startsWith(".mg4")) {
-                    throw IOException("percorso non valido nello zip: $name")
+                    throw IOException(Txt.s(R.string.inst_path, name))
                 }
                 val out = File(dir, name)
-                if (!out.canonicalPath.startsWith(root)) throw IOException("percorso non valido nello zip: $name")
-                if (++count > MAX_FILES) throw IOException("troppi file nello zip")
+                if (!out.canonicalPath.startsWith(root)) throw IOException(Txt.s(R.string.inst_path, name))
+                if (++count > MAX_FILES) throw IOException(Txt.s(R.string.inst_files))
                 if (entry.isDirectory) { out.mkdirs(); continue }
                 out.parentFile?.mkdirs()
                 out.outputStream().use { o ->
@@ -142,7 +142,7 @@ object Installer {
                         val n = zin.read(buf)
                         if (n < 0) break
                         total += n
-                        if (total > MAX_UNZIPPED) throw IOException("gioco troppo grande una volta scompattato")
+                        if (total > MAX_UNZIPPED) throw IOException(Txt.s(R.string.inst_unzip))
                         o.write(buf, 0, n)
                     }
                 }

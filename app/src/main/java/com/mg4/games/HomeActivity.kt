@@ -11,7 +11,6 @@ import android.view.KeyEvent
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 
 /**
  * Home a tessere. Si usa con il pad (croce/stick per spostarsi, A apre, B esce)
@@ -72,16 +71,16 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener {
         root.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
 
         val sections = listOf(
-            Tiles.make(this, theme, "Giochi", listOf("Giochi HTML5, anche in due")) {
+            Tiles.make(this, theme, getString(R.string.home_games), listOf(getString(R.string.home_games_sub))) {
                 startActivity(Intent(this, GamesActivity::class.java))
             },
-            Tiles.make(this, theme, "Retro", listOf("NES con le tue ROM", "Da memoria o chiavetta USB")) {
+            Tiles.make(this, theme, getString(R.string.home_retro), listOf(getString(R.string.home_retro_sub1), getString(R.string.home_retro_sub2))) {
                 startActivity(Intent(this, RetroActivity::class.java))
             },
-            Tiles.make(this, theme, "AI", listOf("Presto"), enabled = false) {
-                Toast.makeText(this, "AI: in preparazione", Toast.LENGTH_SHORT).show()
+            Tiles.make(this, theme, getString(R.string.home_ai), listOf(getString(R.string.home_ai_sub))) {
+                startActivity(Intent(this, CatalogActivity::class.java))
             },
-            Tiles.make(this, theme, "Info", listOf("Log, pad, crediti")) {
+            Tiles.make(this, theme, getString(R.string.home_info), listOf(getString(R.string.home_info_sub))) {
                 startActivity(Intent(this, InfoActivity::class.java))
             },
         )
@@ -96,7 +95,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener {
         padStatus = TextView(this).apply { setTextColor(theme.textDim); textSize = 16f }
         footer.addView(padStatus, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         footer.addView(TextView(this).apply {
-            text = "Usare solo con l'auto ferma  ·  v${AppInfo.versionName(this@HomeActivity)}"
+            text = getString(R.string.home_footer, AppInfo.versionName(this@HomeActivity))
             setTextColor(theme.textDim)
             textSize = 16f
         })
@@ -124,7 +123,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener {
     private fun updatePadStatus() {
         val names = PadManager.connectedPadNames()
         Diag.put("pad.collegati", names.joinToString(", ").ifEmpty { "nessuno" })
-        padStatus.text = if (names.isEmpty()) "Pad: nessuno collegato" else "Pad: " + names.joinToString(", ")
+        padStatus.text = if (names.isEmpty()) getString(R.string.pad_none) else getString(R.string.pad_list, names.joinToString(", "))
     }
 
     override fun onInputDeviceAdded(deviceId: Int) { padEvent("collegato", deviceId); updatePadStatus() }

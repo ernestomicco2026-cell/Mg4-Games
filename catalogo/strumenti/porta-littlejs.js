@@ -9,6 +9,7 @@
  *  - converte tutto il JavaScript in una forma che capisce anche il WebView di Android 9
  *    (niente ?. ?? ??= e campi di classe), con TypeScript;
  *  - aggiunge mg4pad.js (pad letti dall'app), i polyfill e il ponte verso l'app (FPS nei log);
+ *  - aggiunge le traduzioni (mg4lang.js, mg4-testi.js, mg4-i18n.js);
  *  - toglie i parametri ?versione dai link, così funziona offline dentro lo zip.
  * Il game.json (nome, autore, licenza, crediti) si scrive a parte.
  * Serve il pacchetto "typescript" (NODE_PATH che lo contiene).
@@ -80,7 +81,8 @@ html = html.replace(/<script\s+src="([^"]+)"\s*><\/script>/g, (m, src) => {
     let tag = '<script src="' + to + '"></script>';
     if (to === 'littlejs.js') {
         // prima del motore: pad dell'app e polyfill per i WebView vecchi
-        tag = '<script src="../../lib/mg4pad.js"></script>\n    <script src="mg4-compat.js"></script>\n    ' + tag;
+        tag = '<script src="../../lib/mg4pad.js"></script>\n    <script src="mg4lang.js"></script>\n    <script src="mg4-testi.js"></script>\n' +
+            '    <script src="mg4-i18n.js"></script>\n    <script src="mg4-compat.js"></script>\n    ' + tag;
     }
     return tag;
 });
@@ -108,4 +110,6 @@ fs.writeFileSync(path.join(dest, 'index.html'), html);
 fs.copyFileSync(path.join(arcade, 'LICENSE'), path.join(dest, 'LICENSE.txt'));
 fs.copyFileSync(path.join(__dirname, 'mg4-compat.js'), path.join(dest, 'mg4-compat.js'));
 fs.copyFileSync(path.join(__dirname, 'mg4-bridge.js'), path.join(dest, 'mg4-bridge.js'));
+// traduzioni (8 lingue): le frasi nuove vanno aggiunte in strumenti/littlejs-testi.py
+for (const f of ['mg4lang.js', 'mg4-testi.js', 'mg4-i18n.js']) fs.copyFileSync(path.join(__dirname, f), path.join(dest, f));
 console.log(game + ' -> ' + dest + '  (' + copied.join(', ') + ')');

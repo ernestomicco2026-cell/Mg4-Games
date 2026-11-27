@@ -26,7 +26,7 @@ class KeyTestActivity : Activity() {
     private lateinit var list: TextView
     private val lines = ArrayDeque<String>()
     private var session: MediaSession? = null
-    private val clock = SimpleDateFormat("HH:mm:ss", Locale.ROOT)
+    private val clock = SimpleDateFormat("HH:mm:ss", Locale.US)
     private var count = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,15 +39,13 @@ class KeyTestActivity : Activity() {
             setPadding(dp(48), dp(28), dp(48), dp(20))
         }
         root.addView(TextView(this).apply {
-            text = "Prova comandi al volante"
+            text = getString(R.string.kt_title)
             setTextColor(theme.text)
             textSize = 32f
             typeface = Typeface.DEFAULT_BOLD
         })
         root.addView(TextView(this).apply {
-            text = "Premi uno alla volta i tasti del volante (frecce, OK, brano avanti/indietro, volume, voce, telefono). " +
-                "Ogni tasto che arriva all'app compare qui sotto e finisce nei log. Se un tasto non compare, l'auto non lo passa alle app.\n" +
-                "Per uscire: tasto indietro dell'auto, oppure tieni premuto un tasto per 3 secondi. All'uscita il log parte da solo."
+            text = getString(R.string.kt_help)
             setTextColor(theme.textDim)
             textSize = 17f
             setPadding(0, dp(8), 0, dp(12))
@@ -60,11 +58,10 @@ class KeyTestActivity : Activity() {
         root.addView(list, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         Diag.event("prova volante: aperta")
-        add("In attesa dei tasti…")
+        add(getString(R.string.kt_waiting))
         startMediaSession()
         WheelKeys.testListener = { via, e -> runOnUiThread { record(via, e) } }
-        add(if (WheelKeys.serviceConnected) "Servizio comandi al volante: attivo (vede i tasti prima del sistema)"
-            else "Servizio comandi al volante: non attivo (si vede solo quello che arriva all'app)")
+        add(getString(if (WheelKeys.serviceConnected) R.string.kt_service_on else R.string.kt_service_off))
     }
 
     /** Alcune auto mandano i tasti multimediali solo all'app che ha una sessione media attiva. */
@@ -75,7 +72,7 @@ class KeyTestActivity : Activity() {
                 override fun onMediaButtonEvent(i: Intent): Boolean {
                     @Suppress("DEPRECATION")
                     val ev = i.getParcelableExtra<KeyEvent>(Intent.EXTRA_KEY_EVENT)
-                    if (ev != null) record("SESSIONE MEDIA", ev)
+                    if (ev != null) record(getString(R.string.kt_media), ev)
                     return true
                 }
             })
@@ -100,11 +97,11 @@ class KeyTestActivity : Activity() {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_BACK && event.action == KeyEvent.ACTION_UP &&
             !PadManager.isPadDevice(event.device)) {
-            record("TASTO", event)
+            record(getString(R.string.kt_key), event)
             finish()
             return true
         }
-        record("TASTO", event)
+        record(getString(R.string.kt_key), event)
         if (event.action == KeyEvent.ACTION_DOWN) {
             if (event.repeatCount == 0) { holdCode = event.keyCode; holdSince = System.currentTimeMillis() }
             else if (event.keyCode == holdCode && System.currentTimeMillis() - holdSince > 3000) finish()
@@ -115,7 +112,7 @@ class KeyTestActivity : Activity() {
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         val dev = ev.device
         if (!PadManager.isPadDevice(dev) && ev.action == MotionEvent.ACTION_SCROLL) {
-            add("${clock.format(Date())}  ROTELLA  v=${ev.getAxisValue(MotionEvent.AXIS_VSCROLL)} h=${ev.getAxisValue(MotionEvent.AXIS_HSCROLL)}  ${dev?.name}")
+            add("${clock.format(Date())}  ${getString(R.string.kt_wheel_scroll)}  v=${ev.getAxisValue(MotionEvent.AXIS_VSCROLL)} h=${ev.getAxisValue(MotionEvent.AXIS_HSCROLL)}  ${dev?.name}")
             Diag.event("prova volante ROTELLA v=${ev.getAxisValue(MotionEvent.AXIS_VSCROLL)} dispositivo=${dev?.name}")
         }
         return super.dispatchGenericMotionEvent(ev)
@@ -125,20 +122,20 @@ class KeyTestActivity : Activity() {
         if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount > 0) return
         val dev = e.device
         val src = sourceName(e.source)
-        val act = if (e.action == KeyEvent.ACTION_DOWN) "giù" else if (e.action == KeyEvent.ACTION_UP) "su" else "az${e.action}"
+        val act = if (e.action == KeyEvent.ACTION_DOWN) getString(R.string.kt_down) else if (e.action == KeyEvent.ACTION_UP) getString(R.string.kt_up) else "${e.action}"
         val name = KeyEvent.keyCodeToString(e.keyCode).removePrefix("KEYCODE_")
-        val line = "$via $name ($act) codice=${e.keyCode} scan=${e.scanCode} fonte=$src dispositivo=${dev?.name ?: "?"} id=${e.deviceId}"
+        val line = getString(R.string.kt_line, via, name, act, e.keyCode, e.scanCode, src, dev?.name ?: "?", e.deviceId)
         if (e.action == KeyEvent.ACTION_DOWN) add("${clock.format(Date())}  $line")
         if (count++ < 300) Diag.event("prova volante $line")
     }
 
     private fun sourceName(s: Int): String {
         val names = ArrayList<String>()
-        if (s and InputDevice.SOURCE_KEYBOARD == InputDevice.SOURCE_KEYBOARD) names.add("tastiera")
-        if (s and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD) names.add("pad")
-        if (s and InputDevice.SOURCE_DPAD == InputDevice.SOURCE_DPAD) names.add("dpad")
-        if (s and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK) names.add("joystick")
-        if (s and InputDevice.SOURCE_ROTARY_ENCODER == InputDevice.SOURCE_ROTARY_ENCODER) names.add("rotella")
+        if (s and InputDevice.SOURCE_KEYBOARD == InputDevice.SOURCE_KEYBOARD) names.add(getString(R.string.src_keyboard))
+        if (s and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD) names.add(getString(R.string.src_pad))
+        if (s and InputDevice.SOURCE_DPAD == InputDevice.SOURCE_DPAD) names.add(getString(R.string.src_dpad))
+        if (s and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK) names.add(getString(R.string.src_joystick))
+        if (s and InputDevice.SOURCE_ROTARY_ENCODER == InputDevice.SOURCE_ROTARY_ENCODER) names.add(getString(R.string.src_rotary))
         return if (names.isEmpty()) "0x" + Integer.toHexString(s) else names.joinToString("+")
     }
 

@@ -1,14 +1,36 @@
 {
   "id": "quiz-ai",
   "nome": "Quiz AI",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Domande sempre nuove create dall'intelligenza artificiale, da 1 a 4 giocatori",
   "giocatori": "1-4",
-  "input": ["pad"],
+  "input": [
+    "pad"
+  ],
   "colore": "#FFB547",
   "ordine": 3,
   "autore": "MG4 Games",
   "licenza": "MIT",
   "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
-  "rete": true
+  "rete": true,
+  "nomi": {
+    "it": "Quiz AI",
+    "en": "AI Quiz",
+    "es": "Quiz IA",
+    "de": "KI-Quiz",
+    "fr": "Quiz IA",
+    "pl": "Quiz AI",
+    "tr": "YZ Bilgi Yarışması",
+    "pt": "Quiz IA"
+  },
+  "descrizioni": {
+    "it": "Domande sempre nuove create dall'intelligenza artificiale, da 1 a 4 giocatori",
+    "en": "Always new questions written by artificial intelligence, 1 to 4 players",
+    "es": "Preguntas siempre nuevas creadas por la inteligencia artificial, de 1 a 4 jugadores",
+    "de": "Immer neue Fragen von der künstlichen Intelligenz, 1 bis 4 Spieler",
+    "fr": "Des questions toujours nouvelles créées par l'intelligence artificielle, de 1 à 4 joueurs",
+    "pl": "Zawsze nowe pytania tworzone przez sztuczną inteligencję, od 1 do 4 graczy",
+    "tr": "Yapay zekânın hazırladığı hep yeni sorular, 1-4 oyuncu",
+    "pt": "Perguntas sempre novas criadas pela inteligência artificial, de 1 a 4 jogadores"
+  }
 }

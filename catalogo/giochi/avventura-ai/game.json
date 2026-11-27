@@ -1,14 +1,36 @@
 {
   "id": "avventura-ai",
   "nome": "Avventura illustrata",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Una storia a bivi scritta e disegnata dall'intelligenza artificiale: scegli tu come va avanti",
   "giocatori": "1-4",
-  "input": ["pad"],
+  "input": [
+    "pad"
+  ],
   "colore": "#C8A2FF",
   "ordine": 4,
   "autore": "MG4 Games",
   "licenza": "MIT",
   "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
-  "rete": true
+  "rete": true,
+  "nomi": {
+    "it": "Avventura illustrata",
+    "en": "Illustrated adventure",
+    "es": "Aventura ilustrada",
+    "de": "Illustriertes Abenteuer",
+    "fr": "Aventure illustrée",
+    "pl": "Ilustrowana przygoda",
+    "tr": "Resimli macera",
+    "pt": "Aventura ilustrada"
+  },
+  "descrizioni": {
+    "it": "Una storia a bivi scritta e disegnata dall'intelligenza artificiale: scegli tu come va avanti",
+    "en": "A branching story written and drawn by artificial intelligence: you choose how it goes on",
+    "es": "Una historia con decisiones escrita y dibujada por la inteligencia artificial: tú eliges cómo sigue",
+    "de": "Eine verzweigte Geschichte, geschrieben und gezeichnet von der künstlichen Intelligenz: Du entscheidest, wie es weitergeht",
+    "fr": "Une histoire à embranchements écrite et dessinée par l'intelligence artificielle : à vous de choisir la suite",
+    "pl": "Historia z wyborami pisana i rysowana przez sztuczną inteligencję: ty decydujesz, co dalej",
+    "tr": "Yapay zekânın yazıp çizdiği dallanan bir hikâye: nasıl devam edeceğini sen seç",
+    "pt": "Uma história com escolhas escrita e desenhada pela inteligência artificial: tu escolhes como continua"
+  }
 }

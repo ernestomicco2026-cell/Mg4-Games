@@ -55,9 +55,9 @@ object GameLibrary {
         val j = JSONObject(txt)
         return GameInfo(
             id = id, // il nome della cartella è quello che conta per aprire il gioco
-            name = j.optString("nome", id),
+            name = Txt.pick(j, "nome", "nomi", id),
             version = versionOverride ?: j.optString("versione", ""),
-            description = j.optString("descrizione", ""),
+            description = Txt.pick(j, "descrizione", "descrizioni"),
             players = j.optString("giocatori", "1"),
             author = j.optString("autore", ""),
             license = j.optString("licenza", ""),

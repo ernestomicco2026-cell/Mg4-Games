@@ -13,6 +13,7 @@ import android.os.SystemClock
 import android.view.KeyEvent
 import java.io.IOException
 import java.util.concurrent.CopyOnWriteArraySet
+import java.util.Locale
 import kotlin.math.abs
 
 /**
@@ -37,7 +38,7 @@ object DirectPad {
     @Volatile var name: String? = null
         private set
     /** Stato leggibile, per la schermata Collega pad e il log. */
-    @Volatile var status: String = "nessun pad"
+    @Volatile var status: String = Txt.s(R.string.dp_idle)
         private set
 
     private val keys = FloatArray(17)
@@ -56,8 +57,13 @@ object DirectPad {
 
     fun addListener(l: () -> Unit) { listeners.add(l) }
     fun removeListener(l: () -> Unit) { listeners.remove(l) }
-    private fun changed(s: String) {
+    /** true se l'ultimo collegamento chiesto dall'utente non è riuscito (la schermata lo mostra). */
+    @Volatile var failed = false
+        private set
+
+    private fun changed(s: String, fail: Boolean = false) {
         status = s
+        failed = fail
         Diag.put("bt.diretto", s)
         ui.post { listeners.forEach { it() } }
     }
@@ -83,7 +89,7 @@ object DirectPad {
 
     private fun remembered(): BluetoothDevice? {
         val addr = app.getSharedPreferences(PREFS, 0).getString("addr", null) ?: return null
-        return try { BluetoothAdapter.getDefaultAdapter()?.getRemoteDevice(addr) } catch (e: Exception) { null }
+        return try { BtAdapter.get()?.getRemoteDevice(addr) } catch (e: Exception) { null }
     }
 
     fun remember(d: BluetoothDevice) {
@@ -92,7 +98,7 @@ object DirectPad {
 
     fun forget() {
         app.getSharedPreferences(PREFS, 0).edit().remove("addr").apply()
-        disconnect("pad dimenticato")
+        disconnect(Txt.s(R.string.dp_forgotten), always = true)
     }
 
     // ---------------------------------------------------------------- collegamento in uscita
@@ -104,16 +110,16 @@ object DirectPad {
         remember(d)
         Thread({
             val label = d.name ?: d.address
-            if (!quiet) changed("collego $label…")
+            if (!quiet) changed(Txt.s(R.string.dp_connecting, label))
             try {
-                BluetoothAdapter.getDefaultAdapter()?.cancelDiscovery()
+                BtAdapter.get()?.cancelDiscovery()
                 val c = open(d, PSM_CTRL)
                 val i = try { open(d, PSM_INTR) } catch (e: IOException) { closeQuiet(c); throw e }
                 session(c, i, label, "in uscita")
             } catch (e: Throwable) {
                 val why = (e.cause ?: e).let { it.javaClass.simpleName + (it.message?.let { m -> ": $m" } ?: "") }
                 if (!quiet) Diag.event("pad diretto: collegamento a $label non riuscito ($why)")
-                changed(if (quiet) status else "collegamento non riuscito: $why. Premi un tasto sul pad o rimettilo in associazione.")
+                if (!quiet) changed(Txt.s(R.string.dp_failed, why), fail = true)
             } finally {
                 connecting = false
             }
@@ -142,7 +148,7 @@ object DirectPad {
 
     /** Quando il pad si riaccende (tasto Home) è lui a chiamare l'auto: restiamo in ascolto sui due canali. */
     private fun listen() {
-        val a = BluetoothAdapter.getDefaultAdapter() ?: return
+        val a = BtAdapter.get() ?: return
         val servers = try {
             val m = a.javaClass.getMethod("listenUsingL2capOn", Int::class.javaPrimitiveType)
             Pair(m.invoke(a, PSM_CTRL) as BluetoothServerSocket, m.invoke(a, PSM_INTR) as BluetoothServerSocket)
@@ -176,7 +182,7 @@ object DirectPad {
         reportsLogged = 0
         idsSeen.clear()
         Diag.event("pad diretto: $label collegato ($how)")
-        changed("collegato: $label")
+        changed(Txt.s(R.string.dp_connected, label))
         LogUploader.requestNow()
         val buf = ByteArray(512)
         try {
@@ -189,18 +195,18 @@ object DirectPad {
         } catch (e: IOException) {
             Diag.event("pad diretto: $label scollegato (${e.message})")
         } finally {
-            disconnect("scollegato: $label")
+            disconnect(Txt.s(R.string.dp_disconnected, label))
         }
     }
 
-    private fun disconnect(why: String) {
+    private fun disconnect(why: String, always: Boolean = false) {
         closeQuiet(intr); closeQuiet(ctrl)
         intr = null; ctrl = null
         val was = name != null
         name = null
         synchronized(lock) { keys.fill(0f); axes.fill(0f) }
         releaseMenuKeys()
-        if (was || why == "pad dimenticato") changed(why)
+        if (was || always) changed(why)
     }
 
     private fun closeQuiet(s: java.io.Closeable?) = try { s?.close() } catch (e: Exception) { }
@@ -277,7 +283,7 @@ object DirectPad {
 
     private fun hex(b: ByteArray, n: Int): String {
         val sb = StringBuilder(n * 3)
-        for (k in 0 until n) sb.append(String.format("%02x ", b[k].toInt() and 0xFF))
+        for (k in 0 until n) sb.append(String.format(Locale.US, "%02x ", b[k].toInt() and 0xFF))
         return sb.toString().trim()
     }
 

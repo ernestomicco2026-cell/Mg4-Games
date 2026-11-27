@@ -77,7 +77,7 @@ class PadManager {
     fun wheel(button: Int, down: Boolean) {
         if (button !in 0..16) return
         synchronized(lock) {
-            val p = pads[WHEEL_ID] ?: Pad(WHEEL_ID, "Volante", false).also { pads[WHEEL_ID] = it }
+            val p = pads[WHEEL_ID] ?: Pad(WHEEL_ID, Txt.s(R.string.pad_wheel), false).also { pads[WHEEL_ID] = it }
             p.keys[button] = if (down) 1f else 0f
             // il volante va sempre in fondo all'elenco
             pads.remove(WHEEL_ID); pads[WHEEL_ID] = p
@@ -105,7 +105,7 @@ class PadManager {
                 if (p.deviceId == WHEEL_ID) continue
                 emit(p.deviceId, p.name, buttons(p), p.axes)
             }
-            DirectPad.snapshot()?.let { (b, a) -> emit(DirectPad.ID, DirectPad.name ?: "Pad Bluetooth", b, a) }
+            DirectPad.snapshot()?.let { (b, a) -> emit(DirectPad.ID, DirectPad.name ?: Txt.s(R.string.pad_bt), b, a) }
             pads[WHEEL_ID]?.let { emit(it.deviceId, it.name, buttons(it), it.axes) }
         }
         sb.append(']')
@@ -130,7 +130,7 @@ class PadManager {
         if (dev == null) return null
         pads[dev.id]?.let { return it }
         val rightOnZ = dev.getMotionRange(MotionEvent.AXIS_Z) != null && dev.getMotionRange(MotionEvent.AXIS_RZ) != null
-        val p = Pad(dev.id, dev.name ?: "Pad", rightOnZ)
+        val p = Pad(dev.id, dev.name ?: Txt.s(R.string.pad_generic), rightOnZ)
         pads[dev.id] = p
         return p
     }

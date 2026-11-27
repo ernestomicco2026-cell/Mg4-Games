@@ -20,7 +20,7 @@ object Diag {
     private val values = LinkedHashMap<String, String>()
     private val events = ArrayDeque<String>()
     private val lock = Any()
-    private val clock = SimpleDateFormat("HH:mm:ss", Locale.ROOT)
+    private val clock = SimpleDateFormat("HH:mm:ss", Locale.US)
 
     @Volatile private var appCtx: Context? = null
 
@@ -67,7 +67,7 @@ object Diag {
     fun buildLog(ctx: Context): String {
         val sb = StringBuilder()
         sb.append("MG4 Games ").append(AppInfo.versionName(ctx)).append(" (").append(AppInfo.versionCode(ctx)).append(")\n")
-        sb.append(SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.ITALY).format(Date())).append('\n')
+        sb.append(SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.US).format(Date())).append('\n')
         sb.append("Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(") · ")
             .append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(" · ").append(Build.DISPLAY).append("\n\n")
         sb.append("===== VALORI ATTUALI =====\n")
@@ -107,7 +107,7 @@ object Diag {
                 val sw = java.io.StringWriter()
                 e.printStackTrace(java.io.PrintWriter(sw))
                 crashFile(ctx).writeText(
-                    SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.ITALY).format(Date()) +
+                    SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.US).format(Date()) +
                         " · thread ${t.name} · versione ${AppInfo.versionName(ctx)}\n" + sw
                 )
             } catch (ignored: Throwable) {

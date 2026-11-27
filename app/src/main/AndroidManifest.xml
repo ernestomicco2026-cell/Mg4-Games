@@ -21,12 +21,10 @@
     <!-- permesso di sistema (chiave delle app MG4): associare il pad senza finestre di conferma -->
     <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" tools:ignore="ProtectedPermissions" />
 
-    <!-- profilo pad del sistema (sperimentale, solo su richiesta dell'utente): installare e accendere un overlay
-         per il Bluetooth dell'auto, abilitare il servizio HID, riavviare l'infotainment. Permessi di sistema
-         concessi perché l'app è firmata con la chiave delle app MG4. -->
-    <uses-permission android:name="android.permission.INSTALL_PACKAGES" tools:ignore="ProtectedPermissions" />
+    <!-- profilo pad del sistema: solo ripristino (spegnere e togliere l'overlay delle versioni 0.4.5-0.4.15,
+         rimettere il servizio HID di fabbrica, riavviare l'infotainment). Permessi di sistema concessi perché
+         l'app è firmata con la chiave delle app MG4. -->
     <uses-permission android:name="android.permission.DELETE_PACKAGES" tools:ignore="ProtectedPermissions" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" tools:ignore="ProtectedPermissions" />

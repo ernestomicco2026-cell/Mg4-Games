@@ -4,27 +4,49 @@ import * as THREE from './three.module.min.js';
 
 const P = window.MG4Pad;
 const host = window.MG4Host || null;
-let L = 'it';
-try { L = ((host && host.lang ? host.lang() : navigator.language) || 'it').slice(0, 2); } catch (e) {}
-if (L !== 'it') L = 'en';
-const T = {
-  it: { sub: 'Gara elettrica arcade · da 1 a 4 giocatori', track: 'Pista', laps: 'Giri', cpu: 'Avversari', start: 'Inizia',
+const L = window.MG4Lang ? MG4Lang.code : 'it';
+const T = (window.MG4Lang ? MG4Lang.pick : (t => t.it))({
+  it: { title: 'Kart <span>elettrico</span>', sub: 'Gara elettrica arcade · da 1 a 4 giocatori', track: 'Pista', laps: 'Giri', cpu: 'Avversari', start: 'Inizia',
         easy: 'Facili', normal: 'Normali', hard: 'Veloci', hint: 'Croce: scegli · A: inizia · tieni premuto B per uscire',
         ctrl: 'A accelera · B frena · levetta sterza · X usa il bonus · Start torna al menu', lap: 'Giro', go: 'VIA!', finish: 'ARRIVO!',
-        res: 'Classifica', again: 'A: menu', turbo: 'TURBO', onda: 'ONDA', none: '—', cpuName: 'CPU', you: 'G' },
-  en: { sub: 'Arcade electric racing · 1 to 4 players', track: 'Track', laps: 'Laps', cpu: 'Opponents', start: 'Start',
+        res: 'Classifica', again: 'A: menu', turbo: 'TURBO', onda: 'ONDA', none: '—', cpuName: 'CPU', you: 'G', tracks: ['Colline verdi', 'Costa al tramonto', 'Città di notte'] },
+  en: { title: 'Electric <span>kart</span>', sub: 'Arcade electric racing · 1 to 4 players', track: 'Track', laps: 'Laps', cpu: 'Opponents', start: 'Start',
         easy: 'Easy', normal: 'Normal', hard: 'Fast', hint: 'D-pad: choose · A: start · hold B to exit',
         ctrl: 'A accelerate · B brake · stick steer · X use bonus · Start back to menu', lap: 'Lap', go: 'GO!', finish: 'FINISH!',
-        res: 'Results', again: 'A: menu', turbo: 'TURBO', onda: 'WAVE', none: '—', cpuName: 'CPU', you: 'P' }
-}[L];
+        res: 'Results', again: 'A: menu', turbo: 'TURBO', onda: 'WAVE', none: '—', cpuName: 'CPU', you: 'P', tracks: ['Green hills', 'Sunset coast', 'Night city'] },
+  es: { title: 'Kart <span>eléctrico</span>', sub: 'Carreras eléctricas arcade · de 1 a 4 jugadores', track: 'Circuito', laps: 'Vueltas', cpu: 'Rivales', start: 'Empezar',
+        easy: 'Fáciles', normal: 'Normales', hard: 'Rápidos', hint: 'Cruceta: elegir · A: empezar · mantén B para salir',
+        ctrl: 'A acelera · B frena · palanca gira · X usa el bonus · Start vuelve al menú', lap: 'Vuelta', go: '¡YA!', finish: '¡META!',
+        res: 'Clasificación', again: 'A: menú', turbo: 'TURBO', onda: 'ONDA', none: '—', cpuName: 'CPU', you: 'J', tracks: ['Colinas verdes', 'Costa al atardecer', 'Ciudad de noche'] },
+  de: { title: 'Elektro-<span>Kart</span>', sub: 'Elektrisches Arcade-Rennen · 1 bis 4 Spieler', track: 'Strecke', laps: 'Runden', cpu: 'Gegner', start: 'Start',
+        easy: 'Leicht', normal: 'Normal', hard: 'Schnell', hint: 'Steuerkreuz: wählen · A: starten · B halten zum Beenden',
+        ctrl: 'A Gas · B Bremse · Stick lenken · X Bonus nutzen · Start zurück zum Menü', lap: 'Runde', go: 'LOS!', finish: 'ZIEL!',
+        res: 'Ergebnis', again: 'A: Menü', turbo: 'TURBO', onda: 'WELLE', none: '—', cpuName: 'CPU', you: 'S', tracks: ['Grüne Hügel', 'Küste bei Sonnenuntergang', 'Stadt bei Nacht'] },
+  fr: { title: 'Kart <span>électrique</span>', sub: 'Course électrique arcade · de 1 à 4 joueurs', track: 'Circuit', laps: 'Tours', cpu: 'Adversaires', start: 'Commencer',
+        easy: 'Faciles', normal: 'Normaux', hard: 'Rapides', hint: 'Croix : choisir · A : commencer · maintenez B pour quitter',
+        ctrl: 'A accélère · B freine · stick : diriger · X : bonus · Start : menu', lap: 'Tour', go: 'PARTEZ !', finish: 'ARRIVÉE !',
+        res: 'Classement', again: 'A : menu', turbo: 'TURBO', onda: 'ONDE', none: '—', cpuName: 'CPU', you: 'J', tracks: ['Collines vertes', 'Côte au couchant', 'Ville de nuit'] },
+  pl: { title: 'Elektryczny <span>gokart</span>', sub: 'Elektryczne wyścigi arcade · od 1 do 4 graczy', track: 'Tor', laps: 'Okrążenia', cpu: 'Rywale', start: 'Start',
+        easy: 'Łatwi', normal: 'Normalni', hard: 'Szybcy', hint: 'Krzyżak: wybór · A: start · przytrzymaj B, aby wyjść',
+        ctrl: 'A gaz · B hamulec · gałka skręt · X bonus · Start menu', lap: 'Okrążenie', go: 'START!', finish: 'META!',
+        res: 'Wyniki', again: 'A: menu', turbo: 'TURBO', onda: 'FALA', none: '—', cpuName: 'CPU', you: 'G', tracks: ['Zielone wzgórza', 'Wybrzeże o zachodzie', 'Miasto nocą'] },
+  tr: { title: 'Elektrikli <span>kart</span>', sub: 'Elektrikli arcade yarış · 1-4 oyuncu', track: 'Pist', laps: 'Tur', cpu: 'Rakipler', start: 'Başla',
+        easy: 'Kolay', normal: 'Normal', hard: 'Hızlı', hint: 'Yön tuşu: seç · A: başla · çıkmak için B\'yi basılı tut',
+        ctrl: 'A gaz · B fren · çubuk direksiyon · X bonus · Start menüye dön', lap: 'Tur', go: 'BAŞLA!', finish: 'BİTİŞ!',
+        res: 'Sıralama', again: 'A: menü', turbo: 'TURBO', onda: 'DALGA', none: '—', cpuName: 'CPU', you: 'O', tracks: ['Yeşil tepeler', 'Gün batımında sahil', 'Gece şehri'] },
+  pt: { title: 'Kart <span>elétrico</span>', sub: 'Corrida elétrica arcade · de 1 a 4 jogadores', track: 'Pista', laps: 'Voltas', cpu: 'Adversários', start: 'Começar',
+        easy: 'Fáceis', normal: 'Normais', hard: 'Rápidos', hint: 'Cruzeta: escolher · A: começar · mantém B para sair',
+        ctrl: 'A acelera · B trava · manípulo vira · X usa o bónus · Start volta ao menu', lap: 'Volta', go: 'JÁ!', finish: 'META!',
+        res: 'Classificação', again: 'A: menu', turbo: 'TURBO', onda: 'ONDA', none: '—', cpuName: 'CPU', you: 'J', tracks: ['Colinas verdes', 'Costa ao pôr do sol', 'Cidade à noite'] }
+});
 
 // ------------------------------------------------------------------ piste
 const TRACKS = [
-  { name: { it: 'Colline verdi', en: 'Green hills' }, sky: 0x8fd3ff, ground: 0x5cae4f, fog: 0xbfe6ff,
+  { sky: 0x8fd3ff, ground: 0x5cae4f, fog: 0xbfe6ff,
     pts: [[0, 0], [60, -10], [110, 20], [130, 80], [100, 130], [40, 140], [10, 110], [-30, 130], [-90, 110], [-110, 60], [-80, 20], [-40, 30]] },
-  { name: { it: 'Costa al tramonto', en: 'Sunset coast' }, sky: 0xffa76b, ground: 0xd8c07a, fog: 0xffc995,
+  { sky: 0xffa76b, ground: 0xd8c07a, fog: 0xffc995,
     pts: [[0, 0], [80, 0], [140, 30], [150, 90], [110, 110], [70, 80], [30, 100], [40, 160], [-20, 190], [-90, 160], [-110, 90], [-70, 50], [-90, 10], [-50, -20]] },
-  { name: { it: 'Città di notte', en: 'Night city' }, sky: 0x101830, ground: 0x2b2f3a, fog: 0x1a2240, night: true,
+  { sky: 0x101830, ground: 0x2b2f3a, fog: 0x1a2240, night: true,
     pts: [[0, 0], [90, 0], [100, 60], [40, 70], [40, 130], [110, 140], [110, 200], [-40, 200], [-50, 120], [-100, 110], [-100, 30], [-40, 20]] }
 ];
 const W = 9;          // metà larghezza della strada
@@ -308,8 +330,8 @@ function log(m) { try { if (host && host.log) host.log(m); } catch (e) {} }
 
 // ------------------------------------------------------------------ menu
 function drawMenu() {
-  const rows = [[T.track, TRACKS[opt.track].name[L]], [T.laps, laps()], [T.cpu, [T.easy, T.normal, T.hard][opt.cpu]]];
-  let h = '<h1>Kart <span>elettrico</span></h1><div class="sub">' + T.sub + '</div>';
+  const rows = [[T.track, T.tracks[opt.track]], [T.laps, laps()], [T.cpu, [T.easy, T.normal, T.hard][opt.cpu]]];
+  let h = '<h1>' + T.title + '</h1><div class="sub">' + T.sub + '</div>';
   rows.forEach((r, i) => { h += '<div class="row' + (menuRow === i ? ' sel' : '') + '">' + r[0] + '<span class="v">◀ ' + esc(r[1]) + ' ▶</span></div>'; });
   h += '<div class="row' + (menuRow === 3 ? ' sel' : '') + '"><b>' + T.start + '</b></div><div class="hint">' + T.hint + '</div><div class="hint">' + T.ctrl + '</div>';
   const m = document.getElementById('menu'); m.innerHTML = h; m.style.display = 'flex';

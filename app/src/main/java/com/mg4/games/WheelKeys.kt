@@ -73,7 +73,7 @@ object WheelKeys {
      * Restituisce true se il tasto è stato usato da MG4 Games (e quindi non cambia volume o brano).
      */
     fun fromService(e: KeyEvent): Boolean {
-        testListener?.invoke("ACCESSIBILITÀ", e)
+        testListener?.invoke(Txt.s(R.string.kt_access), e)
         val act = current ?: return false
         if (!isWheel(e.keyCode)) return false
         if (e.action != KeyEvent.ACTION_DOWN && e.action != KeyEvent.ACTION_UP) return false

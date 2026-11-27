@@ -1,7 +1,7 @@
 {
   "id": "gem-fighter",
   "nome": "Gem Fighter",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Sfida di gemme, anche in due",
   "giocatori": "1-2",
   "input": [
@@ -13,5 +13,25 @@
   "licenza": "MIT",
   "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/gemFighter.html",
   "rete": false,
-  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log",
+  "nomi": {
+    "it": "Gem Fighter",
+    "en": "Gem Fighter",
+    "es": "Gem Fighter",
+    "de": "Gem Fighter",
+    "fr": "Gem Fighter",
+    "pl": "Gem Fighter",
+    "tr": "Gem Fighter",
+    "pt": "Gem Fighter"
+  },
+  "descrizioni": {
+    "it": "Sfida di gemme, anche in due",
+    "en": "Gem duel, two players too",
+    "es": "Duelo de gemas, también para dos",
+    "de": "Edelstein-Duell, auch zu zweit",
+    "fr": "Duel de gemmes, à deux aussi",
+    "pl": "Pojedynek klejnotów, także we dwoje",
+    "tr": "Mücevher düellosu, iki kişilik de",
+    "pt": "Duelo de gemas, também a dois"
+  }
 }

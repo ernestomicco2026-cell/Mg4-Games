@@ -3,7 +3,7 @@
  * Dentro l'app passa da MG4Host.ai: l'app aggiunge l'ID dell'auto e chiama il Worker.
  * Fuori dall'app (browser, prove) risponde con dati di esempio, così il gioco si può provare.
  *
- *   MG4AI.lang                       -> "it" o "en" (lingua dell'auto)
+ *   MG4AI.lang                       -> lingua dell'auto: it, en, es, de, fr, pl, tr o pt (le altre diventano en)
  *   MG4AI.ask("/ai/quiz", {...})     -> Promise {ok, stato, dati, errore}
  *   MG4AI.online                     -> true se dentro l'app con ponte AI
  */
@@ -11,9 +11,11 @@
   'use strict';
   var host = (typeof window.MG4Host !== 'undefined' && window.MG4Host) ? window.MG4Host : null;
   var online = !!(host && host.ai && host.aiTake);
+  var LINGUE = ['it', 'en', 'es', 'de', 'fr', 'pl', 'tr', 'pt'];
   var lang = 'it';
-  try { lang = (host && host.lang ? host.lang() : (navigator.language || 'it')).slice(0, 2).toLowerCase(); } catch (e) {}
-  if (lang !== 'it') lang = 'en';
+  try { lang = String((host && host.lang ? host.lang() : (navigator.language || 'it')) || 'it').slice(0, 2).toLowerCase(); } catch (e) {}
+  if (window.MG4Lang && MG4Lang.code) lang = MG4Lang.code;
+  if (LINGUE.indexOf(lang) < 0) lang = 'en';
   var seq = 0, waiting = {};
 
   window.mg4AiReady = function (id) {
@@ -84,12 +86,12 @@
   function demo(path, body) {
     var L = MG4AI.lang;
     if (path === '/ai/quiz') {
-      return { ok: true, stato: 200, dati: { domande: DQ[L].map(function (q) { return { d: q[0], r: q[1], giusta: q[2] }; }) } };
+      return { ok: true, stato: 200, dati: { domande: (DQ[L] || DQ.en).map(function (q) { return { d: q[0], r: q[1], giusta: q[2] }; }) } };
     }
     if (path === '/ai/storia') {
       var n = (body.passi || []).length;
       var fine = n >= 2;
-      return { ok: true, stato: 200, dati: { testo: DS[L][Math.min(n, 2)], scelte: fine ? [] : DC[L], fine: fine, immagine: 'demo scene' } };
+      return { ok: true, stato: 200, dati: { testo: (DS[L] || DS.en)[Math.min(n, 2)], scelte: fine ? [] : (DC[L] || DC.en), fine: fine, immagine: 'demo scene' } };
     }
     if (path === '/ai/immagine') return { ok: true, stato: 200, dati: { img: svg(String(body.descrizione || '').length) } };
     if (path === '/ai/stato') return { ok: true, stato: 200, dati: { usati: {}, limiti: {} } };
@@ -102,14 +104,32 @@
           ai_non_configurata: 'Il servizio AI non è ancora attivo.', tempo: 'L\'AI non ha risposto in tempo. Riprova.', generico: 'Qualcosa è andato storto. Riprova.' },
     en: { rete: 'Internet needed: check the car connection.', limite_auto: 'You used all of today\'s AI requests. Try again tomorrow!',
           limite_totale: 'The AI worked too hard today. Try again tomorrow!', auto_non_riconosciuta: 'Car not recognised by the service.',
-          ai_non_configurata: 'The AI service is not active yet.', tempo: 'The AI did not answer in time. Try again.', generico: 'Something went wrong. Try again.' }
+          ai_non_configurata: 'The AI service is not active yet.', tempo: 'The AI did not answer in time. Try again.', generico: 'Something went wrong. Try again.' },
+    es: { rete: 'Hace falta internet: comprueba la conexión del coche.', limite_auto: 'Has usado todas las peticiones de IA de hoy. ¡Vuelve a intentarlo mañana!',
+          limite_totale: 'Hoy la IA ha trabajado demasiado para todos. ¡Vuelve a intentarlo mañana!', auto_non_riconosciuta: 'El servicio no reconoce el coche.',
+          ai_non_configurata: 'El servicio de IA aún no está activo.', tempo: 'La IA no ha respondido a tiempo. Inténtalo de nuevo.', generico: 'Algo ha ido mal. Inténtalo de nuevo.' },
+    de: { rete: 'Internet nötig: Prüfe die Verbindung des Autos.', limite_auto: 'Du hast alle KI-Anfragen für heute verbraucht. Versuch es morgen wieder!',
+          limite_totale: 'Die KI hat heute für alle zu viel gearbeitet. Versuch es morgen wieder!', auto_non_riconosciuta: 'Auto vom Dienst nicht erkannt.',
+          ai_non_configurata: 'Der KI-Dienst ist noch nicht aktiv.', tempo: 'Die KI hat nicht rechtzeitig geantwortet. Versuch es noch einmal.', generico: 'Etwas ist schiefgelaufen. Versuch es noch einmal.' },
+    fr: { rete: 'Internet nécessaire : vérifiez la connexion de la voiture.', limite_auto: 'Vous avez utilisé toutes les demandes IA du jour. Réessayez demain !',
+          limite_totale: 'L\'IA a trop travaillé pour tout le monde aujourd\'hui. Réessayez demain !', auto_non_riconosciuta: 'Voiture non reconnue par le service.',
+          ai_non_configurata: 'Le service IA n\'est pas encore actif.', tempo: 'L\'IA n\'a pas répondu à temps. Réessayez.', generico: 'Un problème est survenu. Réessayez.' },
+    pl: { rete: 'Potrzebny internet: sprawdź połączenie samochodu.', limite_auto: 'Wykorzystano wszystkie dzisiejsze zapytania AI. Spróbuj jutro!',
+          limite_totale: 'AI pracowała dziś za dużo dla wszystkich. Spróbuj jutro!', auto_non_riconosciuta: 'Usługa nie rozpoznaje samochodu.',
+          ai_non_configurata: 'Usługa AI nie jest jeszcze aktywna.', tempo: 'AI nie odpowiedziała na czas. Spróbuj ponownie.', generico: 'Coś poszło nie tak. Spróbuj ponownie.' },
+    tr: { rete: 'İnternet gerekli: aracın bağlantısını kontrol et.', limite_auto: 'Bugünkü tüm YZ isteklerini kullandın. Yarın tekrar dene!',
+          limite_totale: 'YZ bugün herkes için çok çalıştı. Yarın tekrar dene!', auto_non_riconosciuta: 'Araç hizmet tarafından tanınmadı.',
+          ai_non_configurata: 'YZ hizmeti henüz etkin değil.', tempo: 'YZ zamanında yanıt vermedi. Tekrar dene.', generico: 'Bir şeyler ters gitti. Tekrar dene.' },
+    pt: { rete: 'É preciso internet: verifica a ligação do carro.', limite_auto: 'Usaste todos os pedidos de IA de hoje. Tenta outra vez amanhã!',
+          limite_totale: 'Hoje a IA trabalhou demais para todos. Tenta outra vez amanhã!', auto_non_riconosciuta: 'Carro não reconhecido pelo serviço.',
+          ai_non_configurata: 'O serviço de IA ainda não está ativo.', tempo: 'A IA não respondeu a tempo. Tenta outra vez.', generico: 'Algo correu mal. Tenta outra vez.' }
   };
 
   var MG4AI = {
     lang: lang,
     online: online,
     ask: ask,
-    message: function (err) { var m = MESSAGGI[MG4AI.lang]; return m[err] || m.generico; }
+    message: function (err) { var m = MESSAGGI[MG4AI.lang] || MESSAGGI.en; return m[err] || m.generico; }
   };
   window.MG4AI = MG4AI;
 })();

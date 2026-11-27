@@ -2,36 +2,103 @@
 (function () {
   'use strict';
   var P = MG4Pad, L = MG4AI.lang;
+  var LINGUE = ['it', 'en', 'es', 'de', 'fr', 'pl', 'tr', 'pt'];
   var T = {
-    it: { cat: 'Categoria', diff: 'Difficoltà', num: 'Domande', img: 'Round con immagine', start: 'Inizia', yes: 'Sì', no: 'No',
+    it: { title: 'Quiz <span>AI</span>', cat: 'Categoria', diff: 'Difficoltà', num: 'Domande', img: 'Round con immagine', start: 'Inizia', yes: 'Sì', no: 'No',
           hint: 'Croce: scegli · A: inizia · tieni premuto B per uscire', loading: 'L\'AI sta preparando le domande…',
           loadingImg: 'L\'AI sta disegnando…', q: 'Domanda', of: 'di', imgq: 'Cosa c\'è nell\'immagine?', player: 'Giocatore',
           end: 'Classifica', again: 'A: nuova partita · tieni premuto B per uscire', retry: 'A: riprova · B: menu',
-          next: 'A: avanti', time: 's', demo: 'modalità prova (fuori dall\'app)', press: 'Premete A, B, X o Y per rispondere',
-          cats: { generale: 'Cultura generale', geografia: 'Geografia', storia: 'Storia', scienza: 'Scienza', sport: 'Sport',
-                  cinema: 'Cinema', musica: 'Musica', auto: 'Auto e motori', animali: 'Animali', cibo: 'Cibo' },
-          diffs: { facile: 'Facile', media: 'Media', difficile: 'Difficile' } },
-    en: { cat: 'Category', diff: 'Difficulty', num: 'Questions', img: 'Picture round', start: 'Start', yes: 'Yes', no: 'No',
+          next: 'A: avanti', demo: 'modalità prova (fuori dall\'app)', press: 'Premete A, B, X o Y per rispondere',
+          cats: ['Cultura generale', 'Geografia', 'Storia', 'Scienza', 'Sport', 'Cinema', 'Musica', 'Auto e motori', 'Animali', 'Cibo'],
+          diffs: ['Facile', 'Media', 'Difficile'] },
+    en: { title: '<span>AI</span> Quiz', cat: 'Category', diff: 'Difficulty', num: 'Questions', img: 'Picture round', start: 'Start', yes: 'Yes', no: 'No',
           hint: 'D-pad: choose · A: start · hold B to exit', loading: 'The AI is writing the questions…',
           loadingImg: 'The AI is drawing…', q: 'Question', of: 'of', imgq: 'What is in the picture?', player: 'Player',
           end: 'Ranking', again: 'A: new game · hold B to exit', retry: 'A: retry · B: menu',
-          next: 'A: next', time: 's', demo: 'test mode (outside the app)', press: 'Press A, B, X or Y to answer',
-          cats: { generale: 'General knowledge', geografia: 'Geography', storia: 'History', scienza: 'Science', sport: 'Sport',
-                  cinema: 'Movies', musica: 'Music', auto: 'Cars', animali: 'Animals', cibo: 'Food' },
-          diffs: { facile: 'Easy', media: 'Medium', difficile: 'Hard' } }
-  }[L];
+          next: 'A: next', demo: 'test mode (outside the app)', press: 'Press A, B, X or Y to answer',
+          cats: ['General knowledge', 'Geography', 'History', 'Science', 'Sport', 'Movies', 'Music', 'Cars', 'Animals', 'Food'],
+          diffs: ['Easy', 'Medium', 'Hard'] },
+    es: { title: 'Quiz <span>IA</span>', cat: 'Categoría', diff: 'Dificultad', num: 'Preguntas', img: 'Ronda con imagen', start: 'Empezar', yes: 'Sí', no: 'No',
+          hint: 'Cruceta: elegir · A: empezar · mantén B para salir', loading: 'La IA está preparando las preguntas…',
+          loadingImg: 'La IA está dibujando…', q: 'Pregunta', of: 'de', imgq: '¿Qué hay en la imagen?', player: 'Jugador',
+          end: 'Clasificación', again: 'A: nueva partida · mantén B para salir', retry: 'A: reintentar · B: menú',
+          next: 'A: siguiente', demo: 'modo de prueba (fuera de la app)', press: 'Pulsad A, B, X o Y para responder',
+          cats: ['Cultura general', 'Geografía', 'Historia', 'Ciencia', 'Deporte', 'Cine', 'Música', 'Coches y motores', 'Animales', 'Comida'],
+          diffs: ['Fácil', 'Media', 'Difícil'] },
+    de: { title: '<span>KI</span>-Quiz', cat: 'Kategorie', diff: 'Schwierigkeit', num: 'Fragen', img: 'Bilderrunde', start: 'Start', yes: 'Ja', no: 'Nein',
+          hint: 'Steuerkreuz: wählen · A: starten · B halten zum Beenden', loading: 'Die KI bereitet die Fragen vor…',
+          loadingImg: 'Die KI zeichnet…', q: 'Frage', of: 'von', imgq: 'Was ist auf dem Bild?', player: 'Spieler',
+          end: 'Rangliste', again: 'A: neues Spiel · B halten zum Beenden', retry: 'A: nochmal · B: Menü',
+          next: 'A: weiter', demo: 'Testmodus (außerhalb der App)', press: 'Drückt A, B, X oder Y zum Antworten',
+          cats: ['Allgemeinwissen', 'Geografie', 'Geschichte', 'Wissenschaft', 'Sport', 'Kino', 'Musik', 'Autos und Motoren', 'Tiere', 'Essen'],
+          diffs: ['Leicht', 'Mittel', 'Schwer'] },
+    fr: { title: 'Quiz <span>IA</span>', cat: 'Catégorie', diff: 'Difficulté', num: 'Questions', img: 'Manche en image', start: 'Commencer', yes: 'Oui', no: 'Non',
+          hint: 'Croix : choisir · A : commencer · maintenez B pour quitter', loading: 'L\'IA prépare les questions…',
+          loadingImg: 'L\'IA dessine…', q: 'Question', of: 'sur', imgq: 'Qu\'y a-t-il sur l\'image ?', player: 'Joueur',
+          end: 'Classement', again: 'A : nouvelle partie · maintenez B pour quitter', retry: 'A : réessayer · B : menu',
+          next: 'A : suivant', demo: 'mode essai (hors de l\'app)', press: 'Appuyez sur A, B, X ou Y pour répondre',
+          cats: ['Culture générale', 'Géographie', 'Histoire', 'Sciences', 'Sport', 'Cinéma', 'Musique', 'Autos et moteurs', 'Animaux', 'Cuisine'],
+          diffs: ['Facile', 'Moyen', 'Difficile'] },
+    pl: { title: 'Quiz <span>AI</span>', cat: 'Kategoria', diff: 'Trudność', num: 'Pytania', img: 'Runda z obrazkiem', start: 'Start', yes: 'Tak', no: 'Nie',
+          hint: 'Krzyżak: wybór · A: start · przytrzymaj B, aby wyjść', loading: 'AI przygotowuje pytania…',
+          loadingImg: 'AI rysuje…', q: 'Pytanie', of: 'z', imgq: 'Co jest na obrazku?', player: 'Gracz',
+          end: 'Ranking', again: 'A: nowa gra · przytrzymaj B, aby wyjść', retry: 'A: ponów · B: menu',
+          next: 'A: dalej', demo: 'tryb próbny (poza aplikacją)', press: 'Naciśnijcie A, B, X lub Y, aby odpowiedzieć',
+          cats: ['Wiedza ogólna', 'Geografia', 'Historia', 'Nauka', 'Sport', 'Kino', 'Muzyka', 'Samochody', 'Zwierzęta', 'Jedzenie'],
+          diffs: ['Łatwy', 'Średni', 'Trudny'] },
+    tr: { title: '<span>YZ</span> Bilgi Yarışması', cat: 'Kategori', diff: 'Zorluk', num: 'Sorular', img: 'Resimli tur', start: 'Başla', yes: 'Evet', no: 'Hayır',
+          hint: 'Yön tuşu: seç · A: başla · çıkmak için B\'yi basılı tut', loading: 'YZ soruları hazırlıyor…',
+          loadingImg: 'YZ çiziyor…', q: 'Soru', of: '/', imgq: 'Resimde ne var?', player: 'Oyuncu',
+          end: 'Sıralama', again: 'A: yeni oyun · çıkmak için B\'yi basılı tut', retry: 'A: tekrar dene · B: menü',
+          next: 'A: ileri', demo: 'deneme modu (uygulama dışında)', press: 'Yanıtlamak için A, B, X veya Y\'ye basın',
+          cats: ['Genel kültür', 'Coğrafya', 'Tarih', 'Bilim', 'Spor', 'Sinema', 'Müzik', 'Arabalar', 'Hayvanlar', 'Yemek'],
+          diffs: ['Kolay', 'Orta', 'Zor'] },
+    pt: { title: 'Quiz <span>IA</span>', cat: 'Categoria', diff: 'Dificuldade', num: 'Perguntas', img: 'Ronda com imagem', start: 'Começar', yes: 'Sim', no: 'Não',
+          hint: 'Cruzeta: escolher · A: começar · mantém B para sair', loading: 'A IA está a preparar as perguntas…',
+          loadingImg: 'A IA está a desenhar…', q: 'Pergunta', of: 'de', imgq: 'O que há na imagem?', player: 'Jogador',
+          end: 'Classificação', again: 'A: novo jogo · mantém B para sair', retry: 'A: tentar de novo · B: menu',
+          next: 'A: seguinte', demo: 'modo de teste (fora da app)', press: 'Carreguem em A, B, X ou Y para responder',
+          cats: ['Cultura geral', 'Geografia', 'História', 'Ciência', 'Desporto', 'Cinema', 'Música', 'Carros e motores', 'Animais', 'Comida'],
+          diffs: ['Fácil', 'Média', 'Difícil'] }
+  };
+  if (!T[L]) L = 'en';
+  T = T[L];
+  document.getElementById('qt').innerHTML = T.title;
 
-  // soggetti per il round con immagine: [inglese per l'AI, italiano, inglese]
-  var SOGG = [['a lighthouse on a cliff', 'Faro', 'Lighthouse'], ['a hot air balloon', 'Mongolfiera', 'Hot air balloon'],
-    ['a penguin', 'Pinguino', 'Penguin'], ['a volcano', 'Vulcano', 'Volcano'], ['a windmill', 'Mulino a vento', 'Windmill'],
-    ['a submarine', 'Sottomarino', 'Submarine'], ['a giraffe', 'Giraffa', 'Giraffe'], ['a castle', 'Castello', 'Castle'],
-    ['a guitar', 'Chitarra', 'Guitar'], ['a pizza', 'Pizza', 'Pizza'], ['a rocket', 'Razzo', 'Rocket'], ['an octopus', 'Polpo', 'Octopus'],
-    ['a snowman', 'Pupazzo di neve', 'Snowman'], ['a tractor', 'Trattore', 'Tractor'], ['a parrot', 'Pappagallo', 'Parrot'],
-    ['a cactus', 'Cactus', 'Cactus'], ['a lion', 'Leone', 'Lion'], ['an umbrella', 'Ombrello', 'Umbrella'], ['a robot', 'Robot', 'Robot'],
-    ['a sailboat', 'Barca a vela', 'Sailboat'], ['a dragonfly', 'Libellula', 'Dragonfly'], ['a bicycle', 'Bicicletta', 'Bicycle'],
-    ['a teapot', 'Teiera', 'Teapot'], ['a pyramid', 'Piramide', 'Pyramid'], ['a koala', 'Koala', 'Koala'], ['a helicopter', 'Elicottero', 'Helicopter'],
-    ['a strawberry', 'Fragola', 'Strawberry'], ['a whale', 'Balena', 'Whale'], ['a cupcake', 'Dolcetto', 'Cupcake'], ['a mushroom', 'Fungo', 'Mushroom'],
-    ['an electric car charging', 'Auto in ricarica', 'Charging car'], ['a waterfall', 'Cascata', 'Waterfall']];
+  // soggetti per il round con immagine: [inglese per l'AI, nomi in it, en, es, de, fr, pl, tr, pt]
+  var SOGG = [
+    ['a lighthouse on a cliff', 'Faro', 'Lighthouse', 'Faro', 'Leuchtturm', 'Phare', 'Latarnia morska', 'Deniz feneri', 'Farol'],
+    ['a hot air balloon', 'Mongolfiera', 'Hot air balloon', 'Globo aerostático', 'Heißluftballon', 'Montgolfière', 'Balon', 'Sıcak hava balonu', 'Balão de ar quente'],
+    ['a penguin', 'Pinguino', 'Penguin', 'Pingüino', 'Pinguin', 'Manchot', 'Pingwin', 'Penguen', 'Pinguim'],
+    ['a volcano', 'Vulcano', 'Volcano', 'Volcán', 'Vulkan', 'Volcan', 'Wulkan', 'Yanardağ', 'Vulcão'],
+    ['a windmill', 'Mulino a vento', 'Windmill', 'Molino de viento', 'Windmühle', 'Moulin à vent', 'Wiatrak', 'Yel değirmeni', 'Moinho de vento'],
+    ['a submarine', 'Sottomarino', 'Submarine', 'Submarino', 'U-Boot', 'Sous-marin', 'Łódź podwodna', 'Denizaltı', 'Submarino'],
+    ['a giraffe', 'Giraffa', 'Giraffe', 'Jirafa', 'Giraffe', 'Girafe', 'Żyrafa', 'Zürafa', 'Girafa'],
+    ['a castle', 'Castello', 'Castle', 'Castillo', 'Burg', 'Château', 'Zamek', 'Şato', 'Castelo'],
+    ['a guitar', 'Chitarra', 'Guitar', 'Guitarra', 'Gitarre', 'Guitare', 'Gitara', 'Gitar', 'Guitarra'],
+    ['a pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Piza'],
+    ['a rocket', 'Razzo', 'Rocket', 'Cohete', 'Rakete', 'Fusée', 'Rakieta', 'Roket', 'Foguetão'],
+    ['an octopus', 'Polpo', 'Octopus', 'Pulpo', 'Krake', 'Pieuvre', 'Ośmiornica', 'Ahtapot', 'Polvo'],
+    ['a snowman', 'Pupazzo di neve', 'Snowman', 'Muñeco de nieve', 'Schneemann', 'Bonhomme de neige', 'Bałwan', 'Kardan adam', 'Boneco de neve'],
+    ['a tractor', 'Trattore', 'Tractor', 'Tractor', 'Traktor', 'Tracteur', 'Traktor', 'Traktör', 'Trator'],
+    ['a parrot', 'Pappagallo', 'Parrot', 'Loro', 'Papagei', 'Perroquet', 'Papuga', 'Papağan', 'Papagaio'],
+    ['a cactus', 'Cactus', 'Cactus', 'Cactus', 'Kaktus', 'Cactus', 'Kaktus', 'Kaktüs', 'Cato'],
+    ['a lion', 'Leone', 'Lion', 'León', 'Löwe', 'Lion', 'Lew', 'Aslan', 'Leão'],
+    ['an umbrella', 'Ombrello', 'Umbrella', 'Paraguas', 'Regenschirm', 'Parapluie', 'Parasol', 'Şemsiye', 'Guarda-chuva'],
+    ['a robot', 'Robot', 'Robot', 'Robot', 'Roboter', 'Robot', 'Robot', 'Robot', 'Robô'],
+    ['a sailboat', 'Barca a vela', 'Sailboat', 'Velero', 'Segelboot', 'Voilier', 'Żaglówka', 'Yelkenli', 'Veleiro'],
+    ['a dragonfly', 'Libellula', 'Dragonfly', 'Libélula', 'Libelle', 'Libellule', 'Ważka', 'Yusufçuk', 'Libélula'],
+    ['a bicycle', 'Bicicletta', 'Bicycle', 'Bicicleta', 'Fahrrad', 'Vélo', 'Rower', 'Bisiklet', 'Bicicleta'],
+    ['a teapot', 'Teiera', 'Teapot', 'Tetera', 'Teekanne', 'Théière', 'Czajniczek', 'Demlik', 'Bule'],
+    ['a pyramid', 'Piramide', 'Pyramid', 'Pirámide', 'Pyramide', 'Pyramide', 'Piramida', 'Piramit', 'Pirâmide'],
+    ['a koala', 'Koala', 'Koala', 'Koala', 'Koala', 'Koala', 'Koala', 'Koala', 'Coala'],
+    ['a helicopter', 'Elicottero', 'Helicopter', 'Helicóptero', 'Hubschrauber', 'Hélicoptère', 'Helikopter', 'Helikopter', 'Helicóptero'],
+    ['a strawberry', 'Fragola', 'Strawberry', 'Fresa', 'Erdbeere', 'Fraise', 'Truskawka', 'Çilek', 'Morango'],
+    ['a whale', 'Balena', 'Whale', 'Ballena', 'Wal', 'Baleine', 'Wieloryb', 'Balina', 'Baleia'],
+    ['a cupcake', 'Dolcetto', 'Cupcake', 'Magdalena', 'Muffin', 'Cupcake', 'Babeczka', 'Kek', 'Queque'],
+    ['a mushroom', 'Fungo', 'Mushroom', 'Seta', 'Pilz', 'Champignon', 'Grzyb', 'Mantar', 'Cogumelo'],
+    ['an electric car charging', 'Auto in ricarica', 'Charging car', 'Coche cargando', 'Ladendes Auto', 'Voiture en recharge', 'Ładujący się samochód', 'Şarj olan araba', 'Carro a carregar'],
+    ['a waterfall', 'Cascata', 'Waterfall', 'Cascada', 'Wasserfall', 'Cascade', 'Wodospad', 'Şelale', 'Cascata']];
 
   var CATS = ['generale', 'geografia', 'storia', 'scienza', 'sport', 'cinema', 'musica', 'auto', 'animali', 'cibo'];
   var DIFFS = ['facile', 'media', 'difficile'];
@@ -59,7 +126,7 @@
 
   // ---------------------------------------------------------------- menu
   function drawMenu() {
-    var rows = [[T.cat, T.cats[CATS[opt.cat]]], [T.diff, T.diffs[DIFFS[opt.diff]]], [T.num, [5, 10][opt.num]], [T.img, opt.img ? T.yes : T.no]];
+    var rows = [[T.cat, T.cats[opt.cat]], [T.diff, T.diffs[opt.diff]], [T.num, [5, 10][opt.num]], [T.img, opt.img ? T.yes : T.no]];
     var h = '<div class="menu">';
     rows.forEach(function (r, i) { h += '<div class="row' + (row === i ? ' sel' : '') + '">' + r[0] + '<span class="v">' + esc(r[1]) + '</span></div>'; });
     h += '<div class="row' + (row === 4 ? ' sel' : '') + '"><b>' + T.start + '</b></div></div><div class="hint">' + T.hint + '</div>';
@@ -147,7 +214,7 @@
       var w = setInterval(function () { if (imgRound.stato !== 'attesa') { clearInterval(w); imgRound.stato === 'pronta' ? askImage() : end(); } }, 300);
       return;
     }
-    var nomi = imgRound.soggetti.map(function (s) { return L === 'it' ? s[1] : s[2]; });
+    var nomi = imgRound.soggetti.map(function (s) { return s[1 + LINGUE.indexOf(L)]; });
     var giusto = nomi[0], mix = shuffle(nomi.slice());
     cur = { d: T.imgq, r: mix, giusta: mix.indexOf(giusto), label: T.img, img: imgRound.img };
     imgRound = null;

@@ -6,9 +6,33 @@
  */
 (function () {
   'use strict';
+
+  var T = MG4Lang.pick({
+    it: { load: 'Carico la ROM…', help: 'A = A · B o X = B · Select e Start come sul NES', exit: 'Uscita: tasto Home del pad, oppure Select + Start insieme',
+          err: 'Errore dell\'emulatore', unsupported: 'ROM non supportata', missing: 'ROM non disponibile (%s)', unreachable: 'ROM non raggiungibile' },
+    en: { load: 'Loading the ROM…', help: 'A = A · B or X = B · Select and Start as on the NES', exit: 'Exit: pad Home button, or Select + Start together',
+          err: 'Emulator error', unsupported: 'ROM not supported', missing: 'ROM not available (%s)', unreachable: 'ROM not reachable' },
+    es: { load: 'Cargando la ROM…', help: 'A = A · B o X = B · Select y Start como en la NES', exit: 'Salir: botón Home del mando, o Select + Start a la vez',
+          err: 'Error del emulador', unsupported: 'ROM no compatible', missing: 'ROM no disponible (%s)', unreachable: 'ROM no accesible' },
+    de: { load: 'ROM wird geladen…', help: 'A = A · B oder X = B · Select und Start wie beim NES', exit: 'Beenden: Home-Taste am Controller oder Select + Start zusammen',
+          err: 'Emulatorfehler', unsupported: 'ROM nicht unterstützt', missing: 'ROM nicht verfügbar (%s)', unreachable: 'ROM nicht erreichbar' },
+    fr: { load: 'Chargement de la ROM…', help: 'A = A · B ou X = B · Select et Start comme sur la NES', exit: 'Quitter : touche Home de la manette, ou Select + Start ensemble',
+          err: 'Erreur de l\'émulateur', unsupported: 'ROM non prise en charge', missing: 'ROM indisponible (%s)', unreachable: 'ROM inaccessible' },
+    pl: { load: 'Wczytuję ROM…', help: 'A = A · B lub X = B · Select i Start jak w NES', exit: 'Wyjście: przycisk Home na padzie lub Select + Start razem',
+          err: 'Błąd emulatora', unsupported: 'Nieobsługiwany ROM', missing: 'ROM niedostępny (%s)', unreachable: 'ROM nieosiągalny' },
+    tr: { load: 'ROM yükleniyor…', help: 'A = A · B veya X = B · Select ve Start NES\'teki gibi', exit: 'Çıkış: oyun kolunun Home tuşu veya birlikte Select + Start',
+          err: 'Emülatör hatası', unsupported: 'ROM desteklenmiyor', missing: 'ROM kullanılamıyor (%s)', unreachable: 'ROM\'a ulaşılamıyor' },
+    pt: { load: 'A carregar a ROM…', help: 'A = A · B ou X = B · Select e Start como na NES', exit: 'Sair: botão Home do comando, ou Select + Start juntos',
+          err: 'Erro do emulador', unsupported: 'ROM não suportada', missing: 'ROM indisponível (%s)', unreachable: 'ROM inacessível' }
+  });
   var host = window.MG4Host || null;
   var msg = document.getElementById('msg');
   var aiuto = document.getElementById('aiuto');
+  msg.textContent = T.load;
+  aiuto.innerHTML = '';
+  aiuto.appendChild(document.createTextNode(T.help));
+  aiuto.appendChild(document.createElement('br'));
+  aiuto.appendChild(document.createTextNode(T.exit));
   var C = jsnes.Controller;
   var browser = null;
   var running = false;
@@ -28,9 +52,9 @@
     x.responseType = 'arraybuffer';
     x.onload = function () {
       if (x.status === 200 && x.response && x.response.byteLength > 16) done(null, new Uint8Array(x.response));
-      else done(new Error('ROM non disponibile (' + x.status + ')'));
+      else done(new Error(T.missing.replace('%s', x.status)));
     };
-    x.onerror = function () { done(new Error('ROM non raggiungibile')); };
+    x.onerror = function () { done(new Error(T.unreachable)); };
     x.send();
   }
 
@@ -77,7 +101,7 @@
     browser = new jsnes.Browser({
       container: document.getElementById('schermo'),
       onError: function (e) {
-        show('Errore dell\'emulatore');
+        show(T.err);
         log('errore emulatore: ' + (e && e.message));
       }
     });
@@ -89,7 +113,7 @@
     try {
       browser.nes.loadROM(data);
     } catch (e) {
-      show('ROM non supportata');
+      show(T.unsupported);
       log('ROM non supportata: ' + e.message);
       return;
     }

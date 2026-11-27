@@ -1,7 +1,7 @@
 {
   "id": "tank-combat",
   "nome": "Tank Combat",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Carri armati a ondate",
   "giocatori": "1",
   "input": [
@@ -13,5 +13,25 @@
   "licenza": "MIT",
   "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/tankCombat.html",
   "rete": false,
-  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log",
+  "nomi": {
+    "it": "Tank Combat",
+    "en": "Tank Combat",
+    "es": "Tank Combat",
+    "de": "Tank Combat",
+    "fr": "Tank Combat",
+    "pl": "Tank Combat",
+    "tr": "Tank Combat",
+    "pt": "Tank Combat"
+  },
+  "descrizioni": {
+    "it": "Carri armati a ondate",
+    "en": "Tanks in waves",
+    "es": "Tanques en oleadas",
+    "de": "Panzer in Wellen",
+    "fr": "Chars d'assaut par vagues",
+    "pl": "Czołgi falami",
+    "tr": "Dalgalar hâlinde tanklar",
+    "pt": "Tanques em vagas"
+  }
 }

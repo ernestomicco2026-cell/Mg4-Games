@@ -26,16 +26,16 @@ object RomScanner {
     fun roots(): List<Pair<File, String>> {
         val out = ArrayList<Pair<File, String>>()
         val internal = Environment.getExternalStorageDirectory()
-        if (internal.canRead()) out.add(internal to "Memoria interna")
+        if (internal.canRead()) out.add(internal to Txt.s(R.string.rom_internal))
         File("/storage").listFiles()?.forEach { d ->
             val n = d.name.lowercase(Locale.ROOT)
             if (n == "emulated" || n == "self" || !d.isDirectory || !d.canRead()) return@forEach
-            out.add(d to "USB ${d.name}")
+            out.add(d to Txt.s(R.string.rom_usb, d.name))
         }
         // alcune unità montano le chiavette altrove
         listOf("/mnt/usb", "/mnt/udisk", "/mnt/media_rw/udisk", "/storage/udisk").forEach { p ->
             val d = File(p)
-            if (d.isDirectory && d.canRead() && out.none { it.first.canonicalPath == d.canonicalPath }) out.add(d to "USB ${d.name}")
+            if (d.isDirectory && d.canRead() && out.none { it.first.canonicalPath == d.canonicalPath }) out.add(d to Txt.s(R.string.rom_usb, d.name))
         }
         return out
     }

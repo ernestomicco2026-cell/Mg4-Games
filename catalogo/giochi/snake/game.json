@@ -1,7 +1,7 @@
 {
   "id": "snake",
   "nome": "Snake",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Il serpente, anche contro il computer",
   "giocatori": "1",
   "input": [
@@ -13,5 +13,25 @@
   "licenza": "MIT",
   "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/snake.html",
   "rete": false,
-  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log",
+  "nomi": {
+    "it": "Snake",
+    "en": "Snake",
+    "es": "Snake",
+    "de": "Snake",
+    "fr": "Snake",
+    "pl": "Snake",
+    "tr": "Snake",
+    "pt": "Snake"
+  },
+  "descrizioni": {
+    "it": "Il serpente, anche contro il computer",
+    "en": "The snake, also against the computer",
+    "es": "La serpiente, también contra el ordenador",
+    "de": "Die Schlange, auch gegen den Computer",
+    "fr": "Le serpent, aussi contre l'ordinateur",
+    "pl": "Wąż, także przeciw komputerowi",
+    "tr": "Yılan, bilgisayara karşı da",
+    "pt": "A cobra, também contra o computador"
+  }
 }

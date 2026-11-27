@@ -54,7 +54,7 @@ class GamesActivity : Activity() {
             setPadding(dp(48), dp(32), dp(48), dp(24))
         }
         root.addView(TextView(this).apply {
-            text = "Giochi"
+            text = getString(R.string.games_title)
             setTextColor(theme.text)
             textSize = 34f
             typeface = Typeface.DEFAULT_BOLD
@@ -76,8 +76,8 @@ class GamesActivity : Activity() {
         val games = GameLibrary.list(this)
         games.forEachIndexed { i, g ->
             val lines = mutableListOf(playersLabel(g.players), g.description)
-            if (g.author.isNotBlank()) lines.add("${g.author}  ·  ${g.license}" + if (g.downloaded) "  ·  scaricato" else "")
-            val tile = Tiles.make(this, theme, g.name, lines, accent = g.color ?: theme.accent) {
+            if (g.author.isNotBlank()) lines.add("${g.author}  ·  ${g.license}" + if (g.downloaded) "  ·  " + getString(R.string.games_downloaded) else "")
+            val tile = Tiles.make(this, theme, g.name, lines) {
                 startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, g.id))
             }
             val lp = LinearLayout.LayoutParams(dp(380), dp(280))
@@ -86,7 +86,7 @@ class GamesActivity : Activity() {
             tiles.add(tile)
         }
 
-        val dl = Tiles.make(this, theme, "+ Scarica giochi", listOf("Nuovi giochi dal catalogo", "Serve internet")) {
+        val dl = Tiles.make(this, theme, getString(R.string.games_dl), listOf(getString(R.string.games_dl_sub1), getString(R.string.games_dl_sub2))) {
             startActivity(Intent(this, CatalogActivity::class.java))
         }
         val dlLp = LinearLayout.LayoutParams(dp(300), dp(280))
@@ -95,7 +95,7 @@ class GamesActivity : Activity() {
         tiles.add(dl)
 
         root.addView(TextView(this).apply {
-            text = if (games.isEmpty()) "Nessun gioco trovato" else "A gioca  ·  B indietro  ·  Usare solo con l'auto ferma"
+            text = getString(if (games.isEmpty()) R.string.games_empty else R.string.games_hint)
             setTextColor(theme.textDim)
             textSize = 16f
         })
@@ -105,8 +105,8 @@ class GamesActivity : Activity() {
     }
 
     private fun playersLabel(p: String) = when (p) {
-        "1" -> "1 giocatore"
-        else -> "$p giocatori"
+        "1" -> getString(R.string.players_one)
+        else -> getString(R.string.players_many, p)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {

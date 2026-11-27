@@ -11,13 +11,21 @@ android {
         applicationId 'com.mg4.games'
         minSdk 28
         targetSdk 34
-        versionCode 22
-        versionName '0.5.0'
+        versionCode 23
+        versionName '0.5.1'
 
-        // Token del repository privato dei log (stesso del launcher): tools/log-token.txt, escluso da git.
+        // Chiave del ponte dei log (APP_KEY, uguale per tutte le app MG4): tools/log-token.txt, escluso da git.
         def logFile = rootProject.file('tools/log-token.txt')
         def logToken = logFile.exists() ? logFile.text.trim() : ''
         buildConfigField 'String', 'LOG_TOKEN', "\"${logToken}\""
+        // Indirizzo del ponte dei log (Worker Cloudflare "mg4-log-ponte"): tools/log-relay.txt o variabile MG4_LOG_RELAY.
+        // La chiave in log-token.txt è la APP_KEY del ponte e serve solo a consegnare log.
+        def relayFile = rootProject.file('tools/log-relay.txt')
+        def logRelay = (System.getenv('MG4_LOG_RELAY') ?: (relayFile.exists() ? relayFile.text : '')).trim().replaceAll('/+$', '')
+        if (!logRelay.startsWith('https://') || logToken.isEmpty()) {
+            logger.warn("ATTENZIONE: manca tools/log-relay.txt o tools/log-token.txt: questo APK non invierà i log.")
+        }
+        buildConfigField 'String', 'LOG_RELAY', "\"${logRelay}\""
         // Indirizzo del servizio dei giochi (catalogo e registrazione dell'auto, nessuna chiave).
         buildConfigField 'String', 'CATALOG_URL', '"https://mg4-games.ernesto-micco2026.workers.dev"'
     }

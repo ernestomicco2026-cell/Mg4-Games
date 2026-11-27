@@ -72,7 +72,7 @@ class RetroActivity : Activity() {
             setPadding(dp(48), dp(32), dp(48), dp(24))
         }
         root.addView(TextView(this).apply {
-            text = "Retro · NES"
+            text = getString(R.string.retro_title)
             setTextColor(theme.text)
             textSize = 34f
             typeface = Typeface.DEFAULT_BOLD
@@ -87,18 +87,15 @@ class RetroActivity : Activity() {
         root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
 
         when {
-            scanning -> list.addView(note(theme, "Cerco le ROM nella memoria e sulle chiavette USB…"))
-            needsPermission() -> list.addView(note(theme, "Serve il permesso di leggere la memoria per trovare le ROM. Premi X per chiederlo di nuovo."))
+            scanning -> list.addView(note(theme, getString(R.string.retro_scanning)))
+            needsPermission() -> list.addView(note(theme, getString(R.string.retro_perm)))
             roms.isEmpty() -> list.addView(note(theme,
-                "Nessuna ROM trovata.\n\nCopia i tuoi file .nes in una cartella (per esempio \"ROM\") della chiavetta USB " +
-                    "o della memoria interna, poi premi X per cercare di nuovo.\n\nL'app non contiene ROM: usa solo giochi che possiedi " +
-                    "o giochi homebrew liberi."))
+                getString(R.string.retro_none)))
             else -> roms.forEach { r -> list.addView(row(theme, r)) }
         }
 
         root.addView(TextView(this).apply {
-            text = (if (roms.isNotEmpty()) "${roms.size} ROM  ·  " else "") +
-                "A gioca  ·  X cerca di nuovo  ·  B indietro  ·  Emulatore JSNES (Ben Firshman, Apache-2.0)"
+            text = (if (roms.isNotEmpty()) getString(R.string.retro_count, roms.size) else "") + getString(R.string.retro_hint)
             setTextColor(theme.textDim)
             textSize = 16f
         })

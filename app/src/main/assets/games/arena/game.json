@@ -4,12 +4,35 @@
   "versione": "1.0.0",
   "descrizione": "Sfida 1 contro 1 con potenziamenti",
   "giocatori": "1-2",
-  "input": ["pad", "tastiera"],
+  "input": [
+    "pad",
+    "tastiera"
+  ],
   "copertina": "",
   "colore": "#3D8BFF",
   "ordine": 1,
   "autore": "MG4 Games",
   "licenza": "MIT",
   "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
-  "rete": false
+  "rete": false,
+  "nomi": {
+    "it": "Arena",
+    "en": "Arena",
+    "es": "Arena",
+    "de": "Arena",
+    "fr": "Arène",
+    "pl": "Arena",
+    "tr": "Arena",
+    "pt": "Arena"
+  },
+  "descrizioni": {
+    "it": "Sfida 1 contro 1 con potenziamenti",
+    "en": "1 versus 1 duel with power-ups",
+    "es": "Duelo 1 contra 1 con potenciadores",
+    "de": "1-gegen-1-Duell mit Power-ups",
+    "fr": "Duel 1 contre 1 avec bonus",
+    "pl": "Pojedynek 1 na 1 z ulepszeniami",
+    "tr": "Güçlendirmeli 1'e 1 düello",
+    "pt": "Duelo 1 contra 1 com bónus"
+  }
 }

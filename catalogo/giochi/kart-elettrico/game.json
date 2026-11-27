@@ -1,14 +1,36 @@
 {
   "id": "kart-elettrico",
   "nome": "Kart elettrico",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Gara arcade 3D su tre piste, fino a 4 giocatori a schermo diviso. Serve una WebView aggiornata",
   "giocatori": "1-4",
-  "input": ["pad"],
+  "input": [
+    "pad"
+  ],
   "colore": "#35E07A",
   "ordine": 1,
   "autore": "MG4 Games · three.js (three.js authors, MIT)",
   "licenza": "MIT",
   "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
-  "rete": false
+  "rete": false,
+  "nomi": {
+    "it": "Kart elettrico",
+    "en": "Electric kart",
+    "es": "Kart eléctrico",
+    "de": "Elektro-Kart",
+    "fr": "Kart électrique",
+    "pl": "Elektryczny gokart",
+    "tr": "Elektrikli kart",
+    "pt": "Kart elétrico"
+  },
+  "descrizioni": {
+    "it": "Gara arcade 3D su tre piste, fino a 4 giocatori a schermo diviso. Serve una WebView aggiornata",
+    "en": "Arcade 3D racing on three tracks, up to 4 players in split screen. Needs an updated WebView",
+    "es": "Carreras arcade 3D en tres circuitos, hasta 4 jugadores en pantalla dividida. Necesita una WebView actualizada",
+    "de": "3D-Arcade-Rennen auf drei Strecken, bis zu 4 Spieler im geteilten Bildschirm. Benötigt eine aktuelle WebView",
+    "fr": "Course arcade 3D sur trois circuits, jusqu'à 4 joueurs en écran partagé. Nécessite une WebView à jour",
+    "pl": "Wyścigi 3D arcade na trzech torach, do 4 graczy na podzielonym ekranie. Wymaga aktualnego WebView",
+    "tr": "Üç pistte 3B arcade yarış, bölünmüş ekranda 4 oyuncuya kadar. Güncel bir WebView gerekir",
+    "pt": "Corridas arcade 3D em três pistas, até 4 jogadores em ecrã dividido. Precisa de uma WebView atualizada"
+  }
 }

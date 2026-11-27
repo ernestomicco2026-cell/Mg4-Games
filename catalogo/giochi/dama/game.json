@@ -1,7 +1,7 @@
 {
   "id": "dama",
   "nome": "Dama",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Contro il computer o in due · col tocco",
   "giocatori": "1-2",
   "input": [
@@ -13,5 +13,25 @@
   "licenza": "MIT",
   "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/checkers.html",
   "rete": false,
-  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log"
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, FPS nei log",
+  "nomi": {
+    "it": "Dama",
+    "en": "Checkers",
+    "es": "Damas",
+    "de": "Dame",
+    "fr": "Dames",
+    "pl": "Warcaby",
+    "tr": "Dama",
+    "pt": "Damas"
+  },
+  "descrizioni": {
+    "it": "Contro il computer o in due · col tocco",
+    "en": "Against the computer or two players · touch",
+    "es": "Contra el ordenador o para dos · táctil",
+    "de": "Gegen den Computer oder zu zweit · Touch",
+    "fr": "Contre l'ordinateur ou à deux · tactile",
+    "pl": "Przeciw komputerowi lub we dwoje · dotyk",
+    "tr": "Bilgisayara karşı veya iki kişi · dokunmatik",
+    "pt": "Contra o computador ou a dois · toque"
+  }
 }

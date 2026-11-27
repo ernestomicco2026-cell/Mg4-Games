@@ -39,7 +39,7 @@ object HidSafety {
     }
 
     private fun restartBluetooth() {
-        val a = BluetoothAdapter.getDefaultAdapter() ?: return
+        val a = BtAdapter.get() ?: return
         if (!a.isEnabled) return
         @Suppress("DEPRECATION") a.disable()
         var t = 0

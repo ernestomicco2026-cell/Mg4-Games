@@ -7,6 +7,42 @@
 (function () {
   'use strict';
 
+  // testi in 8 lingue (MG4Lang sceglie quella dell'auto)
+  var T = MG4Lang.pick({
+    it: { cpuWins: 'Vince il computer', pWins: 'Vince il giocatore %n', point: 'Punto al giocatore %n', cpu: ' (computer)', triple: 'Triplo', turbo: 'Turbo', shield: 'Scudo',
+          p1: 'G1', p2: 'G2', vs: '1 contro 1', two: 'Due giocatori: %a  vs  %b', one: 'Un pad collegato: giochi contro il computer', none: 'Collega un pad (o usa la tastiera)',
+          pressA: 'Premi A per iniziare', ctrl: 'Stick sinistro muove  ·  stick destro mira e spara  ·  A o grilletto spara  ·  Start pausa',
+          first: 'Primo a %n punti  ·  Usare solo con l\'auto ferma', bExit: 'B esce', pause: 'Pausa', items: ['Riprendi', 'Ricomincia', 'Esci'], again: 'A rivincita  ·  B esci' },
+    en: { cpuWins: 'The computer wins', pWins: 'Player %n wins', point: 'Point to player %n', cpu: ' (computer)', triple: 'Triple', turbo: 'Turbo', shield: 'Shield',
+          p1: 'P1', p2: 'P2', vs: '1 versus 1', two: 'Two players: %a  vs  %b', one: 'One pad connected: you play against the computer', none: 'Connect a pad (or use the keyboard)',
+          pressA: 'Press A to start', ctrl: 'Left stick moves  ·  right stick aims and fires  ·  A or trigger fires  ·  Start pause',
+          first: 'First to %n points  ·  Use only when parked', bExit: 'B exits', pause: 'Pause', items: ['Resume', 'Restart', 'Exit'], again: 'A rematch  ·  B exit' },
+    es: { cpuWins: 'Gana el ordenador', pWins: 'Gana el jugador %n', point: 'Punto para el jugador %n', cpu: ' (ordenador)', triple: 'Triple', turbo: 'Turbo', shield: 'Escudo',
+          p1: 'J1', p2: 'J2', vs: '1 contra 1', two: 'Dos jugadores: %a  vs  %b', one: 'Un mando conectado: juegas contra el ordenador', none: 'Conecta un mando (o usa el teclado)',
+          pressA: 'Pulsa A para empezar', ctrl: 'Palanca izquierda mueve  ·  palanca derecha apunta y dispara  ·  A o gatillo dispara  ·  Start pausa',
+          first: 'Gana quien llegue a %n puntos  ·  Usar solo con el coche parado', bExit: 'B sale', pause: 'Pausa', items: ['Continuar', 'Reiniciar', 'Salir'], again: 'A revancha  ·  B salir' },
+    de: { cpuWins: 'Der Computer gewinnt', pWins: 'Spieler %n gewinnt', point: 'Punkt für Spieler %n', cpu: ' (Computer)', triple: 'Dreifach', turbo: 'Turbo', shield: 'Schild',
+          p1: 'S1', p2: 'S2', vs: '1 gegen 1', two: 'Zwei Spieler: %a  vs  %b', one: 'Ein Controller verbunden: Du spielst gegen den Computer', none: 'Controller verbinden (oder Tastatur nutzen)',
+          pressA: 'A drücken zum Starten', ctrl: 'Linker Stick bewegt  ·  rechter Stick zielt und schießt  ·  A oder Trigger schießt  ·  Start Pause',
+          first: 'Wer zuerst %n Punkte hat  ·  Nur im Stand benutzen', bExit: 'B beendet', pause: 'Pause', items: ['Weiter', 'Neu starten', 'Beenden'], again: 'A Revanche  ·  B beenden' },
+    fr: { cpuWins: "L'ordinateur gagne", pWins: 'Le joueur %n gagne', point: 'Point pour le joueur %n', cpu: ' (ordinateur)', triple: 'Triple', turbo: 'Turbo', shield: 'Bouclier',
+          p1: 'J1', p2: 'J2', vs: '1 contre 1', two: 'Deux joueurs : %a  vs  %b', one: "Une manette connectée : vous jouez contre l'ordinateur", none: 'Connectez une manette (ou utilisez le clavier)',
+          pressA: 'Appuyez sur A pour commencer', ctrl: 'Stick gauche : déplacer  ·  stick droit : viser et tirer  ·  A ou gâchette : tirer  ·  Start : pause',
+          first: 'Premier à %n points  ·  À utiliser à l\'arrêt', bExit: 'B pour quitter', pause: 'Pause', items: ['Reprendre', 'Recommencer', 'Quitter'], again: 'A revanche  ·  B quitter' },
+    pl: { cpuWins: 'Wygrywa komputer', pWins: 'Wygrywa gracz %n', point: 'Punkt dla gracza %n', cpu: ' (komputer)', triple: 'Potrójny', turbo: 'Turbo', shield: 'Tarcza',
+          p1: 'G1', p2: 'G2', vs: '1 na 1', two: 'Dwóch graczy: %a  vs  %b', one: 'Jeden pad: grasz przeciw komputerowi', none: 'Podłącz pad (lub użyj klawiatury)',
+          pressA: 'Naciśnij A, aby zacząć', ctrl: 'Lewa gałka: ruch  ·  prawa gałka: celowanie i strzał  ·  A lub spust: strzał  ·  Start: pauza',
+          first: 'Do %n punktów  ·  Używać tylko na postoju', bExit: 'B wychodzi', pause: 'Pauza', items: ['Wznów', 'Od nowa', 'Wyjdź'], again: 'A rewanż  ·  B wyjdź' },
+    tr: { cpuWins: 'Bilgisayar kazandı', pWins: '%n. oyuncu kazandı', point: '%n. oyuncuya sayı', cpu: ' (bilgisayar)', triple: 'Üçlü', turbo: 'Turbo', shield: 'Kalkan',
+          p1: 'O1', p2: 'O2', vs: 'Bire bir', two: 'İki oyuncu: %a  vs  %b', one: 'Bir oyun kolu bağlı: bilgisayara karşı oynarsın', none: 'Bir oyun kolu bağla (veya klavye kullan)',
+          pressA: 'Başlamak için A\'ya bas', ctrl: 'Sol çubuk hareket  ·  sağ çubuk nişan ve ateş  ·  A veya tetik ateş  ·  Start duraklat',
+          first: '%n sayıya ilk ulaşan kazanır  ·  Yalnızca araç dururken', bExit: 'B çıkış', pause: 'Duraklatıldı', items: ['Devam', 'Yeniden başla', 'Çık'], again: 'A rövanş  ·  B çık' },
+    pt: { cpuWins: 'O computador ganha', pWins: 'O jogador %n ganha', point: 'Ponto para o jogador %n', cpu: ' (computador)', triple: 'Triplo', turbo: 'Turbo', shield: 'Escudo',
+          p1: 'J1', p2: 'J2', vs: '1 contra 1', two: 'Dois jogadores: %a  vs  %b', one: 'Um comando ligado: jogas contra o computador', none: 'Liga um comando (ou usa o teclado)',
+          pressA: 'Prime A para começar', ctrl: 'Manípulo esquerdo move  ·  manípulo direito aponta e dispara  ·  A ou gatilho dispara  ·  Start pausa',
+          first: 'Primeiro a %n pontos  ·  Usar só com o carro parado', bExit: 'B sai', pause: 'Pausa', items: ['Continuar', 'Recomeçar', 'Sair'], again: 'A desforra  ·  B sair' }
+  });
+
   var W = 1600, H = 600;          // mondo di gioco (stesse proporzioni di 1920x720)
   var WIN_SCORE = 5;
   var canvas = document.getElementById('c');
@@ -252,12 +288,12 @@
     roundWinner = w.n;
     if (w.score >= WIN_SCORE) {
       state = 'over';
-      roundMsg = (w.cpu ? 'Vince il computer' : 'Vince il giocatore ' + (w.n + 1));
+      roundMsg = w.cpu ? T.cpuWins : T.pWins.replace('%n', w.n + 1);
       beep(523, 0.15, 'triangle', 0.06); setTimeout(function () { beep(784, 0.3, 'triangle', 0.06); }, 160);
     } else {
       state = 'round';
       roundTimer = 1.6;
-      roundMsg = 'Punto al giocatore ' + (w.n + 1) + (w.cpu ? ' (computer)' : '');
+      roundMsg = T.point.replace('%n', w.n + 1) + (w.cpu ? T.cpu : '');
     }
     return true;
   }
@@ -471,17 +507,17 @@
 
   function powerLabel(p) {
     var out = [];
-    if (p.triple > 0) out.push('Triplo ' + Math.ceil(p.triple));
-    if (p.turbo > 0) out.push('Turbo ' + Math.ceil(p.turbo));
-    if (p.shield) out.push('Scudo');
+    if (p.triple > 0) out.push(T.triple + ' ' + Math.ceil(p.triple));
+    if (p.turbo > 0) out.push(T.turbo + ' ' + Math.ceil(p.turbo));
+    if (p.shield) out.push(T.shield);
     return out.join('  ');
   }
 
   function drawHud() {
     text(players[0].score + '   ' + players[1].score, W / 2, 34, 40, '#ffffff');
     text('-', W / 2, 32, 40, 'rgba(255,255,255,0.4)');
-    text('G1', W / 2 - 110, 34, 22, COLORS[0]);
-    text(players[1].cpu ? 'CPU' : 'G2', W / 2 + 110, 34, 22, COLORS[1]);
+    text(T.p1, W / 2 - 110, 34, 22, COLORS[0]);
+    text(players[1].cpu ? 'CPU' : T.p2, W / 2 + 110, 34, 22, COLORS[1]);
     text(powerLabel(players[0]), 24, H - 22, 18, COLORS[0], 'left');
     text(powerLabel(players[1]), W - 24, H - 22, 18, COLORS[1], 'right');
   }
@@ -503,22 +539,22 @@
     demo[0].r = demo[1].r = 34;
     drawShip(demo[0]); drawShip(demo[1]);
     text('ARENA', W / 2, 150, 110, '#ffffff');
-    text('1 contro 1', W / 2, 225, 28, 'rgba(255,255,255,0.6)');
+    text(T.vs, W / 2, 225, 28, 'rgba(255,255,255,0.6)');
     var n = MG4Pad.count();
-    var mode = n >= 2 ? 'Due giocatori: ' + MG4Pad.name(0) + '  vs  ' + MG4Pad.name(1)
-      : (n === 1 ? 'Un pad collegato: giochi contro il computer' : 'Collega un pad (o usa la tastiera)');
+    var mode = n >= 2 ? T.two.replace('%a', MG4Pad.name(0)).replace('%b', MG4Pad.name(1))
+      : (n === 1 ? T.one : T.none);
     text(mode, W / 2, 300, 24, '#9fb3cc');
-    if (n > 0 && Math.floor(t * 2) % 2 === 0) text('Premi A per iniziare', W / 2, 380, 36, COLORS[0]);
-    text('Stick sinistro muove  ·  stick destro mira e spara  ·  A o grilletto spara  ·  Start pausa', W / 2, 470, 20, 'rgba(255,255,255,0.55)');
-    text('Primo a ' + WIN_SCORE + ' punti  ·  Usare solo con l\'auto ferma', W / 2, 510, 20, 'rgba(255,255,255,0.4)');
-    text('B esce', W / 2, 560, 18, 'rgba(255,255,255,0.35)');
+    if (n > 0 && Math.floor(t * 2) % 2 === 0) text(T.pressA, W / 2, 380, 36, COLORS[0]);
+    text(T.ctrl, W / 2, 470, 20, 'rgba(255,255,255,0.55)');
+    text(T.first.replace('%n', WIN_SCORE), W / 2, 510, 20, 'rgba(255,255,255,0.4)');
+    text(T.bExit, W / 2, 560, 18, 'rgba(255,255,255,0.35)');
   }
 
-  var PAUSE_ITEMS = ['Riprendi', 'Ricomincia', 'Esci'];
+  var PAUSE_ITEMS = T.items;
 
   function drawPause() {
     panel(W / 2 - 220, 140, 440, 320);
-    text('Pausa', W / 2, 195, 40, '#ffffff');
+    text(T.pause, W / 2, 195, 40, '#ffffff');
     for (var i = 0; i < PAUSE_ITEMS.length; i++) {
       var y = 270 + i * 60, sel = i === pauseSel;
       if (sel) { ctx.fillStyle = 'rgba(61,139,255,0.25)'; ctx.fillRect(W / 2 - 170, y - 24, 340, 48); }
@@ -530,7 +566,7 @@
     panel(W / 2 - 330, 150, 660, 300);
     text(roundMsg, W / 2, 220, 48, '#ffffff');
     text(players[0].score + ' - ' + players[1].score, W / 2, 295, 40, 'rgba(255,255,255,0.8)');
-    text('A rivincita  ·  B esci', W / 2, 380, 28, COLORS[0]);
+    text(T.again, W / 2, 380, 28, COLORS[0]);
   }
 
   function draw() {

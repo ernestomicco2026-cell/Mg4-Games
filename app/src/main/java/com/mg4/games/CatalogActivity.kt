@@ -4,7 +4,6 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.res.Configuration
-import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Handler
@@ -27,7 +26,7 @@ class CatalogActivity : Activity() {
     private var loading = true
     private var busyId: String? = null
     private var busyPct = 0
-    private var message = "Carico il catalogo…"
+    private var message = ""
     private val tiles = mutableListOf<Pair<View, CatalogEntry>>()
     private var focusId: String? = null
 
@@ -51,7 +50,7 @@ class CatalogActivity : Activity() {
 
     private fun load() {
         loading = true
-        message = "Carico il catalogo…"
+        message = getString(R.string.cat_loading)
         build()
         Thread({
             val reg = Registration.ensure(this)
@@ -66,13 +65,13 @@ class CatalogActivity : Activity() {
                     Diag.put("catalogo", "${it.size} giochi")
                     Diag.event("catalogo letto: ${it.size} giochi")
                     entries = it
-                    message = if (it.isEmpty()) "Il catalogo è vuoto per ora" else "${it.size} giochi disponibili"
+                    message = if (it.isEmpty()) getString(R.string.cat_empty) else getString(R.string.cat_count, it.size)
                 }
                 result.onFailure {
                     Diag.error("catalogo", "${it.javaClass.simpleName}: ${it.message}")
                     entries = emptyList()
-                    message = "Catalogo non disponibile: " + Net.friendly(it) +
-                        if (reg != "ok") "  ·  registrazione: $reg" else ""
+                    message = getString(R.string.cat_error, Net.friendly(it)) +
+                        if (!Registration.ok) getString(R.string.cat_reg, reg) else ""
                 }
                 if (!isFinishing) build()
             }
@@ -80,12 +79,12 @@ class CatalogActivity : Activity() {
     }
 
     private fun status(e: CatalogEntry): String {
-        if (busyId == e.id) return "Scarico… $busyPct%"
+        if (busyId == e.id) return getString(R.string.cat_pct, busyPct)
         val inst = Installer.installedVersion(this, e.id)
         return when {
-            inst == null -> "Installa  ·  ${sizeLabel(e.size)}"
-            inst != e.version -> "Aggiorna a ${e.version}"
-            else -> "Installato  ·  A gioca  ·  Y rimuovi"
+            inst == null -> getString(R.string.cat_install, sizeLabel(e.size))
+            inst != e.version -> getString(R.string.cat_update, e.version)
+            else -> getString(R.string.cat_installed)
         }
     }
 
@@ -102,7 +101,7 @@ class CatalogActivity : Activity() {
             setPadding(dp(48), dp(32), dp(48), dp(24))
         }
         root.addView(TextView(this).apply {
-            text = "Scarica giochi"
+            text = getString(R.string.cat_title)
             setTextColor(theme.text)
             textSize = 34f
             typeface = Typeface.DEFAULT_BOLD
@@ -118,9 +117,8 @@ class CatalogActivity : Activity() {
         root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
 
         entries.forEachIndexed { i, e ->
-            val color = try { if (e.color.startsWith("#")) Color.parseColor(e.color) else theme.accent } catch (x: Exception) { theme.accent }
             val lines = listOf(status(e), e.description, "${e.author}  ·  ${e.license}")
-            val tile = Tiles.make(this, theme, e.name, lines, accent = color) { onPick(e) }
+            val tile = Tiles.make(this, theme, e.name, lines) { onPick(e) }
             tile.setOnLongClickListener { askRemove(e); true } // col tocco: tieni premuto per rimuovere
             val lp = LinearLayout.LayoutParams(dp(380), dp(280))
             if (i > 0) lp.marginStart = dp(24)
@@ -135,7 +133,7 @@ class CatalogActivity : Activity() {
             textSize = 16f
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         footer.addView(TextView(this).apply {
-            text = "X ricarica  ·  B indietro  ·  auto …" + Net.autoId(this@CatalogActivity).takeLast(6)
+            text = getString(R.string.cat_hint, Net.autoId(this@CatalogActivity).takeLast(6))
             setTextColor(theme.textDim)
             textSize = 16f
         })
@@ -156,7 +154,7 @@ class CatalogActivity : Activity() {
         busyId = e.id
         busyPct = 0
         focusId = e.id
-        message = "Scarico ${e.name}…"
+        message = getString(R.string.cat_downloading, e.name)
         build()
         Thread({
             val err = try {
@@ -171,7 +169,7 @@ class CatalogActivity : Activity() {
                 busyId = null
                 if (err == null) Diag.event("installato ${e.id} ${e.version}")
                 else Diag.error("installa ${e.id}", "${err.javaClass.simpleName}: ${err.message}")
-                message = if (err == null) "${e.name} installato: premi A per giocare" else "Installazione non riuscita: " + Net.friendly(err)
+                message = if (err == null) getString(R.string.cat_done, e.name) else getString(R.string.cat_failed, Net.friendly(err))
                 if (!isFinishing) build()
             }
         }, "mg4-installa").start()
@@ -191,14 +189,14 @@ class CatalogActivity : Activity() {
     private fun askRemove(e: CatalogEntry) {
         if (busyId != null || Installer.installedVersion(this, e.id) == null) return
         Immersive.show(AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-            .setTitle("Rimuovere ${e.name}?")
-            .setMessage("Si potrà scaricare di nuovo quando vuoi.")
-            .setPositiveButton("Rimuovi") { _, _ ->
+            .setTitle(getString(R.string.cat_remove_q, e.name))
+            .setMessage(getString(R.string.cat_remove_msg))
+            .setPositiveButton(getString(R.string.cat_remove)) { _, _ ->
                 Installer.uninstall(this, e.id)
-                message = "${e.name} rimosso"
+                message = getString(R.string.cat_removed, e.name)
                 build()
             }
-            .setNegativeButton("Annulla", null))
+            .setNegativeButton(getString(R.string.cancel), null))
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {

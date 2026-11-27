@@ -4,19 +4,40 @@ import * as THREE from './three.module.min.js';
 
 const P = window.MG4Pad;
 const host = window.MG4Host || null;
-let L = 'it';
-try { L = ((host && host.lang ? host.lang() : navigator.language) || 'it').slice(0, 2); } catch (e) {}
-if (L !== 'it') L = 'en';
-const T = {
-  it: { sub: 'Laser game in prima persona · 1 o 2 giocatori', map: 'Arena', bots: 'Avversari', diff: 'Bravura', time: 'Durata', start: 'Inizia',
+const T = (window.MG4Lang ? MG4Lang.pick : (t => t.it))({
+  it: { title: 'Arena <span>laser</span>', sub: 'Laser game in prima persona · 1 o 2 giocatori', map: 'Arena', bots: 'Avversari', diff: 'Bravura', time: 'Durata', start: 'Inizia',
         easy: 'Principianti', normal: 'Normali', hard: 'Esperti', min: 'min', hint: 'Croce: scegli · A: inizia · tieni premuto B per uscire',
         ctrl: 'Levetta sinistra: muoviti · destra: guarda · RT o A: spara · B: scatto · Start: menu', tagged: 'COLPITO!', res: 'Classifica',
         again: 'A: menu', bot: 'Bot', you: 'G', maps: ['Neon', 'Fortezza'] },
-  en: { sub: 'First person laser tag · 1 or 2 players', map: 'Arena', bots: 'Opponents', diff: 'Skill', time: 'Length', start: 'Start',
+  en: { title: 'Laser <span>arena</span>', sub: 'First person laser tag · 1 or 2 players', map: 'Arena', bots: 'Opponents', diff: 'Skill', time: 'Length', start: 'Start',
         easy: 'Beginners', normal: 'Normal', hard: 'Experts', min: 'min', hint: 'D-pad: choose · A: start · hold B to exit',
         ctrl: 'Left stick: move · right: look · RT or A: fire · B: dash · Start: menu', tagged: 'TAGGED!', res: 'Results',
-        again: 'A: menu', bot: 'Bot', you: 'P', maps: ['Neon', 'Fortress'] }
-}[L];
+        again: 'A: menu', bot: 'Bot', you: 'P', maps: ['Neon', 'Fortress'] },
+  es: { title: 'Arena <span>láser</span>', sub: 'Láser tag en primera persona · 1 o 2 jugadores', map: 'Arena', bots: 'Rivales', diff: 'Habilidad', time: 'Duración', start: 'Empezar',
+        easy: 'Principiantes', normal: 'Normales', hard: 'Expertos', min: 'min', hint: 'Cruceta: elegir · A: empezar · mantén B para salir',
+        ctrl: 'Palanca izquierda: moverse · derecha: mirar · RT o A: disparar · B: esprint · Start: menú', tagged: '¡TOCADO!', res: 'Clasificación',
+        again: 'A: menú', bot: 'Bot', you: 'J', maps: ['Neón', 'Fortaleza'] },
+  de: { title: 'Laser-<span>Arena</span>', sub: 'Lasertag in der Ich-Perspektive · 1 oder 2 Spieler', map: 'Arena', bots: 'Gegner', diff: 'Können', time: 'Dauer', start: 'Start',
+        easy: 'Anfänger', normal: 'Normal', hard: 'Profis', min: 'Min.', hint: 'Steuerkreuz: wählen · A: starten · B halten zum Beenden',
+        ctrl: 'Linker Stick: bewegen · rechter: schauen · RT oder A: feuern · B: Sprint · Start: Menü', tagged: 'GETROFFEN!', res: 'Ergebnis',
+        again: 'A: Menü', bot: 'Bot', you: 'S', maps: ['Neon', 'Festung'] },
+  fr: { title: 'Arène <span>laser</span>', sub: 'Laser game à la première personne · 1 ou 2 joueurs', map: 'Arène', bots: 'Adversaires', diff: 'Niveau', time: 'Durée', start: 'Commencer',
+        easy: 'Débutants', normal: 'Normaux', hard: 'Experts', min: 'min', hint: 'Croix : choisir · A : commencer · maintenez B pour quitter',
+        ctrl: 'Stick gauche : bouger · droit : regarder · RT ou A : tirer · B : sprint · Start : menu', tagged: 'TOUCHÉ !', res: 'Classement',
+        again: 'A : menu', bot: 'Bot', you: 'J', maps: ['Néon', 'Forteresse'] },
+  pl: { title: 'Arena <span>laserowa</span>', sub: 'Laser tag z perspektywy pierwszej osoby · 1 lub 2 graczy', map: 'Arena', bots: 'Rywale', diff: 'Poziom', time: 'Czas', start: 'Start',
+        easy: 'Początkujący', normal: 'Normalni', hard: 'Eksperci', min: 'min', hint: 'Krzyżak: wybór · A: start · przytrzymaj B, aby wyjść',
+        ctrl: 'Lewa gałka: ruch · prawa: rozglądanie · RT lub A: strzał · B: zryw · Start: menu', tagged: 'TRAFIONY!', res: 'Wyniki',
+        again: 'A: menu', bot: 'Bot', you: 'G', maps: ['Neon', 'Twierdza'] },
+  tr: { title: 'Lazer <span>arenası</span>', sub: 'Birinci şahıs lazer oyunu · 1 veya 2 oyuncu', map: 'Arena', bots: 'Rakipler', diff: 'Beceri', time: 'Süre', start: 'Başla',
+        easy: 'Acemi', normal: 'Normal', hard: 'Uzman', min: 'dk', hint: 'Yön tuşu: seç · A: başla · çıkmak için B\'yi basılı tut',
+        ctrl: 'Sol çubuk: hareket · sağ: bakış · RT veya A: ateş · B: atılma · Start: menü', tagged: 'VURULDUN!', res: 'Sıralama',
+        again: 'A: menü', bot: 'Bot', you: 'O', maps: ['Neon', 'Kale'] },
+  pt: { title: 'Arena <span>laser</span>', sub: 'Laser tag na primeira pessoa · 1 ou 2 jogadores', map: 'Arena', bots: 'Adversários', diff: 'Perícia', time: 'Duração', start: 'Começar',
+        easy: 'Principiantes', normal: 'Normais', hard: 'Peritos', min: 'min', hint: 'Cruzeta: escolher · A: começar · mantém B para sair',
+        ctrl: 'Manípulo esquerdo: mover · direito: olhar · RT ou A: disparar · B: arranque · Start: menu', tagged: 'ATINGIDO!', res: 'Classificação',
+        again: 'A: menu', bot: 'Bot', you: 'J', maps: ['Néon', 'Fortaleza'] }
+});
 
 const MAPS = [
   { size: 46, floor: 0x1c1745, line: 0x5a46c8, wall: 0x4a3fa0, glow: 0xff4fd8, fog: 0x0c0920,
@@ -252,7 +273,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
 
 function drawMenu() {
   const rows = [[T.map, T.maps[opt.map]], [T.bots, [3, 5][opt.bots]], [T.diff, [T.easy, T.normal, T.hard][opt.diff]], [T.time, [3, 5][opt.time] + ' ' + T.min]];
-  let h = '<h1>Arena <span>laser</span></h1><div class="sub">' + T.sub + '</div>';
+  let h = '<h1>' + T.title + '</h1><div class="sub">' + T.sub + '</div>';
   rows.forEach((r, i) => { h += '<div class="row' + (row === i ? ' sel' : '') + '">' + r[0] + '<span class="v">◀ ' + esc(r[1]) + ' ▶</span></div>'; });
   h += '<div class="row' + (row === 4 ? ' sel' : '') + '"><b>' + T.start + '</b></div><div class="hint">' + T.hint + '</div><div class="hint">' + T.ctrl + '</div>';
   const m = document.getElementById('menu'); m.innerHTML = h; m.style.display = 'flex';

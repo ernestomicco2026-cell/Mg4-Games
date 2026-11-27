@@ -243,9 +243,9 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         exitAsked = true
         callJs("window.mg4OnPause && mg4OnPause()")
         Immersive.show(AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-            .setTitle("Uscire dal gioco?")
-            .setPositiveButton("Esci") { _, _ -> finish() }
-            .setNegativeButton("Continua", null)
+            .setTitle(getString(R.string.game_exit_q))
+            .setPositiveButton(getString(R.string.game_exit)) { _, _ -> finish() }
+            .setNegativeButton(getString(R.string.game_continue), null)
             .setOnDismissListener { exitAsked = false; hideBars(); callJs("window.mg4OnResume && mg4OnResume()") })
     }
 

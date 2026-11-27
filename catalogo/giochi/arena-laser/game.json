@@ -1,14 +1,36 @@
 {
   "id": "arena-laser",
   "nome": "Arena laser",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Laser game 3D in prima persona contro i bot, anche in due a schermo diviso. Serve una WebView aggiornata",
   "giocatori": "1-2",
-  "input": ["pad"],
+  "input": [
+    "pad"
+  ],
   "colore": "#FF4FD8",
   "ordine": 2,
   "autore": "MG4 Games · three.js (three.js authors, MIT)",
   "licenza": "MIT",
   "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
-  "rete": false
+  "rete": false,
+  "nomi": {
+    "it": "Arena laser",
+    "en": "Laser arena",
+    "es": "Arena láser",
+    "de": "Laser-Arena",
+    "fr": "Arène laser",
+    "pl": "Arena laserowa",
+    "tr": "Lazer arenası",
+    "pt": "Arena laser"
+  },
+  "descrizioni": {
+    "it": "Laser game 3D in prima persona contro i bot, anche in due a schermo diviso. Serve una WebView aggiornata",
+    "en": "First person 3D laser tag against bots, two players in split screen too. Needs an updated WebView",
+    "es": "Láser tag 3D en primera persona contra bots, también para dos en pantalla dividida. Necesita una WebView actualizada",
+    "de": "3D-Lasertag in der Ich-Perspektive gegen Bots, auch zu zweit im geteilten Bildschirm. Benötigt eine aktuelle WebView",
+    "fr": "Laser game 3D à la première personne contre des bots, à deux aussi en écran partagé. Nécessite une WebView à jour",
+    "pl": "Laser tag 3D z perspektywy pierwszej osoby przeciw botom, także we dwoje na podzielonym ekranie. Wymaga aktualnego WebView",
+    "tr": "Botlara karşı birinci şahıs 3B lazer oyunu, bölünmüş ekranda iki kişilik de. Güncel bir WebView gerekir",
+    "pt": "Laser tag 3D na primeira pessoa contra bots, também a dois em ecrã dividido. Precisa de uma WebView atualizada"
+  }
 }

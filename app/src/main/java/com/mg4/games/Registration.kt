@@ -4,21 +4,26 @@ import android.content.Context
 
 /** Registrazione dell'auto: una volta per avvio dell'app, in background. */
 object Registration {
-    @Volatile var lastResult: String = "non ancora fatta"
+    @Volatile var lastResult: String = Txt.s(R.string.reg_not_yet)
         private set
     @Volatile private var done = false
+    /** true quando l'auto è registrata (in questo avvio). */
+    val ok get() = done
     private val lock = Any()
 
     /** Bloccante: da chiamare fuori dal thread principale. */
     fun ensure(ctx: Context): String {
         synchronized(lock) {
             if (done) return lastResult
+            var ok = false
             lastResult = try {
-                Net.register(ctx.applicationContext)
+                val r = Net.register(ctx.applicationContext)
+                ok = r == null
+                r ?: Txt.s(R.string.reg_ok)
             } catch (e: Exception) {
                 Net.friendly(e)
             }
-            done = lastResult == "ok"
+            done = ok
             Diag.put("registrazione", lastResult)
             Diag.event("registrazione auto: $lastResult")
             return lastResult

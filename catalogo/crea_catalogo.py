@@ -28,6 +28,17 @@ ID_OK = re.compile(r"^[a-z0-9_-]+$")
 VERSIONE_OK = re.compile(r"^[0-9][0-9a-z.-]*$")
 DATA_FISSA = (2020, 1, 1, 0, 0, 0)
 CAMPI_OBBLIGATORI = ["nome", "versione", "licenza", "autore"]
+LINGUE = ["it", "en", "es", "de", "fr", "pl", "tr", "pt"]
+
+
+def testi(info, campo, gid):
+    """Oggetto {lingua: testo}; se c'è deve avere tutte le 8 lingue."""
+    v = info.get(campo)
+    if v is None:
+        return {}
+    if not isinstance(v, dict) or sorted(v) != sorted(LINGUE) or not all(isinstance(x, str) and x for x in v.values()):
+        errore(gid + ": il campo '" + campo + "' deve avere un testo per ognuna delle lingue " + ", ".join(LINGUE))
+    return v
 MAX_ZIP = 50 * 1024 * 1024  # un gioco HTML5 non dovrebbe mai superare 50 MB
 
 
@@ -106,6 +117,9 @@ def main():
             "licenza": info["licenza"],
             "sorgente": info.get("sorgente", ""),
             "colore": info.get("colore", ""),
+            # testi in 8 lingue (le versioni vecchie dell'app leggono solo "nome" e "descrizione", in italiano)
+            "nomi": testi(info, "nomi", gid),
+            "descrizioni": testi(info, "descrizioni", gid),
             "rete": bool(info.get("rete", False)),
             "zip": rel_zip,
             "sha256": sha256(zip_path),
