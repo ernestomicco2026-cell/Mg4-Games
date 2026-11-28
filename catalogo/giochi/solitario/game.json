@@ -1,0 +1,36 @@
+{
+  "id": "solitario",
+  "nome": "Solitario",
+  "versione": "1.0.0",
+  "descrizione": "Il solitario classico con il pad, pescando una o tre carte",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FFD34A",
+  "ordine": 6,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Solitario",
+    "en": "Solitaire",
+    "es": "Solitario",
+    "de": "Solitär",
+    "fr": "Solitaire",
+    "pl": "Pasjans",
+    "tr": "Solitaire",
+    "pt": "Paciência"
+  },
+  "descrizioni": {
+    "it": "Il solitario classico con il pad, pescando una o tre carte",
+    "en": "Classic solitaire with the gamepad, drawing one or three cards",
+    "es": "El solitario clásico con el mando, robando una o tres cartas",
+    "de": "Klassisches Solitär mit dem Gamepad, eine oder drei Karten ziehen",
+    "fr": "Le solitaire classique à la manette, pioche d'une ou trois cartes",
+    "pl": "Klasyczny pasjans na pada, dobieranie jednej lub trzech kart",
+    "tr": "Oyun koluyla klasik solitaire, bir veya üç kart çekerek",
+    "pt": "A paciência clássica com o comando, tirando uma ou três cartas"
+  }
+}

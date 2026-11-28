@@ -92,6 +92,21 @@ G = {
    "Escoba y Brisca contra el ordenador, con cartas dibujadas a propósito", "Scopa und Briscola gegen den Computer, mit eigens gezeichneten Karten",
    "Scopa et Briscola contre l'ordinateur, avec des cartes dessinées pour l'occasion", "Scopa i Briscola przeciw komputerowi, z ręcznie rysowanymi kartami",
    "Özel çizilmiş kartlarla bilgisayara karşı Scopa ve Briscola", "Scopa e Bisca contra o computador, com cartas desenhadas de propósito"]),
+ "air-hockey": (
+  ["Air hockey", "Air hockey", "Air hockey", "Air hockey", "Air hockey", "Air hockey", "Air hockey", "Air hockey"],
+  ["Sfida 1 contro 1 sul tavolo ad aria, contro il computer o in due", "1 versus 1 on the air table, against the computer or two players", "Duelo 1 contra 1 en la mesa de aire, contra el ordenador o a dos", "1 gegen 1 am Airhockey-Tisch, gegen den Computer oder zu zweit", "Duel 1 contre 1 sur la table à air, contre l'ordinateur ou à deux", "Pojedynek 1 na 1 na stole powietrznym, z komputerem lub we dwoje", "Hava masasında 1'e 1, bilgisayara karşı veya iki kişi", "Duelo 1 contra 1 na mesa de ar, contra o computador ou a dois"]),
+ "mattoncini": (
+  ["Mattoncini", "Bricks", "Ladrillos", "Mauerbrecher", "Briques", "Cegiełki", "Tuğlalar", "Tijolos"],
+  ["Abbatti i mattoni con la pallina: livelli, bonus e record", "Knock down the bricks with the ball: levels, power-ups and high score", "Derriba los ladrillos con la pelota: niveles, bonus y récord", "Räume die Steine mit dem Ball ab: Stufen, Boni und Rekord", "Cassez les briques avec la balle : niveaux, bonus et record", "Zbijaj cegły piłką: poziomy, bonusy i rekord", "Topla tuğlaları yık: seviyeler, bonuslar ve rekor", "Derruba os tijolos com a bola: níveis, bónus e recorde"]),
+ "blocchi": (
+  ["Blocchi", "Blocks", "Bloques", "Blöcke", "Blocs", "Klocki", "Bloklar", "Blocos"],
+  ["Incastra i pezzi che cadono e completa le righe, anche in sfida a due", "Fit the falling pieces and clear lines, also as a two-player duel", "Encaja las piezas que caen y completa líneas, también en duelo a dos", "Fallende Teile einpassen und Reihen füllen, auch im Duell zu zweit", "Emboîtez les pièces qui tombent et complétez les lignes, aussi en duel", "Układaj spadające klocki i zbijaj linie, także we dwoje", "Düşen parçaları yerleştir, sıraları tamamla; iki kişilik düello da var", "Encaixa as peças que caem e completa linhas, também em duelo"]),
+ "solitario": (
+  ["Solitario", "Solitaire", "Solitario", "Solitär", "Solitaire", "Pasjans", "Solitaire", "Paciência"],
+  ["Il solitario classico con il pad, pescando una o tre carte", "Classic solitaire with the gamepad, drawing one or three cards", "El solitario clásico con el mando, robando una o tres cartas", "Klassisches Solitär mit dem Gamepad, eine oder drei Karten ziehen", "Le solitaire classique à la manette, pioche d'une ou trois cartes", "Klasyczny pasjans na pada, dobieranie jednej lub trzech kart", "Oyun koluyla klasik solitaire, bir veya üç kart çekerek", "A paciência clássica com o comando, tirando uma ou três cartas"]),
+ "sudoku": (
+  ["Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku"],
+  ["Schemi sempre nuovi con una sola soluzione, in tre livelli", "Always new puzzles with a single solution, three levels", "Tableros siempre nuevos con una única solución, tres niveles", "Immer neue Rätsel mit genau einer Lösung, drei Stufen", "Des grilles toujours nouvelles à solution unique, trois niveaux", "Zawsze nowe plansze z jednym rozwiązaniem, trzy poziomy", "Tek çözümlü hep yeni bulmacalar, üç seviye", "Grelhas sempre novas com uma só solução, três níveis"]),
  "dama": (
   ["Dama", "Checkers", "Damas", "Dame", "Dames", "Warcaby", "Dama", "Damas"],
   ["Contro il computer o in due · col tocco", "Against the computer or two players · touch", "Contra el ordenador o para dos · táctil", "Gegen den Computer oder zu zweit · Touch",

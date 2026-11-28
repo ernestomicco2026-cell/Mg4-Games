@@ -1,0 +1,36 @@
+{
+  "id": "mattoncini",
+  "nome": "Mattoncini",
+  "versione": "1.0.0",
+  "descrizione": "Abbatti i mattoni con la pallina: livelli, bonus e record",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#7CFF5C",
+  "ordine": 15,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Mattoncini",
+    "en": "Bricks",
+    "es": "Ladrillos",
+    "de": "Mauerbrecher",
+    "fr": "Briques",
+    "pl": "Cegiełki",
+    "tr": "Tuğlalar",
+    "pt": "Tijolos"
+  },
+  "descrizioni": {
+    "it": "Abbatti i mattoni con la pallina: livelli, bonus e record",
+    "en": "Knock down the bricks with the ball: levels, power-ups and high score",
+    "es": "Derriba los ladrillos con la pelota: niveles, bonus y récord",
+    "de": "Räume die Steine mit dem Ball ab: Stufen, Boni und Rekord",
+    "fr": "Cassez les briques avec la balle : niveaux, bonus et record",
+    "pl": "Zbijaj cegły piłką: poziomy, bonusy i rekord",
+    "tr": "Topla tuğlaları yık: seviyeler, bonuslar ve rekor",
+    "pt": "Derruba os tijolos com a bola: níveis, bónus e recorde"
+  }
+}

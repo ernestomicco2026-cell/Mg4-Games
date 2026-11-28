@@ -1,0 +1,36 @@
+{
+  "id": "sudoku",
+  "nome": "Sudoku",
+  "versione": "1.0.0",
+  "descrizione": "Schemi sempre nuovi con una sola soluzione, in tre livelli",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FFB547",
+  "ordine": 7,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Sudoku",
+    "en": "Sudoku",
+    "es": "Sudoku",
+    "de": "Sudoku",
+    "fr": "Sudoku",
+    "pl": "Sudoku",
+    "tr": "Sudoku",
+    "pt": "Sudoku"
+  },
+  "descrizioni": {
+    "it": "Schemi sempre nuovi con una sola soluzione, in tre livelli",
+    "en": "Always new puzzles with a single solution, three levels",
+    "es": "Tableros siempre nuevos con una única solución, tres niveles",
+    "de": "Immer neue Rätsel mit genau einer Lösung, drei Stufen",
+    "fr": "Des grilles toujours nouvelles à solution unique, trois niveaux",
+    "pl": "Zawsze nowe plansze z jednym rozwiązaniem, trzy poziomy",
+    "tr": "Tek çözümlü hep yeni bulmacalar, üç seviye",
+    "pt": "Grelhas sempre novas com uma só solução, três níveis"
+  }
+}

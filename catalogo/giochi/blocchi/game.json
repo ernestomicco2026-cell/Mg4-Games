@@ -1,0 +1,36 @@
+{
+  "id": "blocchi",
+  "nome": "Blocchi",
+  "versione": "1.0.0",
+  "descrizione": "Incastra i pezzi che cadono e completa le righe, anche in sfida a due",
+  "giocatori": "1-2",
+  "input": [
+    "pad"
+  ],
+  "colore": "#B06CFF",
+  "ordine": 16,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Blocchi",
+    "en": "Blocks",
+    "es": "Bloques",
+    "de": "Blöcke",
+    "fr": "Blocs",
+    "pl": "Klocki",
+    "tr": "Bloklar",
+    "pt": "Blocos"
+  },
+  "descrizioni": {
+    "it": "Incastra i pezzi che cadono e completa le righe, anche in sfida a due",
+    "en": "Fit the falling pieces and clear lines, also as a two-player duel",
+    "es": "Encaja las piezas que caen y completa líneas, también en duelo a dos",
+    "de": "Fallende Teile einpassen und Reihen füllen, auch im Duell zu zweit",
+    "fr": "Emboîtez les pièces qui tombent et complétez les lignes, aussi en duel",
+    "pl": "Układaj spadające klocki i zbijaj linie, także we dwoje",
+    "tr": "Düşen parçaları yerleştir, sıraları tamamla; iki kişilik düello da var",
+    "pt": "Encaixa as peças que caem e completa linhas, também em duelo"
+  }
+}

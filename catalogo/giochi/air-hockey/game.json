@@ -1,0 +1,36 @@
+{
+  "id": "air-hockey",
+  "nome": "Air hockey",
+  "versione": "1.0.0",
+  "descrizione": "Sfida 1 contro 1 sul tavolo ad aria, contro il computer o in due",
+  "giocatori": "1-2",
+  "input": [
+    "pad"
+  ],
+  "colore": "#3DF2FF",
+  "ordine": 14,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Air hockey",
+    "en": "Air hockey",
+    "es": "Air hockey",
+    "de": "Air hockey",
+    "fr": "Air hockey",
+    "pl": "Air hockey",
+    "tr": "Air hockey",
+    "pt": "Air hockey"
+  },
+  "descrizioni": {
+    "it": "Sfida 1 contro 1 sul tavolo ad aria, contro il computer o in due",
+    "en": "1 versus 1 on the air table, against the computer or two players",
+    "es": "Duelo 1 contra 1 en la mesa de aire, contra el ordenador o a dos",
+    "de": "1 gegen 1 am Airhockey-Tisch, gegen den Computer oder zu zweit",
+    "fr": "Duel 1 contre 1 sur la table à air, contre l'ordinateur ou à deux",
+    "pl": "Pojedynek 1 na 1 na stole powietrznym, z komputerem lub we dwoje",
+    "tr": "Hava masasında 1'e 1, bilgisayara karşı veya iki kişi",
+    "pt": "Duelo 1 contra 1 na mesa de ar, contra o computador ou a dois"
+  }
+}
