@@ -1,7 +1,7 @@
 {
   "id": "snake",
   "nome": "Snake",
-  "versione": "1.0.1",
+  "versione": "1.1.0",
   "descrizione": "Il serpente, anche contro il computer",
   "giocatori": "1",
   "input": [

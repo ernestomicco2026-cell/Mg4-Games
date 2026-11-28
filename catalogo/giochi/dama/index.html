@@ -12,6 +12,7 @@
 <script src="menus.js"></script>
 <script src="gameFx.js"></script>
 <script src="textureGenerator.js"></script>
+<script src="mg4-grafica.js"></script>
 <script src="gameAI.js"></script>
 <script>'use strict';
 ///////////////////////////////////////////////////////////////////////////////
@@ -53,6 +54,7 @@ const MOVE_DURATION = 0.25;
 // Sounds
 let sfxMove, sfxCapture, sfxKing, sfxWin, sfxLose, sfxSelect;
 let icons; // default-atlas icon map (initDefaultAtlas)
+let gfx; // sprite dipinti (mg4-grafica.js)
 ///////////////////////////////////////////////////////////////////////////////
 // BOARD LOGIC
 function playerOf(piece) {
@@ -569,33 +571,28 @@ function worldPosToCell(worldPos) {
 function drawPiece(pos, piece, scale = 1) {
     const r = PIECE_RADIUS * scale;
     const player = playerOf(piece);
-    // Shadow
-    drawTile(pos.add(vec2(0.1, -0.1)), vec2(r * 2 * 0.95), icons.circle, rgb(0, 0, 0, 0.4));
-    const main = player === PLAYER_RED ? hsl(0, 0.85, 0.45) : hsl(0, 0, 0.12);
-    const dark = player === PLAYER_RED ? hsl(0, 0.85, 0.25) : hsl(0, 0, 0.02);
-    const hi = player === PLAYER_RED ? hsl(0.02, 0.8, 0.65) : hsl(0, 0, 0.35);
-    drawTile(pos, vec2(r * 2), icons.circle, dark);
-    drawTile(pos, vec2(r * 2 * 0.88), icons.circle, main);
-    drawTile(pos, vec2(r * 2 * 0.7), icons.circle, dark);
-    drawTile(pos, vec2(r * 2 * 0.62), icons.circle, main);
-    drawTile(pos.add(vec2(-0.18 * scale, 0.18 * scale)), vec2(r * 2 * 0.28), icons.circle, hi);
+    // ombra morbida, pedina dipinta (lucida, con scanalature) e corona d'oro per la dama
+    drawTile(pos.add(vec2(0.1, -0.14)), vec2(r * 2 * 1.2), gfx.blob);
+    drawTile(pos, vec2(r * 2), player === PLAYER_RED ? gfx.red : gfx.black);
     if (isKing(piece)) {
-        drawTile(pos, vec2(r * 2 * 0.5), icons.circle, hsl(.12, 1, .55));
-        drawText('K', pos.add(vec2(0, -0.04)), r * 1.05, rgb(.2, .1, 0), 0.08, hsl(.13, 1, .8));
+        drawTile(pos.add(vec2(0.03, -0.05)), vec2(r * 1.45), gfx.crown, rgb(0, 0, 0, 0.45));
+        drawTile(pos, vec2(r * 1.45), gfx.crown);
     }
 }
 function drawBoard() {
     const boardWorldSize = BOARD_SIZE * CELL_SIZE;
-    // Frame
-    drawRect(vec2(0, 0), vec2(boardWorldSize + 0.6), hsl(.08, .7, .12));
-    drawRect(vec2(0, 0), vec2(boardWorldSize + 0.3), hsl(.08, .6, .25));
+    // tavolo, ombra della scacchiera e cornice di legno
+    G4.fillScreen(gfx.bg);
+    drawTile(vec2(0.3, -0.45), vec2(boardWorldSize + 2.6), gfx.shadow);
+    drawTile(vec2(0, 0), vec2(boardWorldSize + 0.9), gfx.frame);
+    drawRect(vec2(0, 0), vec2(boardWorldSize + 0.12), rgb(0.12, 0.06, 0.02));
     // Squares
     for (let row = 0; row < BOARD_SIZE; row++) {
         for (let col = 0; col < BOARD_SIZE; col++) {
             const pos = getCellWorldPos(row, col);
             const light = (row + col) % 2 === 0;
-            const color = light ? hsl(.1, .4, .8) : hsl(.07, .7, .22);
-            drawRect(pos, vec2(CELL_SIZE), color);
+            const v = (row * 3 + col * 5) % 2, mir = (row + col * 7) % 3 === 0;
+            drawTile(pos, vec2(CELL_SIZE), light ? gfx.light[v] : gfx.dark[v], undefined, 0, mir);
         }
     }
     // Last move highlight
@@ -731,7 +728,20 @@ async function gameInit() {
     saveDataInit('checkers');
     canvasClearColor = new Color().setHex('#0d0d14');
     difficulty = (_a = getSaveData().difficulty) !== null && _a !== void 0 ? _a : 'hard';
+    initDrawToTexture(8); // 64 tile: 0-15 icone, da 16 la grafica dipinta
     icons = initDefaultAtlas(); // bake 16 white-on-transparent icons into tiles 0-15
+    gfx = {
+        bg: G4.make(16, c => G4.backdrop(c, [44, 78, 56], [6, 16, 10], 3)),
+        light: [G4.make(17, c => G4.wood(c, [226, 196, 148], 11)), G4.make(18, c => G4.wood(c, [220, 188, 140], 12, { vertical: true }))],
+        dark: [G4.make(19, c => G4.wood(c, [104, 58, 30], 13, { dark: 0.45 })), G4.make(20, c => G4.wood(c, [96, 52, 26], 14, { vertical: true, dark: 0.45 }))],
+        frame: G4.make(21, c => { G4.wood(c, [74, 38, 18], 15, { knot: true, dark: 0.5 }); G4.bevel(c, 6, 0.18); }),
+        red: G4.make(22, c => G4.disc(c, [200, 28, 34])),
+        black: G4.make(23, c => G4.disc(c, [46, 46, 52])),
+        crown: G4.make(24, c => G4.crown(c)),
+        blob: G4.make(25, c => G4.blob(c, 0.7)),
+        shadow: G4.make(26, c => G4.softRect(c, 0.85)),
+        glow: G4.make(27, c => G4.glow(c)),
+    };
     // Keep the title UNPAUSED so the attract demo runs behind the menu;
     // only a real game (isPlaying()) pauses when a menu/dialog is shown.
     installAutoPause(() => isPlaying());

@@ -111,5 +111,7 @@ fs.copyFileSync(path.join(arcade, 'LICENSE'), path.join(dest, 'LICENSE.txt'));
 fs.copyFileSync(path.join(__dirname, 'mg4-compat.js'), path.join(dest, 'mg4-compat.js'));
 fs.copyFileSync(path.join(__dirname, 'mg4-bridge.js'), path.join(dest, 'mg4-bridge.js'));
 // traduzioni (8 lingue): le frasi nuove vanno aggiunte in strumenti/littlejs-testi.py
-for (const f of ['mg4lang.js', 'mg4-testi.js', 'mg4-i18n.js']) fs.copyFileSync(path.join(__dirname, f), path.join(dest, f));
+// mg4-grafica.js: sprite dipinti (legno, pedine, sfondi). ATTENZIONE: rifare il porting di un gioco già portato
+// sovrascrive index.html e perde le modifiche grafiche MG4 (dama, scacchi, forza-quattro, snake, tank-combat, gem-fighter, emoji-survivors).
+for (const f of ['mg4lang.js', 'mg4-testi.js', 'mg4-i18n.js', 'mg4-grafica.js']) fs.copyFileSync(path.join(__dirname, f), path.join(dest, f));
 console.log(game + ' -> ' + dest + '  (' + copied.join(', ') + ')');

@@ -1,7 +1,7 @@
 {
   "id": "arena-laser",
   "nome": "Arena laser",
-  "versione": "1.0.1",
+  "versione": "1.1.0",
   "descrizione": "Laser game 3D in prima persona contro i bot, anche in due a schermo diviso. Serve una WebView aggiornata",
   "giocatori": "1-2",
   "input": [

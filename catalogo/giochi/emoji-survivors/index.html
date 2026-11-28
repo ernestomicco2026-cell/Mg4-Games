@@ -16,6 +16,7 @@
 <script src="menus.js"></script>
 <script src="gameFx.js"></script>
 <script src="textureGenerator.js"></script>
+<script src="mg4-grafica.js"></script>
 <script>'use strict';
 // debug settings
 const DEBUG_SPRITES = 0;
@@ -2853,6 +2854,16 @@ async function gameInit() {
         ctx.arc(250, 250, 228, 0, PI * 2);
         ctx.fill();
     }, 'a soft white radial gradient circle');
+    // terreno con grana (fili d'erba e sassolini) in grigi: si colora con la tavolozza dello scenario (mg4-grafica.js)
+    sprites.groundTex = drawToTexture(63, ctx => {
+        const r = G4.rnd(19), S = G4.S;
+        for (let i = 0; i < 420; i++) {
+            const x = r() * S, y = r() * S, a = -Math.PI / 2 + (r() - .5) * .9, l = 8 + r() * 12, light = r() < .5;
+            ctx.strokeStyle = light ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.28)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+            for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { ctx.beginPath(); ctx.moveTo(x + dx, y + dy); ctx.lineTo(x + dx + Math.cos(a) * l, y + dy + Math.sin(a) * l); ctx.stroke(); }
+        }
+        for (let i = 0; i < 26; i++) { ctx.fillStyle = r() < .5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(20 + r() * (S - 40), 20 + r() * (S - 40), 4 + r() * 7, 3 + r() * 5, r() * 3, 0, Math.PI * 2); ctx.fill(); }
+    }, 'ground grain overlay');
     sprites.heroWizard = drawTextToTexture(2, '🧙', { description: 'wizard hero', flipX: true });
     sprites.heroSmiley = drawTextToTexture(3, '🙂', { description: 'smiley hero' });
     sprites.heroCat = drawTextToTexture(4, '🐱', { description: 'cat hero' });
@@ -4050,6 +4061,12 @@ function drawGround() {
                         : palette[2];
             }
             drawRect(vec2(x + .5, y + .5), cellSize, color);
+        }
+    // grana sopra il terreno (fili d'erba e sassolini), a blocchi 4x4 girati a caso (mg4-grafica)
+    for (let y = minY & ~3; y <= maxY; y += 4)
+        for (let x = minX & ~3; x <= maxX; x += 4) {
+            const h = cellHash(x >> 2, y >> 2);
+            drawTile(vec2(x + 2, y + 2), vec2(4.02), sprites.groundTex, WHITE, (h & 3) * PI / 2, (h & 4) > 0);
         }
 }
 function drawWalls() {

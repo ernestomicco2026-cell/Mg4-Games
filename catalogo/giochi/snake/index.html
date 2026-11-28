@@ -11,6 +11,7 @@
     <script src="littlejs.js"></script>
 <script src="gameFx.js"></script>
 <script src="textureGenerator.js"></script>
+<script src="mg4-grafica.js"></script>
 <script src="menus.js"></script>
 <script>'use strict';
 // engine settings
@@ -683,9 +684,40 @@ function showVersusResultMenu() {
     showMenu('versusresult');
 }
 ///////////////////////////////////////////////////////////////////////////////
+let gfx; // sprite dipinti (mg4-grafica.js)
 async function gameInit() {
     saveDataInit('snake');
+    initDrawToTexture(8); // 64 tile: 0-15 icone, da 16 la grafica dipinta (mg4-grafica.js)
     icons = initDefaultAtlas();
+    const S = G4.S;
+    gfx = {
+        bg: G4.make(16, c => G4.backdrop(c, [30, 52, 34], [4, 10, 6], 9)),
+        // prato a scacchi chiaro/scuro (2x2 caselle) con fili d'erba
+        grass: G4.make(17, c => {
+            const r = G4.rnd(4);
+            for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { c.fillStyle = (i + j) % 2 ? '#2a5228' : '#31602e'; c.fillRect(i * S / 2, j * S / 2, S / 2, S / 2); }
+            for (let k = 0; k < 900; k++) { const x = r() * S, y = r() * S; c.strokeStyle = r() < 0.5 ? 'rgba(120,200,90,0.35)' : 'rgba(20,60,20,0.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (r() - 0.5) * 6, y - 6 - r() * 8); c.stroke(); }
+        }),
+        hedge: G4.make(18, c => {
+            const r = G4.rnd(6); c.fillStyle = '#1e4a22'; c.fillRect(0, 0, S, S);
+            for (let k = 0; k < 500; k++) { c.fillStyle = r() < 0.5 ? 'rgba(70,140,60,0.5)' : 'rgba(10,30,12,0.5)'; c.beginPath(); c.arc(r() * S, r() * S, 6 + r() * 14, 0, Math.PI * 2); c.fill(); }
+            G4.bevel(c, 10, 0.2);
+        }),
+        apple: G4.make(19, c => {
+            let g = c.createRadialGradient(S * 0.38, S * 0.4, S * 0.04, S / 2, S * 0.55, S * 0.42);
+            g.addColorStop(0, '#ff8a7a'); g.addColorStop(0.45, '#e4252c'); g.addColorStop(1, '#7a0a10');
+            c.fillStyle = g; c.beginPath(); c.moveTo(S / 2, S * 0.3);
+            c.bezierCurveTo(S * 0.2, S * 0.12, S * 0.02, S * 0.42, S * 0.16, S * 0.7); c.bezierCurveTo(S * 0.26, S * 0.92, S * 0.42, S * 0.95, S / 2, S * 0.88);
+            c.bezierCurveTo(S * 0.58, S * 0.95, S * 0.74, S * 0.92, S * 0.84, S * 0.7); c.bezierCurveTo(S * 0.98, S * 0.42, S * 0.8, S * 0.12, S / 2, S * 0.3); c.fill();
+            c.strokeStyle = '#5a3a1a'; c.lineWidth = 16; c.lineCap = 'round'; c.beginPath(); c.moveTo(S / 2, S * 0.32); c.quadraticCurveTo(S * 0.5, S * 0.16, S * 0.56, S * 0.08); c.stroke();
+            g = c.createLinearGradient(S * 0.55, S * 0.05, S * 0.85, S * 0.25); g.addColorStop(0, '#8ae05a'); g.addColorStop(1, '#2f8a2a');
+            c.fillStyle = g; c.beginPath(); c.ellipse(S * 0.7, S * 0.17, S * 0.15, S * 0.07, -0.5, 0, Math.PI * 2); c.fill();
+            c.fillStyle = 'rgba(255,255,255,0.7)'; c.beginPath(); c.ellipse(S * 0.33, S * 0.45, S * 0.06, S * 0.11, 0.4, 0, Math.PI * 2); c.fill();
+        }),
+        gold: G4.make(20, c => G4.disc(c, [255, 190, 30], { grooves: [0.6] })),
+        blob: G4.make(21, c => G4.blob(c, 0.65)),
+        shadow: G4.make(22, c => G4.softRect(c, 0.85)),
+    };
     canvasClearColor = BLACK;
     cameraPos = vec2(0, 0);
     // sounds (constructed after engine init so audio context can resume on gesture)
@@ -793,23 +825,22 @@ function gameUpdatePost() {
 ///////////////////////////////////////////////////////////////////////////////
 function gameRender() {
     // background
-    drawRectGradient(cameraPos, getCameraSize(), hsl(0, 0, .06), hsl(0, 0, .12));
+    G4.fillScreen(gfx.bg);
     // playfield — centered at (0, fieldOffsetY). cameraPos shake from the gameFx
     // plugin moves all world-space drawing together.
     const fieldSize = vec2(gridW * cellSize, gridH * cellSize);
     const fieldCenter = vec2(0, fieldOffsetY);
-    drawRect(fieldCenter, fieldSize.add(vec2(.7)), hsl(.34, .45, .30)); // soft frame
-    drawRect(fieldCenter, fieldSize.add(vec2(.4)), hsl(.34, .25, .16));
-    drawRectGradient(fieldCenter, fieldSize, hsl(.34, .20, .10), hsl(.34, .18, .07));
-    // subtle grid lines
+    // ombra, siepe intorno e prato a scacchi con l'erba
+    drawTile(fieldCenter.add(vec2(.3, -.5)), fieldSize.add(vec2(3.2)), gfx.shadow);
+    drawTile(fieldCenter, fieldSize.add(vec2(1.0)), gfx.hedge);
     {
-        const halfW = gridW / 2;
-        const halfH = gridH / 2;
-        const col = hsl(.34, .15, .35, .18);
-        for (let x = -halfW; x <= halfW; ++x)
-            drawLine(vec2(x, -halfH + fieldOffsetY), vec2(x, halfH + fieldOffsetY), .03, col);
-        for (let y = -halfH; y <= halfH; ++y)
-            drawLine(vec2(-halfW, y + fieldOffsetY), vec2(halfW, y + fieldOffsetY), .03, col);
+        const halfW = gridW / 2, halfH = gridH / 2;
+        for (let x = -halfW; x < halfW; x += 2)
+            for (let y = -halfH; y < halfH; y += 2) {
+                const w = min(2, halfW - x), h = min(2, halfH - y);
+                drawTile(vec2(x + w / 2, y + h / 2 + fieldOffsetY), vec2(w, h), gfx.grass);
+            }
+        drawRect(fieldCenter, fieldSize, hsl(.34, .5, .05, .12));
     }
     // food — cute red apples with grow-in + gentle pulse, highlight and leaf
     for (const f of foods) {
@@ -817,10 +848,8 @@ function gameRender() {
         const pulse = .72 + sin(foodPulseTimer * 6) * .05;
         const growIn = f.spawn > 0 ? clamp(1 - f.spawn / .25, 0, 1) : 1;
         const size = pulse * (.45 + .55 * growIn);
-        drawTile(p, vec2(size + .22), icons.glow, hsl(.99, .8, .55, .18)); // soft glow
-        drawTile(p, vec2(size), icons.circle, hsl(.99, .75, .57)); // apple body
-        drawTile(p.add(vec2(-.14, .14)), vec2(size * .28), icons.circle, hsl(.04, .7, .85, .9)); // highlight
-        drawTile(p.add(vec2(.10, size * .85)), vec2(size * .22), icons.circle, hsl(.34, .6, .45)); // leaf
+        drawTile(p.add(vec2(.06, -.3 * size)), vec2(size * .9, size * .4), gfx.blob);
+        drawTile(p.add(vec2(0, .05)), vec2(size * 1.25), gfx.apple); // mela dipinta
     }
     // bonus fruit — time-limited gold with a depleting timer ring; blinks late
     if (bonus) {
@@ -831,9 +860,7 @@ function gameRender() {
         const pulse = .80 + sin(foodPulseTimer * 8) * .07;
         drawTile(p, vec2(pulse + .45), icons.glow, hsl(.13, 1, .60, .15 * blink)); // glow
         drawTile(p, vec2(pulse + .22), icons.glow, hsl(.13, 1, .62, .22 * blink));
-        drawTile(p, vec2(pulse), icons.circle, hsl(.13, 1, .56, blink)); // body
-        drawTile(p, vec2(pulse * .6), icons.circle, hsl(.16, 1, .82, blink)); // bright core
-        drawTile(p.add(vec2(-.16, .16)), vec2(pulse * .18), icons.circle, hsl(0, 0, 1, .8 * blink)); // sparkle
+        drawTile(p, vec2(pulse), gfx.gold, rgb(1, 1, 1, blink)); // moneta d'oro dipinta
         drawTimerRing(p, pulse + .55, frac, hsl(.13, 1, .72, blink));
     }
     // snakes — draw AI first so the player tube sits on top where they overlap
@@ -854,6 +881,11 @@ function drawSnake(s) {
     }
     // body: tail -> head so the head sits on top; capsule = thick line + round joints
     const bodyW = .86;
+    // ombra sotto il serpente
+    for (let i = pts.length - 1; i >= 0; --i) {
+        const q = pts[i].add(vec2(.1, -.16));
+        if (i > 0) drawLine(q, pts[i - 1].add(vec2(.1, -.16)), bodyW * .9, rgb(0, 0, 0, .22));
+    }
     for (let i = pts.length - 1; i >= 0; --i) {
         const t = i / max(1, body.length - 1);
         const col = (!s.alive && flash)
@@ -862,6 +894,11 @@ function drawSnake(s) {
         if (i > 0)
             drawLine(pts[i], pts[i - 1], bodyW, col);
         drawTile(pts[i], vec2(bodyW), icons.circle, col);
+    }
+    // riflesso lungo il dorso e macchie: il corpo sembra un tubo lucido
+    for (let i = pts.length - 1; i > 0; --i) {
+        drawLine(pts[i].add(vec2(-.08, .16)), pts[i - 1].add(vec2(-.08, .16)), bodyW * .28, hsl(s.hue, .5, .8, .35));
+        if (i % 2 === 0) drawTile(pts[i], vec2(bodyW * .34), icons.circle, hsl(s.hue, .7, .28, .35));
     }
     // head cap (brighter) + googly eyes + occasional tongue flick
     const hp = pts[0];

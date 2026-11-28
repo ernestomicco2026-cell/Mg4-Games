@@ -611,18 +611,36 @@ function destroyCrate(wall) {
 function buildMeshes() {
     // a tank is three meshes so the hull, treads and turret can be tinted apart;
     // each is modeled facing -Z with the ground at y = 0
+    // più dettagli (MG4 Games): piastra frontale inclinata, parafanghi, scarichi, fari, ruote nei cingoli, botola e antenna
+    const M = (x, y, z, rx = 0, ry = 0, rz = 0) => buildMatrix(vec3(x, y, z), vec3(rx, ry, rz));
     meshHull = new Mesh()
         .combine(buildBox(vec3(1.5, .5, 2.5), .1), vec3(0, .6, 0))
-        .combine(buildBox(vec3(1.2, .16, .8), .05), vec3(0, .9, .7));
+        .combine(buildBox(vec3(1.2, .16, .8), .05), vec3(0, .9, .7))
+        .combine(buildBox(vec3(1.44, .08, .7), .03), M(0, .78, -1.35, -.45))
+        .combine(buildBox(vec3(.14, .08, 2.9), .03), vec3(-.86, .74, 0), hsl(0, 0, .8))
+        .combine(buildBox(vec3(.14, .08, 2.9), .03), vec3(.86, .74, 0), hsl(0, 0, .8))
+        .combine(buildCylinder(.16, .35, 8), M(-.45, .7, 1.35, PI / 2), hsl(0, 0, .35))
+        .combine(buildCylinder(.16, .35, 8), M(.45, .7, 1.35, PI / 2), hsl(0, 0, .35))
+        .combine(buildCylinder(.16, .06, 10), M(-.5, .7, -1.27, PI / 2), hsl(.14, .3, 1))
+        .combine(buildCylinder(.16, .06, 10), M(.5, .7, -1.27, PI / 2), hsl(.14, .3, 1))
+        .combine(buildBox(vec3(.9, .22, .3), .05), vec3(0, .72, 1.3), hsl(0, 0, .6));
     meshTreads = new Mesh()
         .combine(buildBox(vec3(.55, .7, 2.8), .2, 2), vec3(-.85, .35, 0))
         .combine(buildBox(vec3(.55, .7, 2.8), .2, 2), vec3(.85, .35, 0));
+    for (const sx of [-1, 1])
+        for (let k = 0; k < 5; k++) {
+            meshTreads.combine(buildCylinder(.46, .1, 12), M(sx * 1.13, .33, -1.0 + k * .5, 0, 0, PI / 2), hsl(0, 0, 2.2));
+            meshTreads.combine(buildCylinder(.18, .12, 8), M(sx * 1.15, .33, -1.0 + k * .5, 0, 0, PI / 2), hsl(0, 0, 3.2));
+        }
     // the turret's origin is its pivot
     meshTurret = new Mesh()
         .combine(buildCylinder(1.25, .45, 12, true, true, .08))
         .combine(buildCylinder(.5, .12, 8), vec3(.2, .28, .15))
         .combine(buildBox(vec3(.24, .24, 1.5)), vec3(0, 0, -1.2))
-        .combine(buildBox(vec3(.34, .34, .3)), vec3(0, 0, -1.9));
+        .combine(buildBox(vec3(.34, .34, .3)), vec3(0, 0, -1.9))
+        .combine(buildCylinder(.42, .1, 10), vec3(-.25, .3, .25), hsl(0, 0, .75))
+        .combine(buildCylinder(.03, 1.3, 4), vec3(.4, .85, .45), hsl(0, 0, .3))
+        .combine(buildBox(vec3(.5, .3, .35), .05), vec3(0, .05, .62), hsl(0, 0, .85));
     meshCrate = buildBox(vec3(1.9, 1.5, 1.9), .08);
     meshMine = new Mesh().combine(buildCylinder(1.3, .16, 12), vec3(0, .08, 0));
     // the barrel carries its own colors, red with a yellow warning band
@@ -632,16 +650,33 @@ function buildMeshes() {
 }
 function buildScenery() {
     // checkered floor, a darker plain around it, and a low stone rim
+    // piastrelle con piccole differenze di tono (sembrano lastre vere), alberi e rocce fuori dall'arena
     const tileA = hsl(.1, .3, .52), tileB = hsl(.1, .3, .47);
-    const ground = new EngineObject3D(vec3(), buildGrid(ARENA, ARENA.scale(.5), (x, z) => (floor2(x) + floor2(z)) & 1 ? tileA : tileB));
+    const tone = (x, z) => .94 + ((Math.sin(floor2(x) * 12.9898 + floor2(z) * 78.233) * 43758.5453) % 1 + 1) % 1 * .12;
+    const ground = new EngineObject3D(vec3(), buildGrid(ARENA, ARENA.scale(.5), (x, z) => ((floor2(x) + floor2(z)) & 1 ? tileA : tileB).scale(tone(x, z), 1)));
     ground.castShadow = false;
-    const plain = new EngineObject3D(vec3(0, -.05, 0), render3D.planeMesh, undefined, hsl(.1, .25, .28));
+    const plain = new EngineObject3D(vec3(0, -.05, 0), render3D.planeMesh, undefined, hsl(.24, .3, .3));
     plain.scale3D = vec3(400, 1, 400);
     plain.castShadow = false;
     const rimColor = hsl(.08, .1, .4), rim = 2, height = 1.2;
     for (const side of [1, -1]) {
         new EngineObject3D(toWorld(vec2(0, side * (ARENA.y / 2 + rim / 2)), height / 2), buildBox(vec3(ARENA.x + rim * 2, height, rim), .15), undefined, rimColor);
         new EngineObject3D(toWorld(vec2(side * (ARENA.x / 2 + rim / 2), 0), height / 2), buildBox(vec3(rim, height, ARENA.y), .15), undefined, rimColor);
+    }
+    const tree = new Mesh()
+        .combine(buildCylinder(.5, 2, 6), vec3(0, 1, 0), hsl(.07, .45, .3))
+        .combine(buildCone(3.6, 3.6, 8), vec3(0, 3.4, 0), hsl(.3, .45, .32))
+        .combine(buildCone(2.8, 3, 8), vec3(0, 5, 0), hsl(.3, .45, .38))
+        .combine(buildCone(1.8, 2.4, 8), vec3(0, 6.4, 0), hsl(.3, .45, .44));
+    const rock = buildSphere(1, 7, 5);
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 70; i++) {
+        const a = rand() * PI * 2, rx = ARENA.x / 2 + 4 + rand() * 22, rz = ARENA.y / 2 + 4 + rand() * 16;
+        const xy = vec2(Math.cos(a) * rx, Math.sin(a) * rz);
+        if (abs(xy.x) < ARENA.x / 2 + 3 && abs(xy.y) < ARENA.y / 2 + 3) continue;
+        if (rand() < .7) { const t = new EngineObject3D(toWorld(xy), tree, undefined, hsl(.3, .2 + rand() * .3, .8 + rand() * .3)); t.scale3D = vec3(1).scale(.7 + rand() * .6); }
+        else { const r = new EngineObject3D(toWorld(xy, .2), rock, undefined, hsl(.1, .08, .45 + rand() * .15)); r.scale3D = vec3(.8 + rand() * 1.4, .5 + rand() * .6, .8 + rand() * 1.2); }
     }
 }
 // which 2 unit floor tile a coordinate is in
@@ -792,7 +827,7 @@ function gameInit() {
     render3D.shadows = true;
     render3D.shadowCenter = vec3();
     render3D.shadowRange = 90;
-    render3D.shadowMapSize = 2048;
+    render3D.shadowMapSize = 1024; // 1024 basta e pesa meno sulla scheda grafica dell'auto
     render3D.camera.fov = CAMERA_FOV;
     new DirectionalLight3D(vec3(.6, .5, -1), hsl(.6, .4, .22)); // cool fill opposite the sun
     sShoot = new SoundGenerator({ volume: .5, frequency: 300, release: .12, slide: -1.2, noise: .3, shapeCurve: .6 });

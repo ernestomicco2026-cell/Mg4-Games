@@ -13,6 +13,7 @@
 <script src="gameFx.js"></script>
 <script src="gameAI.js"></script>
 <script src="textureGenerator.js"></script>
+<script src="mg4-grafica.js"></script>
 <script>'use strict';
 ///////////////////////////////////////////////////////////////////////////////
 // CHESS GAME
@@ -945,7 +946,7 @@ function fitCameraToBoard(margin = 0.3) {
 // Bake every piece glyph + a reusable circle into the texture atlas. Called
 // once from gameInit. 12 piece tiles + 1 circle fit easily in a 16-tile sheet.
 function bakePieceSprites() {
-    initDrawToTexture(4); // 4x4 = 16 tiles of 488px
+    initDrawToTexture(8); // 8x8 = 64 tile: pezzi, cerchio e grafica dipinta (mg4-grafica.js)
     const types = [PIECE_PAWN, PIECE_KNIGHT, PIECE_BISHOP, PIECE_ROOK, PIECE_QUEEN, PIECE_KING];
     let tile = 0;
     for (const color of [COLOR_WHITE, COLOR_BLACK]) {
@@ -962,7 +963,15 @@ function bakePieceSprites() {
         ctx.arc(DRAW_SIZE / 2, DRAW_SIZE / 2, DRAW_SIZE * 0.47, 0, PI * 2);
         ctx.fill();
     }, 'a solid white circle');
+    gfx = {
+        bg: G4.make(tile++, c => G4.backdrop(c, [70, 50, 36], [14, 9, 6], 7)),
+        light: [G4.make(tile++, c => G4.wood(c, [232, 204, 160], 21)), G4.make(tile++, c => G4.wood(c, [226, 196, 150], 22, { vertical: true }))],
+        dark: [G4.make(tile++, c => G4.wood(c, [150, 96, 56], 23, { dark: 0.4 })), G4.make(tile++, c => G4.wood(c, [142, 90, 52], 24, { vertical: true, dark: 0.4 }))],
+        frame: G4.make(tile++, c => { G4.wood(c, [66, 34, 16], 25, { knot: true, dark: 0.5 }); G4.bevel(c, 5, 0.15); }),
+        shadow: G4.make(tile++, c => G4.softRect(c, 0.85)),
+    };
 }
+let gfx;
 // Paint one chess glyph centered in a tile: a thick contrasting stroke for the
 // outline, the fill color on top. Chess glyphs are monochrome vector glyphs so
 // strokeText gives a clean outline (unlike color emoji).
@@ -973,23 +982,43 @@ function paintPieceTile(tile, glyph, fill, outline, description) {
         ctx.textBaseline = 'middle';
         ctx.lineJoin = 'round';
         const cx = DRAW_SIZE / 2, cy = DRAW_SIZE / 2;
+        const white = fill === '#f2f2f2';
+        // ombra morbida sotto il pezzo
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = DRAW_SIZE * 0.05; ctx.shadowOffsetX = DRAW_SIZE * 0.02; ctx.shadowOffsetY = DRAW_SIZE * 0.035;
         ctx.lineWidth = DRAW_SIZE * 0.055;
-        ctx.strokeStyle = outline;
+        ctx.strokeStyle = white ? '#2a2420' : '#0a0a0c';
         ctx.strokeText(glyph, cx, cy);
-        ctx.fillStyle = fill;
+        ctx.restore();
+        // riempimento sfumato (avorio o ebano) con un filo di luce sul contorno
+        const g = ctx.createLinearGradient(0, DRAW_SIZE * 0.1, 0, DRAW_SIZE * 0.9);
+        if (white) { g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, '#f1e8d8'); g.addColorStop(1, '#bfae94'); }
+        else { g.addColorStop(0, '#5a5a66'); g.addColorStop(0.5, '#26262e'); g.addColorStop(1, '#0c0c10'); }
+        ctx.fillStyle = g;
         ctx.fillText(glyph, cx, cy);
+        ctx.lineWidth = DRAW_SIZE * 0.012; ctx.strokeStyle = white ? 'rgba(255,255,255,0.6)' : 'rgba(170,170,190,0.55)';
+        ctx.strokeText(glyph, cx - DRAW_SIZE * 0.004, cy - DRAW_SIZE * 0.006);
+        // riflesso in diagonale solo sopra il pezzo
+        ctx.globalCompositeOperation = 'source-atop';
+        const h = ctx.createLinearGradient(DRAW_SIZE * 0.2, DRAW_SIZE * 0.15, DRAW_SIZE * 0.6, DRAW_SIZE * 0.6);
+        h.addColorStop(0, white ? 'rgba(255,255,255,0.5)' : 'rgba(200,200,230,0.35)'); h.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = h; ctx.fillRect(0, 0, DRAW_SIZE, DRAW_SIZE * 0.6);
+        ctx.globalCompositeOperation = 'source-over';
     }, description);
 }
 function drawBoard() {
     const boardSize = BOARD_SIZE * SQUARE_SIZE;
-    // Board frame
-    drawRect(vec2(0, 0), vec2(boardSize + 0.4), rgb(0.1, 0.05, 0.02));
+    // tavolo, ombra e cornice di legno
+    G4.fillScreen(gfx.bg);
+    drawTile(vec2(0.3, -0.45), vec2(boardSize + 2.6), gfx.shadow);
+    drawTile(vec2(0, 0), vec2(boardSize + 0.5), gfx.frame);
+    drawRect(vec2(0, 0), vec2(boardSize + 0.08), rgb(0.1, 0.05, 0.02));
     // Squares
     for (let r = 0; r < BOARD_SIZE; r++) {
         for (let c = 0; c < BOARD_SIZE; c++) {
             const pos = getSquareWorldPos(r, c);
             const isLight = (r + c) % 2 === 1;
-            drawRect(pos, vec2(SQUARE_SIZE), isLight ? LIGHT_SQUARE : DARK_SQUARE);
+            const v = (r * 3 + c * 5) % 2, mir = (r + c * 7) % 3 === 0;
+            drawTile(pos, vec2(SQUARE_SIZE), isLight ? gfx.light[v] : gfx.dark[v], undefined, 0, mir);
         }
     }
     // Last-move highlight (under pieces)

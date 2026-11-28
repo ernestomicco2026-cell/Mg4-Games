@@ -12,6 +12,7 @@
 <script src="menus.js"></script>
 <script src="gameFx.js"></script>
 <script src="textureGenerator.js"></script>
+<script src="mg4-grafica.js"></script>
 <script src="gameAI.js"></script>
 <script>'use strict';
 // Attract launched from the arcade cabinet hero/cabinet box has "#demo" in the
@@ -47,6 +48,7 @@ let hoverCol = -1;
 // Sounds
 let sfxDrop, sfxWin, sfxLose, sfxSelect;
 let icons; // default-atlas icon map (initDefaultAtlas)
+let gfx; // sprite dipinti (mg4-grafica.js)
 ///////////////////////////////////////////////////////////////////////////////
 // BOARD LOGIC
 function initBoard() {
@@ -368,27 +370,19 @@ function getDiscHighlight(player) {
 }
 function drawDisc(pos, player, scale = 1) {
     const r = DISC_RADIUS * scale;
-    // Shadow
-    drawTile(pos.add(vec2(0.06, -0.06)), vec2(r * 2 * 0.95), icons.circle, rgb(0, 0, 0, 0.3));
-    // Main disc
-    drawTile(pos, vec2(r * 2), icons.circle, getDiscColor(player));
-    // Highlight
-    drawTile(pos.add(vec2(-0.12 * scale, 0.12 * scale)), vec2(r * 2 * 0.3), icons.circle, getDiscHighlight(player));
+    drawTile(pos.add(vec2(0.06, -0.1)), vec2(r * 2 * 1.15), gfx.blob);
+    drawTile(pos, vec2(r * 2), player === DISC_RED ? gfx.red : gfx.yellow);
 }
 function drawBoard() {
     const boardW = COLS * CELL_SIZE;
     const boardH = ROWS * CELL_SIZE;
     const boardCenter = vec2(0, 0);
-    // Board frame
-    drawRect(boardCenter, vec2(boardW + 0.5, boardH + 0.5), rgb(0.05, 0.05, 0.2));
-    drawRect(boardCenter, vec2(boardW, boardH), hsl(.62, .75, .35));
-    // Draw all holes behind pieces
-    for (let row = 0; row < ROWS; row++) {
-        for (let col = 0; col < COLS; col++) {
-            const pos = getCellWorldPos(row, col);
-            drawTile(pos, vec2(DISC_RADIUS * 2), icons.circle, rgb(0.02, 0.02, 0.06));
-        }
-    }
+    // sfondo, ombra, piedini e fondo scuro dietro i fori
+    G4.fillScreen(gfx.bg);
+    drawTile(boardCenter.add(vec2(0.3, -0.5)), vec2(boardW + 2.4, boardH + 2.4), gfx.shadow);
+    for (const sx of [-1, 1]) { drawTile(vec2(sx * (boardW / 2 + 0.1), -boardH / 2 - 0.55), vec2(1.1, 1.2), gfx.frame); }
+    drawTile(boardCenter, vec2(boardW + 0.5, boardH + 0.5), gfx.frame);
+    drawRect(boardCenter, vec2(boardW, boardH), rgb(0.03, 0.05, 0.13));
     // Draw placed discs on top
     for (let row = 0; row < ROWS; row++) {
         for (let col = 0; col < COLS; col++) {
@@ -402,12 +396,16 @@ function drawBoard() {
             }
         }
     }
+    // telaio sopra le pedine: i fori le incorniciano
+    for (let row = 0; row < ROWS; row++)
+        for (let col = 0; col < COLS; col++)
+            drawTile(getCellWorldPos(row, col), vec2(CELL_SIZE), gfx.cell);
     // Winning cells highlight
     if (gameOver && winningCells.length > 0) {
         for (const cell of winningCells) {
             const pos = getCellWorldPos(cell.row, cell.col);
             const pulse = 1 + sin(time * 6) * 0.1;
-            drawTile(pos, vec2(DISC_RADIUS * 2.2 * pulse), icons.circle, rgb(1, 1, 1, 0.4));
+            drawTile(pos, vec2(DISC_RADIUS * 3.2 * pulse), gfx.glow, rgb(1, 1, 0.8, 0.55));
         }
     }
     // Hover indicator at top (gameplay only — keep the bobbing ghost off the title)
@@ -493,7 +491,28 @@ async function gameInit() {
     cameraPos = vec2(0, 0);
     canvasClearColor = new Color().setHex('#0d0d14');
     difficulty = (_a = getSaveData().difficulty) !== null && _a !== void 0 ? _a : 'medium';
+    initDrawToTexture(8); // 64 tile: 0-15 icone, da 16 la grafica dipinta
     icons = initDefaultAtlas(); // bake 16 white-on-transparent icons into tiles 0-15
+    const S = G4.S, hole = DISC_RADIUS * 1.05 / CELL_SIZE * S;
+    gfx = {
+        bg: G4.make(16, c => G4.backdrop(c, [34, 44, 92], [6, 8, 22], 5)),
+        // casella del telaio: plastica blu con il foro (si disegna SOPRA le pedine, come nel gioco vero)
+        cell: G4.make(17, c => {
+            let g = c.createLinearGradient(0, 0, S, S); g.addColorStop(0, '#3666e0'); g.addColorStop(1, '#2a55c8');
+            c.fillStyle = g; c.fillRect(0, 0, S, S);
+            c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(S / 2, S / 2, hole, 0, Math.PI * 2); c.fill();
+            c.globalCompositeOperation = 'source-over';
+            c.lineWidth = 16; c.strokeStyle = 'rgba(10,20,70,0.85)'; c.beginPath(); c.arc(S / 2, S / 2, hole + 4, Math.PI * 0.85, Math.PI * 1.9); c.stroke();
+            c.strokeStyle = 'rgba(160,190,255,0.75)'; c.beginPath(); c.arc(S / 2, S / 2, hole + 4, Math.PI * 1.9, Math.PI * 2.85); c.stroke();
+            c.lineWidth = 6; c.strokeStyle = 'rgba(255,255,255,0.12)'; c.strokeRect(3, 3, S - 6, S - 6);
+        }),
+        frame: G4.make(18, c => { const g = c.createLinearGradient(0, 0, 0, S); g.addColorStop(0, '#2a55d0'); g.addColorStop(1, '#122c80'); c.fillStyle = g; c.fillRect(0, 0, S, S); G4.bevel(c, 8, 0.25); }),
+        red: G4.make(19, c => G4.disc(c, [214, 34, 40], { grooves: [0.72] })),
+        yellow: G4.make(20, c => G4.disc(c, [246, 196, 20], { grooves: [0.72] })),
+        blob: G4.make(21, c => G4.blob(c, 0.6)),
+        shadow: G4.make(22, c => G4.softRect(c, 0.85)),
+        glow: G4.make(23, c => G4.glow(c)),
+    };
     // Keep the title unpaused (so the attract demo can run) but pause for any
     // menu while a real game is in progress.
     installAutoPause(() => isPlaying());

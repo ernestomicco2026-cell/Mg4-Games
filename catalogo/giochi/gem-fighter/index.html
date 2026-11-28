@@ -9,6 +9,7 @@
     <script src="mg4-compat.js"></script>
     <script src="littlejs.js"></script>
 <script src="textureGenerator.js"></script>
+<script src="mg4-grafica.js"></script>
 <script src="gameFx.js"></script>
 <script src="menus.js"></script>
 <script>'use strict';
@@ -1190,15 +1191,10 @@ function colorLerp(a, b, k) {
 }
 // A beveled single-cell gem face (light top/left, shadow bottom/right + glint).
 function drawGemTile(pos, col, size) {
-    const light = colorLerp(col, rgb(1, 1, 1), .35);
-    const dark = colorLerp(col, rgb(0, 0, 0), .35);
-    const b = size * .17, h = size * .5;
-    drawRect(pos, vec2(size), col);
-    drawRect(pos.add(vec2(0, h - b / 2)), vec2(size, b), light);
-    drawRect(pos.add(vec2(-h + b / 2, 0)), vec2(b, size), light);
-    drawRect(pos.add(vec2(0, -h + b / 2)), vec2(size, b), dark);
-    drawRect(pos.add(vec2(h - b / 2, 0)), vec2(b, size), dark);
-    drawRect(pos.add(vec2(-size * .22, size * .22)), vec2(size * .2), rgb(1, 1, 1, .32));
+    // gemma sfaccettata dipinta (mg4-grafica.js) colorata con il colore del pezzo, più una scintilla
+    drawTile(pos, vec2(size), gfx.gem, colorLerp(col, rgb(1, 1, 1), .12));
+    const tw = .6 + .4 * sin(time * 2.5 + pos.x * 1.7 + pos.y * 2.3);
+    drawTile(pos.add(vec2(-size * .24, size * .24)), vec2(size * .26 * tw), gfx.glint, rgb(1, 1, 1, .75));
 }
 // Per-color shape glyph (colorblind aid): R=triangle, G=circle, B=diamond, Y=square.
 // Drawn as a dark outline + light core so it reads on every hue.
@@ -1226,8 +1222,7 @@ function drawGem(pos, gem, isActive) {
     else if (gem.type === 'crash') {
         const c = GEM_COLORS[gem.color];
         drawTile(pos, vec2(1.02), icons.circle, rgb(0, 0, 0, .30)); // dark rim
-        drawTile(pos, vec2(.92), icons.circle, c);
-        drawTile(pos, vec2(.58), icons.circle, colorLerp(c, rgb(1, 1, 1), .20)); // lit core
+        drawTile(pos, vec2(.94), gfx.orb, colorLerp(c, rgb(1, 1, 1), .15)); // sfera lucida dipinta
         const tw = .5 + .5 * sin(time * 6 + pos.x * 2 + pos.y * 3); // fuse twinkle
         drawTile(pos.add(vec2(-.16, .16)), vec2(.2 + .06 * tw), icons.circle, rgb(1, 1, 1, .5 + .25 * tw));
         drawGemGlyph(pos, gem.color, .72, .75);
@@ -2713,8 +2708,34 @@ function checkRoundOver() {
     showMenu('roundover');
 }
 ///////////////////////////////////////////////////////////////////////////////
+let gfx; // sprite dipinti (mg4-grafica.js)
 async function gameInit() {
+    initDrawToTexture(8); // 64 tile: 0-15 icone, da 16 la grafica dipinta
     icons = initDefaultAtlas();
+    const S = G4.S;
+    gfx = {
+        bg: G4.make(16, c => G4.backdrop(c, [40, 26, 70], [4, 3, 10], 11, 0.03)),
+        // gemma sfaccettata in grigi: si colora con il colore della gemma
+        gem: G4.make(17, c => {
+            const b = S * 0.2, i0 = b, i1 = S - b;
+            const face = (pts, v) => { c.fillStyle = `rgb(${v},${v},${v})`; c.beginPath(); c.moveTo(...pts[0]); for (const q of pts.slice(1)) c.lineTo(...q); c.closePath(); c.fill(); };
+            face([[0, 0], [S, 0], [i1, i0], [i0, i0]], 255);
+            face([[0, 0], [i0, i0], [i0, i1], [0, S]], 215);
+            face([[S, 0], [S, S], [i1, i1], [i1, i0]], 120);
+            face([[0, S], [i0, i1], [i1, i1], [S, S]], 95);
+            const g = c.createLinearGradient(i0, i0, i1, i1); g.addColorStop(0, 'rgb(245,245,245)'); g.addColorStop(0.5, 'rgb(190,190,190)'); g.addColorStop(1, 'rgb(150,150,150)');
+            c.fillStyle = g; c.fillRect(i0, i0, i1 - i0, i1 - i0);
+            c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(i0, i0); c.moveTo(S, 0); c.lineTo(i1, i0); c.stroke();
+            c.strokeStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.moveTo(0, S); c.lineTo(i0, i1); c.moveTo(S, S); c.lineTo(i1, i1); c.stroke();
+            c.strokeStyle = 'rgba(0,0,0,0.45)'; c.lineWidth = 8; c.strokeRect(4, 4, S - 8, S - 8);
+        }),
+        // scintilla bianca sopra la gemma
+        glint: G4.make(18, c => {
+            c.fillStyle = '#fff'; c.beginPath(); c.moveTo(S / 2, 0); c.quadraticCurveTo(S / 2, S / 2, S, S / 2); c.quadraticCurveTo(S / 2, S / 2, S / 2, S); c.quadraticCurveTo(S / 2, S / 2, 0, S / 2); c.quadraticCurveTo(S / 2, S / 2, S / 2, 0); c.fill();
+        }),
+        // sfera lucida in grigi per le gemme che esplodono
+        orb: G4.make(19, c => G4.disc(c, [200, 200, 200], { grooves: [] })),
+    };
     setupMenus();
     sMove = new SoundGenerator({ frequency: 520, release: .05, volume: .4, shapeCurve: 1.5 });
     sRotate = new SoundGenerator({ frequency: 720, release: .06, volume: .5, slide: -.2 });
@@ -2849,7 +2870,7 @@ function gameUpdatePost() {
 }
 function gameRender() {
     // deep gradient backdrop
-    drawRectGradient(cameraPos, getCameraSize(), rgb(.03, .03, .06), rgb(.10, .10, .15));
+    G4.fillScreen(gfx.bg);
     const boards = shownBoards();
     // soft team-colored glow behind each board
     for (let i = 0; i < 2; i++) {
