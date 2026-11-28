@@ -1,0 +1,36 @@
+{
+  "id": "stanza-segreta",
+  "nome": "La stanza segreta",
+  "versione": "1.0.0",
+  "descrizione": "Piccola avventura a enigmi: osserva, combina gli indizi e apri la porta",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FFD34A",
+  "ordine": 28,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "La stanza segreta",
+    "en": "The secret room",
+    "es": "La habitación secreta",
+    "de": "Der geheime Raum",
+    "fr": "La pièce secrète",
+    "pl": "Tajemny pokój",
+    "tr": "Gizli oda",
+    "pt": "O quarto secreto"
+  },
+  "descrizioni": {
+    "it": "Piccola avventura a enigmi: osserva, combina gli indizi e apri la porta",
+    "en": "A small puzzle adventure: look around, combine the clues and open the door",
+    "es": "Pequeña aventura de enigmas: observa, combina las pistas y abre la puerta",
+    "de": "Kleines Rätselabenteuer: umsehen, Hinweise kombinieren, Tür öffnen",
+    "fr": "Petite aventure à énigmes : observez, combinez les indices et ouvrez la porte",
+    "pl": "Mała przygoda z zagadkami: rozejrzyj się, połącz wskazówki i otwórz drzwi",
+    "tr": "Küçük bir bulmaca macerası: etrafa bak, ipuçlarını birleştir, kapıyı aç",
+    "pt": "Pequena aventura de enigmas: observa, junta as pistas e abre a porta"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "difesa",
+  "nome": "Difesa",
+  "versione": "1.0.0",
+  "descrizione": "Tower defense: costruisci e migliora quattro tipi di torri e ferma le ondate",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#7CFF5C",
+  "ordine": 23,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Difesa",
+    "en": "Defense",
+    "es": "Defensa",
+    "de": "Verteidigung",
+    "fr": "Défense",
+    "pl": "Obrona",
+    "tr": "Savunma",
+    "pt": "Defesa"
+  },
+  "descrizioni": {
+    "it": "Tower defense: costruisci e migliora quattro tipi di torri e ferma le ondate",
+    "en": "Tower defense: build and upgrade four kinds of towers and stop the waves",
+    "es": "Tower defense: construye y mejora cuatro tipos de torres y detén las oleadas",
+    "de": "Tower Defense: baue und verbessere vier Turmarten und halte die Wellen auf",
+    "fr": "Tower defense : construisez et améliorez quatre types de tours et arrêtez les vagues",
+    "pl": "Tower defense: buduj i ulepszaj cztery rodzaje wież i zatrzymaj fale",
+    "tr": "Kule savunması: dört çeşit kule kur, geliştir ve dalgaları durdur",
+    "pt": "Tower defense: constrói e melhora quatro tipos de torres e trava as vagas"
+  }
+}

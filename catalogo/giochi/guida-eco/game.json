@@ -1,0 +1,36 @@
+{
+  "id": "guida-eco",
+  "nome": "Guida a basso consumo",
+  "versione": "1.0.0",
+  "descrizione": "Arriva alla colonnina con la batteria quasi scarica: dosa l'acceleratore e recupera in frenata",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#25D0B0",
+  "ordine": 24,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Guida a basso consumo",
+    "en": "Eco driving",
+    "es": "Conducción eficiente",
+    "de": "Sparsam fahren",
+    "fr": "Éco-conduite",
+    "pl": "Ekojazda",
+    "tr": "Ekonomik sürüş",
+    "pt": "Condução económica"
+  },
+  "descrizioni": {
+    "it": "Arriva alla colonnina con la batteria quasi scarica: dosa l'acceleratore e recupera in frenata",
+    "en": "Reach the charger with an almost empty battery: go easy on the pedal and regenerate when braking",
+    "es": "Llega al cargador con la batería casi vacía: dosifica el acelerador y recupera al frenar",
+    "de": "Erreiche die Ladesäule mit fast leerem Akku: sanft Gas geben und beim Bremsen rekuperieren",
+    "fr": "Atteignez la borne avec une batterie presque vide : dosez l'accélérateur et récupérez au freinage",
+    "pl": "Dojedź do ładowarki z prawie pustą baterią: dawkuj gaz i odzyskuj energię przy hamowaniu",
+    "tr": "Neredeyse boş bataryayla istasyona ulaş: gazı ayarla, frenle enerji kazan",
+    "pt": "Chega ao carregador com a bateria quase vazia: doseia o acelerador e recupera a travar"
+  }
+}

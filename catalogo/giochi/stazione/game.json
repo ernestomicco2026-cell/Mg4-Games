@@ -1,0 +1,36 @@
+{
+  "id": "stazione",
+  "nome": "Stazione di ricarica",
+  "versione": "1.0.0",
+  "descrizione": "Gestionale: costruisci colonnine, scegli il prezzo e fai crescere la stazione in 7 giorni",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#7CFF5C",
+  "ordine": 25,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Stazione di ricarica",
+    "en": "Charging station",
+    "es": "Estación de carga",
+    "de": "Ladestation",
+    "fr": "Station de recharge",
+    "pl": "Stacja ładowania",
+    "tr": "Şarj istasyonu",
+    "pt": "Posto de carregamento"
+  },
+  "descrizioni": {
+    "it": "Gestionale: costruisci colonnine, scegli il prezzo e fai crescere la stazione in 7 giorni",
+    "en": "Tycoon: build chargers, set the price and grow your station over 7 days",
+    "es": "Gestión: construye cargadores, elige el precio y haz crecer la estación en 7 días",
+    "de": "Wirtschaftsspiel: Ladesäulen bauen, Preis wählen, Station in 7 Tagen ausbauen",
+    "fr": "Gestion : construisez des bornes, fixez le prix et développez la station en 7 jours",
+    "pl": "Strategia: buduj ładowarki, ustal cenę i rozwijaj stację przez 7 dni",
+    "tr": "Yönetim: şarj üniteleri kur, fiyatı seç ve istasyonu 7 günde büyüt",
+    "pt": "Gestão: constrói carregadores, escolhe o preço e faz crescer o posto em 7 dias"
+  }
+}

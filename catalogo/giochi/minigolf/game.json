@@ -1,0 +1,36 @@
+{
+  "id": "minigolf",
+  "nome": "Minigolf",
+  "versione": "1.0.0",
+  "descrizione": "Nove buche in 3D con pendenze, acqua e respingenti, da 1 a 4 giocatori a turno. Serve una WebView aggiornata",
+  "giocatori": "1-4",
+  "input": [
+    "pad"
+  ],
+  "colore": "#7CFF5C",
+  "ordine": 9,
+  "autore": "MG4 Games · three.js (three.js authors, MIT)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Minigolf",
+    "en": "Mini golf",
+    "es": "Minigolf",
+    "de": "Minigolf",
+    "fr": "Minigolf",
+    "pl": "Minigolf",
+    "tr": "Mini golf",
+    "pt": "Minigolfe"
+  },
+  "descrizioni": {
+    "it": "Nove buche in 3D con pendenze, acqua e respingenti, da 1 a 4 giocatori a turno. Serve una WebView aggiornata",
+    "en": "Nine 3D holes with slopes, water and bumpers, 1 to 4 players taking turns. Needs an updated WebView",
+    "es": "Nueve hoyos en 3D con cuestas, agua y rebotadores, de 1 a 4 jugadores por turnos. Necesita una WebView actualizada",
+    "de": "Neun 3D-Bahnen mit Hängen, Wasser und Bumpern, 1 bis 4 Spieler abwechselnd. Benötigt eine aktuelle WebView",
+    "fr": "Neuf trous en 3D avec pentes, eau et bumpers, de 1 à 4 joueurs à tour de rôle. Nécessite une WebView à jour",
+    "pl": "Dziewięć dołków 3D ze spadkami, wodą i odbijaczami, od 1 do 4 graczy. Wymaga aktualnego WebView",
+    "tr": "Eğimli, sulu ve tamponlu dokuz 3B delik, sırayla 1-4 oyuncu. Güncel bir WebView gerekir",
+    "pt": "Nove buracos em 3D com rampas, água e para-choques, de 1 a 4 jogadores. Precisa de uma WebView atualizada"
+  }
+}

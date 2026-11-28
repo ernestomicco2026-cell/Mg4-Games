@@ -1,0 +1,36 @@
+{
+  "id": "corsa-barche",
+  "nome": "Barche elettriche",
+  "versione": "1.0.0",
+  "descrizione": "Gara di motoscafi in 3D su lago, laguna e porto, fino a 4 giocatori a schermo diviso. Serve una WebView aggiornata",
+  "giocatori": "1-4",
+  "input": [
+    "pad"
+  ],
+  "colore": "#3D8BFF",
+  "ordine": 27,
+  "autore": "MG4 Games · three.js (three.js authors, MIT)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Barche elettriche",
+    "en": "Electric boats",
+    "es": "Lanchas eléctricas",
+    "de": "Elektro-Boote",
+    "fr": "Bateaux électriques",
+    "pl": "Łodzie elektryczne",
+    "tr": "Elektrikli tekneler",
+    "pt": "Barcos elétricos"
+  },
+  "descrizioni": {
+    "it": "Gara di motoscafi in 3D su lago, laguna e porto, fino a 4 giocatori a schermo diviso. Serve una WebView aggiornata",
+    "en": "3D speedboat racing on a lake, a lagoon and a harbour, up to 4 players split screen. Needs an updated WebView",
+    "es": "Carreras de lanchas en 3D en lago, laguna y puerto, hasta 4 jugadores en pantalla dividida. Necesita una WebView actualizada",
+    "de": "3D-Motorbootrennen auf See, Lagune und Hafen, bis zu 4 Spieler im geteilten Bildschirm. Benötigt eine aktuelle WebView",
+    "fr": "Course de bateaux en 3D sur lac, lagune et port, jusqu'à 4 joueurs en écran partagé. Nécessite une WebView à jour",
+    "pl": "Wyścigi motorówek 3D po jeziorze, lagunie i porcie, do 4 graczy na podzielonym ekranie. Wymaga aktualnego WebView",
+    "tr": "Göl, lagün ve limanda 3B sürat teknesi yarışı, bölünmüş ekranda 4 oyuncuya kadar. Güncel bir WebView gerekir",
+    "pt": "Corridas de lanchas em 3D em lago, lagoa e porto, até 4 jogadores em ecrã dividido. Precisa de uma WebView atualizada"
+  }
+}
