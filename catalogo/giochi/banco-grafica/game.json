@@ -1,0 +1,36 @@
+{
+  "id": "banco-grafica",
+  "nome": "Banco grafica",
+  "versione": "1.0.0",
+  "descrizione": "Prova fino a dove si spinge la grafica 3D sull'auto: 12 livelli, FPS e livello consigliato",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#4FB3FF",
+  "ordine": 89,
+  "autore": "MG4 Games · three.js (three.js authors, MIT)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Banco grafica",
+    "en": "Graphics bench",
+    "es": "Banco gráfico",
+    "de": "Grafik-Test",
+    "fr": "Banc graphique",
+    "pl": "Test grafiki",
+    "tr": "Grafik testi",
+    "pt": "Banco gráfico"
+  },
+  "descrizioni": {
+    "it": "Prova fino a dove si spinge la grafica 3D sull'auto: 12 livelli, FPS e livello consigliato",
+    "en": "Tests how far 3D graphics can go on the car: 12 levels, FPS and recommended level",
+    "es": "Prueba hasta dónde llegan los gráficos 3D en el coche: 12 niveles, FPS y nivel recomendado",
+    "de": "Testet, wie weit 3D-Grafik im Auto geht: 12 Stufen, FPS und empfohlene Stufe",
+    "fr": "Teste jusqu'où va la 3D dans la voiture : 12 niveaux, FPS et niveau conseillé",
+    "pl": "Sprawdza, jak daleko sięga grafika 3D w aucie: 12 poziomów, FPS i zalecany poziom",
+    "tr": "Araçta 3B grafiğin nereye kadar gittiğini test eder: 12 seviye, FPS ve önerilen seviye",
+    "pt": "Testa até onde vai o 3D no carro: 12 níveis, FPS e nível recomendado"
+  }
+}

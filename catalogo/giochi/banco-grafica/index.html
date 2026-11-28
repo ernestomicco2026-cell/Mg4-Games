@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Banco grafica</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Roboto", "Segoe UI", sans-serif; color: #fff; }
+  canvas { display: block; }
+  #menu { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 70px;
+          background: linear-gradient(100deg, rgba(5,12,20,.92) 40%, rgba(5,12,20,.15)); }
+  #menu h1 { font-size: 56px; margin: 0 0 6px; font-weight: 900; }
+  #menu h1 span { color: #4fb3ff; }
+  .sub { color: #9fb0c0; font-size: 20px; margin-bottom: 26px; }
+  .row { width: 560px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 16px 22px; font-size: 26px; margin-bottom: 12px; border: 3px solid transparent; }
+  .row.sel { border-color: #4fb3ff; }
+  .hint { color: #9fb0c0; font-size: 18px; margin-top: 10px; }
+  .gpu { color: #6f8090; font-size: 15px; margin-top: 18px; }
+  #hud { position: absolute; left: 20px; top: 14px; display: none; font-size: 26px; background: rgba(0,0,0,.5); padding: 10px 16px; border-radius: 12px; }
+  #hud small { font-size: 17px; color: #c8d3dd; }
+  #res { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(5,12,20,.9); }
+  #res h2 { font-size: 40px; margin: 0 0 12px; }
+  table { border-collapse: collapse; font-size: 19px; }
+  th { color: #9fb0c0; font-weight: 600; padding: 3px 16px; text-align: right; }
+  td { padding: 3px 16px; text-align: right; }
+  td.n { text-align: left; }
+  tr.g td { color: #5be38b; } tr.y td { color: #ffd166; } tr.r td { color: #ff7a6b; }
+  .sum { font-size: 21px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<div id="menu"></div>
+<div id="res"></div>
+<script src="../../lib/mg4pad.js"></script>
+<script src="mg4lang.js"></script>
+<script type="module" src="banco.js"></script>
+</body>
+</html>

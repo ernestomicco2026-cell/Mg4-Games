@@ -11,6 +11,16 @@ G = {
   ["Arena", "Arena", "Arena", "Arena", "Arène", "Arena", "Arena", "Arena"],
   ["Sfida 1 contro 1 con potenziamenti", "1 versus 1 duel with power-ups", "Duelo 1 contra 1 con potenciadores", "1-gegen-1-Duell mit Power-ups",
    "Duel 1 contre 1 avec bonus", "Pojedynek 1 na 1 z ulepszeniami", "Güçlendirmeli 1'e 1 düello", "Duelo 1 contra 1 com bónus"]),
+ "banco-grafica": (
+  ["Banco grafica", "Graphics bench", "Banco gráfico", "Grafik-Test", "Banc graphique", "Test grafiki", "Grafik testi", "Banco gráfico"],
+  ["Prova fino a dove si spinge la grafica 3D sull'auto: 12 livelli, FPS e livello consigliato",
+   "Tests how far 3D graphics can go on the car: 12 levels, FPS and recommended level",
+   "Prueba hasta dónde llegan los gráficos 3D en el coche: 12 niveles, FPS y nivel recomendado",
+   "Testet, wie weit 3D-Grafik im Auto geht: 12 Stufen, FPS und empfohlene Stufe",
+   "Teste jusqu'où va la 3D dans la voiture : 12 niveaux, FPS et niveau conseillé",
+   "Sprawdza, jak daleko sięga grafika 3D w aucie: 12 poziomów, FPS i zalecany poziom",
+   "Araçta 3B grafiğin nereye kadar gittiğini test eder: 12 seviye, FPS ve önerilen seviye",
+   "Testa até onde vai o 3D no carro: 12 níveis, FPS e nível recomendado"]),
  "prova-pad": (
   ["Prova pad", "Pad test", "Prueba de mandos", "Controller-Test", "Test des manettes", "Test pada", "Oyun kolu testi", "Teste de comandos"],
   ["Controlla tasti e stick dei pad", "Check pad buttons and sticks", "Comprueba botones y palancas de los mandos", "Prüft Tasten und Sticks der Controller",
