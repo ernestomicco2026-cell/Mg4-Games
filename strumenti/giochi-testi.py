@@ -86,6 +86,12 @@ G = {
   ["Scacchi", "Chess", "Ajedrez", "Schach", "Échecs", "Szachy", "Satranç", "Xadrez"],
   ["Contro il computer o in due · col tocco", "Against the computer or two players · touch", "Contra el ordenador o para dos · táctil", "Gegen den Computer oder zu zweit · Touch",
    "Contre l'ordinateur ou à deux · tactile", "Przeciw komputerowi lub we dwoje · dotyk", "Bilgisayara karşı veya iki kişi · dokunmatik", "Contra o computador ou a dois · toque"]),
+ "carte-italiane": (
+  ["Carte italiane", "Italian cards", "Cartas italianas", "Italienische Karten", "Cartes italiennes", "Karty włoskie", "İtalyan kartları", "Cartas italianas"],
+  ["Scopa e Briscola contro il computer, con carte disegnate apposta", "Scopa and Briscola against the computer, with specially drawn cards",
+   "Escoba y Brisca contra el ordenador, con cartas dibujadas a propósito", "Scopa und Briscola gegen den Computer, mit eigens gezeichneten Karten",
+   "Scopa et Briscola contre l'ordinateur, avec des cartes dessinées pour l'occasion", "Scopa i Briscola przeciw komputerowi, z ręcznie rysowanymi kartami",
+   "Özel çizilmiş kartlarla bilgisayara karşı Scopa ve Briscola", "Scopa e Bisca contra o computador, com cartas desenhadas de propósito"]),
  "dama": (
   ["Dama", "Checkers", "Damas", "Dame", "Dames", "Warcaby", "Dama", "Damas"],
   ["Contro il computer o in due · col tocco", "Against the computer or two players · touch", "Contra el ordenador o para dos · táctil", "Gegen den Computer oder zu zweit · Touch",

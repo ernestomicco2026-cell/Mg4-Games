@@ -1,0 +1,36 @@
+{
+  "id": "carte-italiane",
+  "nome": "Carte italiane",
+  "versione": "1.0.0",
+  "descrizione": "Scopa e Briscola contro il computer, con carte disegnate apposta",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#E8C860",
+  "ordine": 5,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Carte italiane",
+    "en": "Italian cards",
+    "es": "Cartas italianas",
+    "de": "Italienische Karten",
+    "fr": "Cartes italiennes",
+    "pl": "Karty włoskie",
+    "tr": "İtalyan kartları",
+    "pt": "Cartas italianas"
+  },
+  "descrizioni": {
+    "it": "Scopa e Briscola contro il computer, con carte disegnate apposta",
+    "en": "Scopa and Briscola against the computer, with specially drawn cards",
+    "es": "Escoba y Brisca contra el ordenador, con cartas dibujadas a propósito",
+    "de": "Scopa und Briscola gegen den Computer, mit eigens gezeichneten Karten",
+    "fr": "Scopa et Briscola contre l'ordinateur, avec des cartes dessinées pour l'occasion",
+    "pl": "Scopa i Briscola przeciw komputerowi, z ręcznie rysowanymi kartami",
+    "tr": "Özel çizilmiş kartlarla bilgisayara karşı Scopa ve Briscola",
+    "pt": "Scopa e Bisca contra o computador, com cartas desenhadas de propósito"
+  }
+}
