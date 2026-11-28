@@ -1,0 +1,36 @@
+{
+  "id": "parcheggio",
+  "nome": "Parcheggio",
+  "versione": "1.0.0",
+  "descrizione": "Sei manovre a tempo vista dall'alto: a pettine, in parallelo e a spina di pesce",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#7CFF5C",
+  "ordine": 19,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Parcheggio",
+    "en": "Parking",
+    "es": "Aparcamiento",
+    "de": "Einparken",
+    "fr": "Créneau",
+    "pl": "Parkowanie",
+    "tr": "Park etme",
+    "pt": "Estacionar"
+  },
+  "descrizioni": {
+    "it": "Sei manovre a tempo vista dall'alto: a pettine, in parallelo e a spina di pesce",
+    "en": "Six timed manoeuvres seen from above: bay, parallel and angled parking",
+    "es": "Seis maniobras contrarreloj vistas desde arriba: en batería, en línea y en diagonal",
+    "de": "Sechs Manöver auf Zeit von oben: quer, längs und schräg einparken",
+    "fr": "Six manœuvres chronométrées vues du dessus : en bataille, en créneau et en épi",
+    "pl": "Sześć manewrów na czas z góry: prostopadle, równolegle i skośnie",
+    "tr": "Yukarıdan görünen altı zamanlı manevra: dik, paralel ve açılı park",
+    "pt": "Seis manobras cronometradas vistas de cima: em espinha, em paralelo e na diagonal"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "party",
+  "nome": "Party",
+  "versione": "1.0.0",
+  "descrizione": "Minigiochi veloci uno dopo l'altro e classifica finale, fino a 4 giocatori",
+  "giocatori": "1-4",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FF4FD8",
+  "ordine": 8,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Party",
+    "en": "Party",
+    "es": "Fiesta",
+    "de": "Party",
+    "fr": "Party",
+    "pl": "Impreza",
+    "tr": "Parti",
+    "pt": "Festa"
+  },
+  "descrizioni": {
+    "it": "Minigiochi veloci uno dopo l'altro e classifica finale, fino a 4 giocatori",
+    "en": "Quick minigames one after another and a final ranking, up to 4 players",
+    "es": "Minijuegos rápidos uno tras otro y clasificación final, hasta 4 jugadores",
+    "de": "Schnelle Minispiele nacheinander und eine Endwertung, bis zu 4 Spieler",
+    "fr": "Mini-jeux rapides à la suite et classement final, jusqu'à 4 joueurs",
+    "pl": "Szybkie minigry jedna po drugiej i ranking końcowy, do 4 graczy",
+    "tr": "Arka arkaya hızlı mini oyunlar ve final sıralaması, 4 oyuncuya kadar",
+    "pt": "Minijogos rápidos seguidos e classificação final, até 4 jogadores"
+  }
+}

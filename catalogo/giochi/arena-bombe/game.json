@@ -1,0 +1,36 @@
+{
+  "id": "arena-bombe",
+  "nome": "Arena delle bombe",
+  "versione": "1.0.0",
+  "descrizione": "Bombe, casse e bonus: resta l'ultimo in piedi, fino a 4 giocatori più il computer",
+  "giocatori": "1-4",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FF9A3C",
+  "ordine": 17,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Arena delle bombe",
+    "en": "Bomb arena",
+    "es": "Arena de bombas",
+    "de": "Bomben-Arena",
+    "fr": "Arène à bombes",
+    "pl": "Arena bomb",
+    "tr": "Bomba arenası",
+    "pt": "Arena das bombas"
+  },
+  "descrizioni": {
+    "it": "Bombe, casse e bonus: resta l'ultimo in piedi, fino a 4 giocatori più il computer",
+    "en": "Bombs, crates and power-ups: be the last one standing, up to 4 players plus computer",
+    "es": "Bombas, cajas y bonus: sé el último en pie, hasta 4 jugadores más el ordenador",
+    "de": "Bomben, Kisten und Boni: bleib als Letzter stehen, bis zu 4 Spieler plus Computer",
+    "fr": "Bombes, caisses et bonus : restez le dernier debout, jusqu'à 4 joueurs plus l'ordinateur",
+    "pl": "Bomby, skrzynie i bonusy: przetrwaj do końca, do 4 graczy i komputer",
+    "tr": "Bombalar, sandıklar ve bonuslar: ayakta kalan son kişi ol, 4 oyuncu ve bilgisayar",
+    "pt": "Bombas, caixas e bónus: sê o último de pé, até 4 jogadores mais o computador"
+  }
+}

@@ -107,6 +107,18 @@ G = {
  "sudoku": (
   ["Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku", "Sudoku"],
   ["Schemi sempre nuovi con una sola soluzione, in tre livelli", "Always new puzzles with a single solution, three levels", "Tableros siempre nuevos con una única solución, tres niveles", "Immer neue Rätsel mit genau einer Lösung, drei Stufen", "Des grilles toujours nouvelles à solution unique, trois niveaux", "Zawsze nowe plansze z jednym rozwiązaniem, trzy poziomy", "Tek çözümlü hep yeni bulmacalar, üç seviye", "Grelhas sempre novas com uma só solução, três níveis"]),
+ "arena-bombe": (
+  ["Arena delle bombe", "Bomb arena", "Arena de bombas", "Bomben-Arena", "Arène à bombes", "Arena bomb", "Bomba arenası", "Arena das bombas"],
+  ["Bombe, casse e bonus: resta l'ultimo in piedi, fino a 4 giocatori più il computer", "Bombs, crates and power-ups: be the last one standing, up to 4 players plus computer", "Bombas, cajas y bonus: sé el último en pie, hasta 4 jugadores más el ordenador", "Bomben, Kisten und Boni: bleib als Letzter stehen, bis zu 4 Spieler plus Computer", "Bombes, caisses et bonus : restez le dernier debout, jusqu'à 4 joueurs plus l'ordinateur", "Bomby, skrzynie i bonusy: przetrwaj do końca, do 4 graczy i komputer", "Bombalar, sandıklar ve bonuslar: ayakta kalan son kişi ol, 4 oyuncu ve bilgisayar", "Bombas, caixas e bónus: sê o último de pé, até 4 jogadores mais o computador"]),
+ "party": (
+  ["Party", "Party", "Fiesta", "Party", "Party", "Impreza", "Parti", "Festa"],
+  ["Minigiochi veloci uno dopo l'altro e classifica finale, fino a 4 giocatori", "Quick minigames one after another and a final ranking, up to 4 players", "Minijuegos rápidos uno tras otro y clasificación final, hasta 4 jugadores", "Schnelle Minispiele nacheinander und eine Endwertung, bis zu 4 Spieler", "Mini-jeux rapides à la suite et classement final, jusqu'à 4 joueurs", "Szybkie minigry jedna po drugiej i ranking końcowy, do 4 graczy", "Arka arkaya hızlı mini oyunlar ve final sıralaması, 4 oyuncuya kadar", "Minijogos rápidos seguidos e classificação final, até 4 jogadores"]),
+ "flipper": (
+  ["Flipper", "Pinball", "Pinball", "Flipper", "Flipper", "Pinball", "Langırt", "Flipper"],
+  ["Tavolo da flipper con respingenti, corsie luminose e moltiplicatore", "Pinball table with bumpers, light lanes and a multiplier", "Mesa de pinball con rebotadores, carriles luminosos y multiplicador", "Flippertisch mit Bumpern, Leuchtbahnen und Multiplikator", "Table de flipper avec bumpers, couloirs lumineux et multiplicateur", "Stół do pinballa z odbijaczami, świecącymi torami i mnożnikiem", "Tamponlu, ışıklı şeritli ve çarpanlı langırt masası", "Mesa de flipper com para-choques, corredores luminosos e multiplicador"]),
+ "parcheggio": (
+  ["Parcheggio", "Parking", "Aparcamiento", "Einparken", "Créneau", "Parkowanie", "Park etme", "Estacionar"],
+  ["Sei manovre a tempo vista dall'alto: a pettine, in parallelo e a spina di pesce", "Six timed manoeuvres seen from above: bay, parallel and angled parking", "Seis maniobras contrarreloj vistas desde arriba: en batería, en línea y en diagonal", "Sechs Manöver auf Zeit von oben: quer, längs und schräg einparken", "Six manœuvres chronométrées vues du dessus : en bataille, en créneau et en épi", "Sześć manewrów na czas z góry: prostopadle, równolegle i skośnie", "Yukarıdan görünen altı zamanlı manevra: dik, paralel ve açılı park", "Seis manobras cronometradas vistas de cima: em espinha, em paralelo e na diagonal"]),
  "dama": (
   ["Dama", "Checkers", "Damas", "Dame", "Dames", "Warcaby", "Dama", "Damas"],
   ["Contro il computer o in due · col tocco", "Against the computer or two players · touch", "Contra el ordenador o para dos · táctil", "Gegen den Computer oder zu zweit · Touch",

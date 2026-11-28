@@ -1,0 +1,36 @@
+{
+  "id": "flipper",
+  "nome": "Flipper",
+  "versione": "1.0.0",
+  "descrizione": "Tavolo da flipper con respingenti, corsie luminose e moltiplicatore",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FF4FD8",
+  "ordine": 18,
+  "autore": "MG4 Games",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/mg4-games",
+  "rete": false,
+  "nomi": {
+    "it": "Flipper",
+    "en": "Pinball",
+    "es": "Pinball",
+    "de": "Flipper",
+    "fr": "Flipper",
+    "pl": "Pinball",
+    "tr": "Langırt",
+    "pt": "Flipper"
+  },
+  "descrizioni": {
+    "it": "Tavolo da flipper con respingenti, corsie luminose e moltiplicatore",
+    "en": "Pinball table with bumpers, light lanes and a multiplier",
+    "es": "Mesa de pinball con rebotadores, carriles luminosos y multiplicador",
+    "de": "Flippertisch mit Bumpern, Leuchtbahnen und Multiplikator",
+    "fr": "Table de flipper avec bumpers, couloirs lumineux et multiplicateur",
+    "pl": "Stół do pinballa z odbijaczami, świecącymi torami i mnożnikiem",
+    "tr": "Tamponlu, ışıklı şeritli ve çarpanlı langırt masası",
+    "pt": "Mesa de flipper com para-choques, corredores luminosos e multiplicador"
+  }
+}
