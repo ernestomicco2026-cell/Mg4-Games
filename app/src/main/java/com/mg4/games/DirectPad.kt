@@ -24,7 +24,8 @@ import kotlin.math.abs
  * l'app apre da sola i due canali L2CAP del profilo HID (0x11 controllo, 0x13 dati), legge i pacchetti
  * e li passa ai giochi come un pad in più (id -3). Funziona solo dentro MG4 Games, ed è quello che serve.
  *
- * Formati decodificati: Switch Pro Controller (report 0x3F semplice e 0x30 completo).
+ * Formati decodificati: Switch Pro Controller (report 0x3F semplice e 0x30 completo) e
+ * controller Xbox con Bluetooth classico, anche compatibili (report 0x01 da 16 byte).
  * Gli altri vengono registrati nel log così come arrivano, per aggiungerli dopo.
  */
 object DirectPad {
@@ -146,30 +147,46 @@ object DirectPad {
 
     // ---------------------------------------------------------------- collegamento in entrata
 
-    /** Quando il pad si riaccende (tasto Home) è lui a chiamare l'auto: restiamo in ascolto sui due canali. */
+    /**
+     * Quando il pad si riaccende (tasto Home) è lui a chiamare l'auto: restiamo in ascolto sui due canali.
+     * Se il Bluetooth si spegne o si riavvia (anche dopo il fix) i canali in ascolto muoiono: li riapriamo.
+     */
     private fun listen() {
-        val a = BtAdapter.get() ?: return
-        val servers = try {
-            val m = a.javaClass.getMethod("listenUsingL2capOn", Int::class.javaPrimitiveType)
-            Pair(m.invoke(a, PSM_CTRL) as BluetoothServerSocket, m.invoke(a, PSM_INTR) as BluetoothServerSocket)
-        } catch (e: Throwable) {
-            val c = (e as? java.lang.reflect.InvocationTargetException)?.cause ?: e
-            Diag.event("pad diretto: ascolto non disponibile (${c.javaClass.simpleName}: ${c.message}); il pad si collega solo dall'app")
-            return
-        }
-        Diag.event("pad diretto: in ascolto sui canali 0x11 e 0x13")
         Thread({
+            var warned = false
             while (true) {
-                try {
-                    val c = servers.first.accept()
-                    val i = servers.second.accept(15_000)
-                    if (name != null || connecting) { closeQuiet(c); closeQuiet(i); continue }
-                    val d = c.remoteDevice
-                    remember(d)
-                    session(c, i, d.name ?: d.address, "in entrata")
+                val a = BtAdapter.get()
+                if (a == null || !a.isEnabled) { SystemClock.sleep(5_000); continue }
+                val servers = try {
+                    val m = a.javaClass.getMethod("listenUsingL2capOn", Int::class.javaPrimitiveType)
+                    Pair(m.invoke(a, PSM_CTRL) as BluetoothServerSocket, m.invoke(a, PSM_INTR) as BluetoothServerSocket)
                 } catch (e: Throwable) {
-                    SystemClock.sleep(2_000)
+                    val c = (e as? java.lang.reflect.InvocationTargetException)?.cause ?: e
+                    if (!warned) Diag.event("pad diretto: ascolto non disponibile (${c.javaClass.simpleName}: ${c.message}); il pad si collega solo dall'app")
+                    warned = true
+                    SystemClock.sleep(30_000); continue
                 }
+                warned = false
+                Diag.event("pad diretto: in ascolto sui canali 0x11 e 0x13")
+                var errors = 0
+                while (errors < 3) {
+                    try {
+                        val c = servers.first.accept()
+                        val i = servers.second.accept(15_000)
+                        errors = 0
+                        if (name != null || connecting) { closeQuiet(c); closeQuiet(i); continue }
+                        val d = c.remoteDevice
+                        remember(d)
+                        session(c, i, d.name ?: d.address, "in entrata")
+                    } catch (e: Throwable) {
+                        errors++
+                        SystemClock.sleep(2_000)
+                    }
+                }
+                // tre errori di fila: il Bluetooth si è riavviato, si riaprono i canali
+                closeQuiet(servers.first); closeQuiet(servers.second)
+                Diag.event("pad diretto: canali in ascolto chiusi, li riapro")
+                SystemClock.sleep(3_000)
             }
         }, "pad-diretto-ascolto").apply { isDaemon = true; start() }
     }
@@ -224,6 +241,7 @@ object DirectPad {
         when (id) {
             0x3F -> if (n >= 13) switchSimple(b)
             0x30, 0x21, 0x31 -> if (n >= 13) switchFull(b)
+            0x01 -> if (n >= 18) xbox(b)
         }
         menuKeys()
     }
@@ -255,6 +273,40 @@ object DirectPad {
             axes[0] = stick12x(b, 7); axes[1] = -stick12y(b, 7)
             axes[2] = stick12x(b, 10); axes[3] = -stick12y(b, 10)
         }
+    }
+
+    private var xboxButtons = -1
+    private var xboxLogged = 0
+
+    /**
+     * Controller Xbox con Bluetooth classico (e compatibili), report 0x01 da 16 byte:
+     * levette 4 x 16 bit (centro 32768, Y verso il basso), grilletti 2 x 10 bit, croce 1-8 (0 = niente),
+     * tasti con lo schema del firmware classico: A=0 B=1 X=3 Y=4 LB=6 RB=7 / View=2 Menu=3 Xbox=4 L3=5 R3=6.
+     */
+    private fun xbox(b: ByteArray) {
+        val b1 = b[15].toInt() and 0xFF; val b2 = b[16].toInt() and 0xFF; val b3 = b[17].toInt() and 0xFF
+        val all = b1 or (b2 shl 8) or (b3 shl 16)
+        if (all != xboxButtons && xboxLogged < 60) {
+            xboxLogged++
+            Diag.event(String.format(Locale.US, "pad diretto: tasti xbox %02x %02x %02x croce %d", b1, b2, b3, b[14].toInt() and 0xFF))
+        }
+        xboxButtons = all
+        val h = b[14].toInt() and 0x0F
+        synchronized(lock) {
+            keys[0] = bit(b1, 0); keys[1] = bit(b1, 1); keys[2] = bit(b1, 3); keys[3] = bit(b1, 4)
+            keys[4] = bit(b1, 6); keys[5] = bit(b1, 7)
+            keys[6] = trigger10(b, 10); keys[7] = trigger10(b, 12)
+            keys[8] = bit(b2, 2); keys[9] = bit(b2, 3); keys[10] = bit(b2, 5); keys[11] = bit(b2, 6)
+            keys[16] = bit(b2, 4)
+            setHat(if (h in 1..8) h - 1 else 8)
+            axes[0] = stick16(b, 2); axes[1] = stick16(b, 4)
+            axes[2] = stick16(b, 6); axes[3] = stick16(b, 8)
+        }
+    }
+
+    private fun trigger10(b: ByteArray, o: Int): Float {
+        val v = (b[o].toInt() and 0xFF) or ((b[o + 1].toInt() and 0x03) shl 8)
+        return if (v < 40) 0f else v / 1023f
     }
 
     private fun bit(v: Int, n: Int) = if ((v shr n) and 1 == 1) 1f else 0f
@@ -313,6 +365,13 @@ object DirectPad {
             now[14] = now[14] || axes[0] < -0.6f
             now[15] = now[15] || axes[0] > 0.6f
         }
+        // frecce tenute premute nei menu: dopo 450 ms si ripetono ogni 160 ms
+        val t = SystemClock.uptimeMillis()
+        if (!inGame) for (k in 12..15) {
+            if (now[k] && menuDown[k]) {
+                if (t >= repeatAt[k]) { repeatAt[k] = t + 160; send(act, menuCode(k, false), true); send(act, menuCode(k, false), false) }
+            } else if (now[k]) repeatAt[k] = t + 450
+        }
         for (k in 0 until 17) {
             if (now[k] == menuDown[k]) continue
             menuDown[k] = now[k]
@@ -328,6 +387,8 @@ object DirectPad {
             if (act != null) { val c = menuCode(k, act is GameActivity); if (c != KeyEvent.KEYCODE_UNKNOWN) send(act, c, false) }
         }
     }
+
+    private val repeatAt = LongArray(17)
 
     private fun menuCode(k: Int, inGame: Boolean): Int = when (k) {
         8 -> KeyEvent.KEYCODE_BUTTON_SELECT
@@ -346,9 +407,8 @@ object DirectPad {
 
     private fun send(act: Activity, code: Int, down: Boolean) {
         ui.post {
-            if (act.isFinishing) return@post
-            val t = SystemClock.uptimeMillis()
-            act.dispatchKeyEvent(KeyEvent(t, t, if (down) KeyEvent.ACTION_DOWN else KeyEvent.ACTION_UP, code, 0))
+            if (act.isFinishing || WheelKeys.current !== act) return@post   // solo dentro MG4 Games in primo piano
+            Nav.key(act, code, down)
         }
     }
 }

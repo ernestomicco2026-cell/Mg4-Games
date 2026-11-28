@@ -171,4 +171,20 @@
     <string name="dp_failed">nie udało się połączyć (%1$s). Naciśnij przycisk na padzie lub ponownie włącz parowanie.</string>
     <string name="dp_disconnected">rozłączony: %1$s</string>
     <string name="dp_forgotten">pad zapomniany</string>
+    <string name="btfix_checking">Poprawka Bluetooth dla padów: sprawdzanie…</string>
+    <string name="btfix_off">Poprawka Bluetooth dla padów (eksperymentalna): nie zainstalowana</string>
+    <string name="btfix_on">Poprawka Bluetooth dla padów: zainstalowana</string>
+    <string name="btfix_other">Aplikacja Bluetooth ma inną aktualizację: poprawka pozostaje bez zmian</string>
+    <string name="btfix_old">Poprawka Bluetooth dla padów: zainstalowana stara wersja</string>
+    <string name="btfix_update">Aktualizuj poprawkę</string>
+    <string name="btfix_install">Zainstaluj poprawkę</string>
+    <string name="btfix_restore">Przywróć oryginalny Bluetooth</string>
+    <string name="btfix_install_q">Zainstalować poprawkę Bluetooth?</string>
+    <string name="btfix_install_msg">Eksperymentalne. Aktualizuje aplikację Bluetooth auta, żeby pady mogły się połączyć. Tylko na postoju i bez trwającej rozmowy: Bluetooth uruchomi się ponownie. Jeśli telefon przestanie działać, wróć tu i naciśnij Przywróć oryginalny Bluetooth.</string>
+    <string name="btfix_restore_q">Przywrócić oryginalny Bluetooth?</string>
+    <string name="btfix_restore_msg">Usuwa poprawkę i przywraca fabryczną aplikację Bluetooth. Sparowane telefony zostają. Tylko na postoju.</string>
+    <string name="btfix_working">Proszę czekać: Bluetooth się aktualizuje…</string>
+    <string name="btfix_done_install">Poprawka zainstalowana. Jeśli Bluetooth jest wyłączony, włącz go; potem połącz pad.</string>
+    <string name="btfix_done_restore">Przywrócono oryginalny Bluetooth.</string>
+    <string name="btfix_failed">Nie udało się: %1$s</string>
 </resources>

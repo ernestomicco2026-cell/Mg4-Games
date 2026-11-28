@@ -171,4 +171,20 @@
     <string name="dp_failed">échec de connexion (%1$s). Appuyez sur une touche de la manette ou remettez-la en appairage.</string>
     <string name="dp_disconnected">déconnectée : %1$s</string>
     <string name="dp_forgotten">manette oubliée</string>
+    <string name="btfix_checking">Correctif Bluetooth pour manettes : vérification…</string>
+    <string name="btfix_off">Correctif Bluetooth pour manettes (expérimental) : non installé</string>
+    <string name="btfix_on">Correctif Bluetooth pour manettes : installé</string>
+    <string name="btfix_other">L\'app Bluetooth a une autre mise à jour : le correctif n\'est pas touché</string>
+    <string name="btfix_old">Correctif Bluetooth pour manettes : ancienne version installée</string>
+    <string name="btfix_update">Mettre à jour</string>
+    <string name="btfix_install">Installer le correctif</string>
+    <string name="btfix_restore">Restaurer le Bluetooth d\'origine</string>
+    <string name="btfix_install_q">Installer le correctif Bluetooth ?</string>
+    <string name="btfix_install_msg">Expérimental. Met à jour l\'app Bluetooth de la voiture pour que les manettes puissent se connecter. Seulement à l\'arrêt et sans appel en cours : le Bluetooth redémarre. Si le téléphone ne marche plus, revenez ici et appuyez sur Restaurer le Bluetooth d\'origine.</string>
+    <string name="btfix_restore_q">Restaurer le Bluetooth d\'origine ?</string>
+    <string name="btfix_restore_msg">Retire le correctif et remet l\'app Bluetooth d\'usine. Les téléphones associés restent. Seulement à l\'arrêt.</string>
+    <string name="btfix_working">Patientez : le Bluetooth se met à jour…</string>
+    <string name="btfix_done_install">Correctif installé. Si le Bluetooth est éteint, rallumez-le ; puis connectez la manette.</string>
+    <string name="btfix_done_restore">Bluetooth d\'origine restauré.</string>
+    <string name="btfix_failed">Échec : %1$s</string>
 </resources>

@@ -171,4 +171,20 @@
     <string name="dp_failed">falha na ligação (%1$s). Prime um botão do comando ou põe-no de novo em emparelhamento.</string>
     <string name="dp_disconnected">desligado: %1$s</string>
     <string name="dp_forgotten">comando esquecido</string>
+    <string name="btfix_checking">Correção Bluetooth para comandos: a verificar…</string>
+    <string name="btfix_off">Correção Bluetooth para comandos (experimental): não instalada</string>
+    <string name="btfix_on">Correção Bluetooth para comandos: instalada</string>
+    <string name="btfix_other">A app Bluetooth tem outra atualização: a correção não é mexida</string>
+    <string name="btfix_old">Correção Bluetooth para comandos: versão antiga instalada</string>
+    <string name="btfix_update">Atualizar correção</string>
+    <string name="btfix_install">Instalar correção</string>
+    <string name="btfix_restore">Repor Bluetooth original</string>
+    <string name="btfix_install_q">Instalar a correção Bluetooth?</string>
+    <string name="btfix_install_msg">Experimental. Atualiza a app Bluetooth do carro para os comandos se poderem ligar. Faz isto só com o carro parado e sem chamadas: o Bluetooth reinicia. Se o telefone deixar de funcionar, volta aqui e carrega em Repor Bluetooth original.</string>
+    <string name="btfix_restore_q">Repor o Bluetooth original?</string>
+    <string name="btfix_restore_msg">Remove a correção e volta a pôr a app Bluetooth de fábrica. Os telefones emparelhados mantêm-se. Só com o carro parado.</string>
+    <string name="btfix_working">Aguarda: o Bluetooth está a atualizar…</string>
+    <string name="btfix_done_install">Correção instalada. Se o Bluetooth estiver desligado, liga-o; depois tenta ligar o comando.</string>
+    <string name="btfix_done_restore">Bluetooth original reposto.</string>
+    <string name="btfix_failed">Não foi possível: %1$s</string>
 </resources>

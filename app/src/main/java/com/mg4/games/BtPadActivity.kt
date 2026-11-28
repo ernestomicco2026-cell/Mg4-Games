@@ -74,6 +74,8 @@ class BtPadActivity : Activity() {
         theme = Theme.of(this)
         Diag.event("bt pad: schermata aperta")
         DirectPad.addListener(padListener)
+        BtFix.setListener { build() }
+        BtFix.refresh(this)
         current?.let { if (it !== this) it.finish() }
         current = this
         BtLogCapture.start()
@@ -107,6 +109,7 @@ class BtPadActivity : Activity() {
     }
 
     override fun onDestroy() {
+        BtFix.setListener(null)
         try { unregisterReceiver(receiver) } catch (e: Exception) {}
         stopScan()
         hid?.let { adapter?.closeProfileProxy(HID_HOST, it) }
@@ -401,13 +404,45 @@ class BtPadActivity : Activity() {
                 setPadding(dp(16), dp(10), dp(16), dp(10))
                 isFocusable = true; isClickable = true
                 background = GradientDrawable().apply { cornerRadius = dp(12).toFloat(); setColor(theme.panel) }
-                setOnFocusChangeListener { v, f -> (v.background as GradientDrawable).setColor(if (f) theme.glow else theme.panel) }
+                setOnFocusChangeListener { v, f -> (v.background as GradientDrawable).apply { setColor(if (f) theme.glow else theme.panel); setStroke(if (f) dp(3) else 0, theme.accent) } }
                 setOnClickListener { action() }
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(10) })
         }
         chip(R.string.bt_restore) { confirmRestore() }
         chip(R.string.bt_reboot) { confirmReboot() }
         root.addView(sys, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })
+        // Fix Bluetooth per i pad (solo firmware R69): installa o toglie l'aggiornamento dell'app Bluetooth
+        if (BtFix.state != BtFix.State.UNSUPPORTED) {
+            val fx = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
+            fx.addView(TextView(this).apply {
+                text = getString(when (BtFix.state) {
+                    BtFix.State.ON -> R.string.btfix_on
+                    BtFix.State.OLD -> R.string.btfix_old
+                    BtFix.State.OFF -> R.string.btfix_off
+                    BtFix.State.OTHER_UPDATE -> R.string.btfix_other
+                    else -> R.string.btfix_checking
+                }) + (if (BtFix.message.isEmpty()) "" else "\n" + BtFix.message)
+                setTextColor(theme.textDim); textSize = 19f
+            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            fun fchip(label: Int, action: () -> Unit) {
+                fx.addView(TextView(this).apply {
+                    text = getString(label)
+                    setTextColor(theme.text); textSize = 17f; typeface = Typeface.DEFAULT_BOLD
+                    setPadding(dp(16), dp(10), dp(16), dp(10))
+                    isFocusable = true; isClickable = true
+                    background = GradientDrawable().apply { cornerRadius = dp(12).toFloat(); setColor(theme.panel) }
+                    setOnFocusChangeListener { v, f -> (v.background as GradientDrawable).apply { setColor(if (f) theme.glow else theme.panel); setStroke(if (f) dp(3) else 0, theme.accent) } }
+                    setOnClickListener { action() }
+                }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(10) })
+            }
+            if (!BtFix.busy) when (BtFix.state) {
+                BtFix.State.OFF -> fchip(R.string.btfix_install) { confirmFixInstall() }
+                BtFix.State.ON -> fchip(R.string.btfix_restore) { confirmFixRestore() }
+                BtFix.State.OLD -> { fchip(R.string.btfix_update) { confirmFixInstall() }; fchip(R.string.btfix_restore) { confirmFixRestore() } }
+                else -> {}
+            }
+            root.addView(fx, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })
+        }
 
         val scroll = ScrollView(this).apply { isFocusable = false }
         val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -482,6 +517,14 @@ class BtPadActivity : Activity() {
     private fun confirmRestore() = dialog(
         R.string.bt_restore_q, R.string.bt_restore_msg, R.string.bt_restore
     ) { status = SystemHid.restore(this); sysMsg = status; build() }
+
+    private fun confirmFixInstall() = dialog(
+        R.string.btfix_install_q, R.string.btfix_install_msg, R.string.btfix_install
+    ) { BtFix.install(this) }
+
+    private fun confirmFixRestore() = dialog(
+        R.string.btfix_restore_q, R.string.btfix_restore_msg, R.string.btfix_restore
+    ) { BtFix.restore(this) }
 
     private fun confirmReboot() = dialog(
         R.string.bt_reboot_q, R.string.bt_reboot_msg, R.string.bt_reboot_ok

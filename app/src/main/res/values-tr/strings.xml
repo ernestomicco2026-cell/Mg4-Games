@@ -171,4 +171,20 @@
     <string name="dp_failed">bağlantı başarısız (%1$s). Oyun kolunda bir tuşa bas veya yeniden eşleştirme moduna al.</string>
     <string name="dp_disconnected">bağlantı kesildi: %1$s</string>
     <string name="dp_forgotten">oyun kolu unutuldu</string>
+    <string name="btfix_checking">Oyun kolları için Bluetooth düzeltmesi: kontrol ediliyor…</string>
+    <string name="btfix_off">Oyun kolları için Bluetooth düzeltmesi (deneysel): yüklü değil</string>
+    <string name="btfix_on">Oyun kolları için Bluetooth düzeltmesi: yüklü</string>
+    <string name="btfix_other">Bluetooth uygulamasında başka bir güncelleme var: düzeltmeye dokunulmuyor</string>
+    <string name="btfix_old">Oyun kolları için Bluetooth düzeltmesi: eski sürüm yüklü</string>
+    <string name="btfix_update">Düzeltmeyi güncelle</string>
+    <string name="btfix_install">Düzeltmeyi yükle</string>
+    <string name="btfix_restore">Orijinal Bluetooth\'u geri yükle</string>
+    <string name="btfix_install_q">Bluetooth düzeltmesi yüklensin mi?</string>
+    <string name="btfix_install_msg">Deneysel. Oyun kolları bağlanabilsin diye aracın Bluetooth uygulamasını günceller. Sadece araç dururken ve görüşme yokken yap: Bluetooth yeniden başlar. Telefon çalışmazsa buraya dön ve Orijinal Bluetooth\'u geri yükle\'ye bas.</string>
+    <string name="btfix_restore_q">Orijinal Bluetooth geri yüklensin mi?</string>
+    <string name="btfix_restore_msg">Düzeltmeyi kaldırır ve fabrika Bluetooth uygulamasını geri getirir. Eşleşmiş telefonlar kalır. Sadece araç dururken.</string>
+    <string name="btfix_working">Lütfen bekle: Bluetooth güncelleniyor…</string>
+    <string name="btfix_done_install">Düzeltme yüklendi. Bluetooth kapalıysa aç; sonra oyun kolunu bağlamayı dene.</string>
+    <string name="btfix_done_restore">Orijinal Bluetooth geri yüklendi.</string>
+    <string name="btfix_failed">Başarısız: %1$s</string>
 </resources>

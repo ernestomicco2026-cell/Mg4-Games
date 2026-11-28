@@ -171,4 +171,20 @@
     <string name="dp_failed">Verbindung fehlgeschlagen (%1$s). Drücke eine Taste am Controller oder koppel ihn neu.</string>
     <string name="dp_disconnected">getrennt: %1$s</string>
     <string name="dp_forgotten">Controller entfernt</string>
+    <string name="btfix_checking">Bluetooth-Fix für Controller: wird geprüft…</string>
+    <string name="btfix_off">Bluetooth-Fix für Controller (experimentell): nicht installiert</string>
+    <string name="btfix_on">Bluetooth-Fix für Controller: installiert</string>
+    <string name="btfix_other">Die Bluetooth-App hat ein anderes Update: der Fix bleibt unberührt</string>
+    <string name="btfix_old">Bluetooth-Fix für Controller: alte Version installiert</string>
+    <string name="btfix_update">Fix aktualisieren</string>
+    <string name="btfix_install">Fix installieren</string>
+    <string name="btfix_restore">Original-Bluetooth wiederherstellen</string>
+    <string name="btfix_install_q">Bluetooth-Fix installieren?</string>
+    <string name="btfix_install_msg">Experimentell. Aktualisiert die Bluetooth-App des Autos, damit sich Controller verbinden können. Nur bei stehendem Auto und ohne laufendes Gespräch: Bluetooth startet neu. Wenn das Telefon nicht mehr geht, hierher zurück und Original-Bluetooth wiederherstellen drücken.</string>
+    <string name="btfix_restore_q">Original-Bluetooth wiederherstellen?</string>
+    <string name="btfix_restore_msg">Entfernt den Fix und stellt die Bluetooth-App ab Werk wieder her. Gekoppelte Telefone bleiben. Nur bei stehendem Auto.</string>
+    <string name="btfix_working">Bitte warten: Bluetooth wird aktualisiert…</string>
+    <string name="btfix_done_install">Fix installiert. Ist Bluetooth aus, schalte es ein; dann den Controller verbinden.</string>
+    <string name="btfix_done_restore">Original-Bluetooth wiederhergestellt.</string>
+    <string name="btfix_failed">Fehlgeschlagen: %1$s</string>
 </resources>

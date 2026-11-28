@@ -25,6 +25,8 @@
          rimettere il servizio HID di fabbrica, riavviare l'infotainment). Permessi di sistema concessi perché
          l'app è firmata con la chiave delle app MG4. -->
     <uses-permission android:name="android.permission.DELETE_PACKAGES" tools:ignore="ProtectedPermissions" />
+    <!-- fix Bluetooth per i pad (solo firmware R69): installare e togliere l'aggiornamento dell'app Bluetooth -->
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" tools:ignore="ProtectedPermissions" />

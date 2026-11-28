@@ -171,4 +171,20 @@
     <string name="dp_failed">connection failed (%1$s). Press a button on the pad or put it back in pairing mode.</string>
     <string name="dp_disconnected">disconnected: %1$s</string>
     <string name="dp_forgotten">pad forgotten</string>
+    <string name="btfix_checking">Bluetooth fix for pads: checking…</string>
+    <string name="btfix_off">Bluetooth fix for pads (experimental): not installed</string>
+    <string name="btfix_on">Bluetooth fix for pads: installed</string>
+    <string name="btfix_other">The Bluetooth app has a different update: the fix is left alone</string>
+    <string name="btfix_old">Bluetooth fix for pads: an old version is installed</string>
+    <string name="btfix_update">Update fix</string>
+    <string name="btfix_install">Install fix</string>
+    <string name="btfix_restore">Restore original Bluetooth</string>
+    <string name="btfix_install_q">Install the Bluetooth fix?</string>
+    <string name="btfix_install_msg">Experimental. It updates the car Bluetooth app so pads can connect. Do it only with the car parked and no call in progress: Bluetooth restarts. If the phone stops working, come back here and press Restore original Bluetooth.</string>
+    <string name="btfix_restore_q">Restore the original Bluetooth?</string>
+    <string name="btfix_restore_msg">Removes the fix and puts back the factory Bluetooth app. Paired phones are kept. Only with the car parked.</string>
+    <string name="btfix_working">Please wait: Bluetooth is updating…</string>
+    <string name="btfix_done_install">Fix installed. If Bluetooth is off, switch it on; then try connecting the pad.</string>
+    <string name="btfix_done_restore">Original Bluetooth restored.</string>
+    <string name="btfix_failed">Failed: %1$s</string>
 </resources>

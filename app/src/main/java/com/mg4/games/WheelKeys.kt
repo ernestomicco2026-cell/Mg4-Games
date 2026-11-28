@@ -100,7 +100,6 @@ object WheelKeys {
         // menu dell'app: il joystick si muove tra le tessere, OK apre, stella sinistra torna indietro
         val k = menuKey(code)
         if (k == KeyEvent.KEYCODE_UNKNOWN) return
-        val now = SystemClock.uptimeMillis()
-        act.dispatchKeyEvent(KeyEvent(now, now, if (down) KeyEvent.ACTION_DOWN else KeyEvent.ACTION_UP, k, repeat))
+        Nav.key(act, k, down, repeat)
     }
 }

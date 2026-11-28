@@ -1,6 +1,6 @@
 {
-  "version": "0.5.1",
-  "apk": "releases/MG4Games-0.5.1.apk",
-  "size": 3279179,
-  "notes": "App e giochi in 8 lingue (si usa la lingua dell'auto). Invio dei log più sicuro tramite server ponte. Icona con i colori MG4."
+  "version": "0.5.9",
+  "apk": "releases/MG4Games-0.5.9.apk",
+  "size": 4575946,
+  "notes": "Pad Bluetooth funzionanti col fix sperimentale (solo SWI68 R69), pad Xbox, selezione visibile nei menu col pad e col volante."
 }

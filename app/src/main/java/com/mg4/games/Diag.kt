@@ -88,6 +88,7 @@ object Diag {
         sb.append("\n===== CRASH E RIAVVII RECENTI =====\n").append(crashes())
         sb.append("\n===== MOTIVO DELL'ULTIMO RIAVVIO =====\n").append(bootReason())
         BtConfigProbe.dump().takeIf { it.isNotEmpty() }?.let { sb.append("\n===== CONFIGURAZIONE BLUETOOTH DELL'AUTO =====\n").append(it) }
+        sb.append("\n===== FIX BLUETOOTH (modulo nell'app Bluetooth) =====\n").append(fixLogcat())
         sb.append("\n===== BLUETOOTH DEL SISTEMA =====\n").append(if (BtLogCapture.isEmpty()) btLogcat() else BtLogCapture.dump())
         sb.append("\n===== LOGCAT DELL'APP =====\n").append(logcat())
         return sb.toString()
@@ -116,9 +117,20 @@ object Diag {
         }
     }
 
-    private val btRegex = Regex("(?i)(bt_|btif|bta_|btm|smp|l2c|sdp|hid|bond|pair|bluetooth|nfore|gap)")
+    private val btRegex = Regex("(?i)(mg4btfix|bt_|btif|bta_|btm|smp|l2c|sdp|hid|bond|pair|bluetooth|nfore|gap)")
 
     /** Messaggi del Bluetooth dell'auto (serve READ_LOGS, concesso dalla chiave delle app MG4). */
+    /** Righe del modulo libmg4btfix.so (gira dentro com.android.bluetooth) e crash Java del Bluetooth. */
+    private fun fixLogcat(): String = try {
+        val p = ProcessBuilder("logcat", "-d", "-v", "time", "-b", "main,system,crash", "-s", "MG4BtFix:V")
+            .redirectErrorStream(true).start()
+        val lines = p.inputStream.bufferedReader().use { it.readLines() }.filter { it.contains("MG4BtFix") }
+        p.waitFor()
+        if (lines.isEmpty()) "nessuna riga (Bluetooth non riavviato di recente o fix non installato)\n" else lines.takeLast(60).joinToString("\n") + "\n"
+    } catch (e: Exception) {
+        "non disponibile: ${e.message}\n"
+    }
+
     private fun btLogcat(): String = try {
         val p = ProcessBuilder("logcat", "-d", "-t", "6000", "-v", "time", "-b", "main,system")
             .redirectErrorStream(true).start()
@@ -165,7 +177,13 @@ object Diag {
             "system_app_native_crash|data_app_native_crash|SYSTEM_FSCK|kernel\\S*|.*panic.*)$")
         val full = blocks.filter { b -> head.find(b)?.groupValues?.get(1)?.let { important.matches(it) } == true }
             .joinToString("\n") { it.take(40_000) }.takeLast(200_000)
-        "--- elenco voci ---\n$idx\n--- dettagli di riavvii e crash del sistema ---\n" + (if (full.isEmpty()) "nessuno\n" else full + "\n")
+        // 3) gli ultimi crash dell'app Bluetooth di sistema (servono per il fix Bluetooth dei pad)
+        val bt = blocks.filter { b ->
+            head.find(b)?.groupValues?.get(1)?.let { it == "system_app_crash" || it == "system_app_native_crash" || it == "system_app_anr" } == true &&
+                b.contains("com.android.bluetooth")
+        }.takeLast(3).joinToString("\n") { it.take(8_000) }
+        "--- elenco voci ---\n$idx\n--- dettagli di riavvii e crash del sistema ---\n" + (if (full.isEmpty()) "nessuno\n" else full + "\n") +
+            "--- ultimi crash dell'app Bluetooth di sistema ---\n" + (if (bt.isEmpty()) "nessuno\n" else bt + "\n")
     } catch (e: Exception) {
         "non disponibile: ${e.message}\n"
     }

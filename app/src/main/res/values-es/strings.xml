@@ -171,4 +171,20 @@
     <string name="dp_failed">conexión fallida (%1$s). Pulsa un botón del mando o vuelve a ponerlo en emparejamiento.</string>
     <string name="dp_disconnected">desconectado: %1$s</string>
     <string name="dp_forgotten">mando olvidado</string>
+    <string name="btfix_checking">Arreglo Bluetooth para mandos: comprobando…</string>
+    <string name="btfix_off">Arreglo Bluetooth para mandos (experimental): no instalado</string>
+    <string name="btfix_on">Arreglo Bluetooth para mandos: instalado</string>
+    <string name="btfix_other">La app Bluetooth tiene otra actualización: el arreglo no se toca</string>
+    <string name="btfix_old">Arreglo Bluetooth para mandos: hay una versión antigua</string>
+    <string name="btfix_update">Actualizar arreglo</string>
+    <string name="btfix_install">Instalar arreglo</string>
+    <string name="btfix_restore">Restaurar Bluetooth original</string>
+    <string name="btfix_install_q">¿Instalar el arreglo Bluetooth?</string>
+    <string name="btfix_install_msg">Experimental. Actualiza la app Bluetooth del coche para que los mandos se puedan conectar. Hazlo solo con el coche parado y sin llamadas: el Bluetooth se reinicia. Si el teléfono deja de funcionar, vuelve aquí y pulsa Restaurar Bluetooth original.</string>
+    <string name="btfix_restore_q">¿Restaurar el Bluetooth original?</string>
+    <string name="btfix_restore_msg">Quita el arreglo y vuelve a poner la app Bluetooth de fábrica. Los teléfonos emparejados se mantienen. Solo con el coche parado.</string>
+    <string name="btfix_working">Espera: el Bluetooth se está actualizando…</string>
+    <string name="btfix_done_install">Arreglo instalado. Si el Bluetooth está apagado, enciéndelo; luego prueba a conectar el mando.</string>
+    <string name="btfix_done_restore">Bluetooth original restaurado.</string>
+    <string name="btfix_failed">No se pudo: %1$s</string>
 </resources>

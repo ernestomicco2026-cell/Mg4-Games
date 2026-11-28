@@ -171,4 +171,20 @@
     <string name="dp_failed">collegamento non riuscito (%1$s). Premi un tasto sul pad o rimettilo in associazione.</string>
     <string name="dp_disconnected">scollegato: %1$s</string>
     <string name="dp_forgotten">pad dimenticato</string>
+    <string name="btfix_checking">Fix Bluetooth per i pad: controllo…</string>
+    <string name="btfix_off">Fix Bluetooth per i pad (sperimentale): non installato</string>
+    <string name="btfix_on">Fix Bluetooth per i pad: installato</string>
+    <string name="btfix_other">L\'app Bluetooth ha un aggiornamento diverso: il fix non si tocca</string>
+    <string name="btfix_old">Fix Bluetooth per i pad: installata una versione vecchia</string>
+    <string name="btfix_update">Aggiorna fix</string>
+    <string name="btfix_install">Installa fix</string>
+    <string name="btfix_restore">Ripristina Bluetooth originale</string>
+    <string name="btfix_install_q">Installare il fix Bluetooth?</string>
+    <string name="btfix_install_msg">Sperimentale. Aggiorna l\'app Bluetooth dell\'auto perché i pad si possano collegare. Fallo solo ad auto ferma e senza chiamate in corso: il Bluetooth si riavvia. Se il telefono non va più, torna qui e premi Ripristina Bluetooth originale.</string>
+    <string name="btfix_restore_q">Ripristinare il Bluetooth originale?</string>
+    <string name="btfix_restore_msg">Toglie il fix e rimette l\'app Bluetooth di fabbrica. I telefoni associati restano. Solo ad auto ferma.</string>
+    <string name="btfix_working">Attendere: il Bluetooth si sta aggiornando…</string>
+    <string name="btfix_done_install">Fix installato. Se il Bluetooth è spento, riaccendilo; poi prova a collegare il pad.</string>
+    <string name="btfix_done_restore">Bluetooth originale ripristinato.</string>
+    <string name="btfix_failed">Non riuscito: %1$s</string>
 </resources>

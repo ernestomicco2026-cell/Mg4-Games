@@ -12,9 +12,9 @@ object BtLogCapture {
     private const val MAX_MS = 10 * 60 * 1000L
     private val tagRegex = Regex(
         "^\\S+ \\S+ ./(bt_\\S*|Bluetooth\\S*|BondStateMachine|HidHost\\S*|AdapterService|AdapterProperties|AdapterState|" +
-            "BtCall\\S*|[Nn][Ff]ore\\S*|NFORE\\S*|LocalBluetooth\\S*|CachedBluetooth\\S*|BTSettings\\S*|ActivityManager|InputReader|EventHub)\\s*\\("
+            "BtCall\\S*|[Nn][Ff]ore\\S*|NFORE\\S*|LocalBluetooth\\S*|CachedBluetooth\\S*|BTSettings\\S*|MG4BtFix|AndroidRuntime|ActivityManager|InputReader|EventHub)\\s*\\("
     )
-    private val keep = Regex("(?i)(bluetooth|bt_|hid|bond|pair|gamepad|input|start proc|03:2a|createBond)")
+    private val keep = Regex("(?i)(bluetooth|bt_|hid|bond|pair|gamepad|input|start proc|03:2a|createBond|mg4btfix|ertm)")
     private val lines = ArrayDeque<String>()
     @Volatile private var proc: Process? = null
     @Volatile private var startedAt = 0L
