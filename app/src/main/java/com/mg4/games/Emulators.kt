@@ -1,0 +1,32 @@
+package com.mg4.games
+
+import android.content.Context
+
+/**
+ * Console della sezione Emulatori. NES e Game Boy sono dentro l'app (licenze MIT/Apache);
+ * Master System e Mega Drive sono pacchetti del catalogo a parte (licenze GPL-3 e AGPL-3, con i loro sorgenti).
+ * Le ROM le mette sempre l'utente.
+ */
+object Emulators {
+    data class Sys(val id: String, val name: String, val icon: String, val exts: Set<String>, val packageId: String?)
+
+    val SYSTEMS = listOf(
+        Sys("nes", "NES", "nes", setOf("nes"), null),
+        Sys("gb", "Game Boy / Color", "gb", setOf("gb", "gbc"), null),
+        Sys("sms", "Master System / Game Gear", "sms", setOf("sms", "gg"), "emu-sms"),
+        Sys("md", "Mega Drive", "md", setOf("md", "gen", "smd"), "emu-md"),
+    )
+
+    enum class State { READY, DOWNLOAD, SOON }
+
+    fun state(ctx: Context, s: Sys, catalog: List<CatalogEntry>): State = when {
+        s.packageId == null || Installer.isInstalled(ctx, s.packageId) -> State.READY
+        catalog.any { it.id == s.packageId } -> State.DOWNLOAD
+        else -> State.SOON
+    }
+
+    fun forExt(ext: String): Sys? = SYSTEMS.firstOrNull { ext.lowercase() in it.exts }
+
+    /** Pagina dell'emulatore, relativa al dominio interno del WebView. */
+    fun page(s: Sys): String = if (s.packageId == null) "assets/emu/${s.id}/index.html" else "dl/games/${s.packageId}/index.html"
+}

@@ -15,8 +15,8 @@ data class RomFile(val file: File, val system: String, val where: String) {
  */
 object RomScanner {
 
-    /** Estensione → sistema. Per ora solo NES. */
-    val SYSTEMS = mapOf("nes" to "NES")
+    /** Estensione → sistema (vedi Emulators). */
+    val SYSTEMS: Map<String, String> = Emulators.SYSTEMS.flatMap { s -> s.exts.map { it to s.name } }.toMap()
 
     private const val MAX_DEPTH = 4
     private const val MAX_FILES = 2000

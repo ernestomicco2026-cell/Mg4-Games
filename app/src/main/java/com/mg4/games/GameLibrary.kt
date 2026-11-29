@@ -17,6 +17,7 @@ data class GameInfo(
     val color: Int?,
     val order: Int,
     val downloaded: Boolean,
+    val group: String = "arcade",
 )
 
 object GameLibrary {
@@ -67,6 +68,7 @@ object GameLibrary {
             },
             order = j.optInt("ordine", 100),
             downloaded = downloaded,
+            group = j.optString("gruppo", "arcade"),
         )
     }
 }

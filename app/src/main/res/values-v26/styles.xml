@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Da Android 8: niente riquadro grigio di sistema sulla selezione, la disegna già l'app col bordo caldo. -->
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+    </style>
+</resources>

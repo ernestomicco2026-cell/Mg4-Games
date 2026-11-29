@@ -22,6 +22,9 @@ import android.widget.TextView
  */
 class RetroActivity : Activity() {
 
+    companion object { const val EXTRA_SYSTEM = "system" }
+    private val sys by lazy { Emulators.SYSTEMS.firstOrNull { it.id == intent.getStringExtra(EXTRA_SYSTEM) } }
+
     private val ui = Handler(Looper.getMainLooper())
     private var roms: List<RomFile> = emptyList()
     private var scanning = false
@@ -52,7 +55,7 @@ class RetroActivity : Activity() {
         scanning = true
         build()
         Thread({
-            val found = try { RomScanner.scan() } catch (e: Exception) { Diag.error("retro.scan", e.toString()); emptyList() }
+            val found = try { RomScanner.scan().filter { r -> sys == null || r.file.extension.lowercase() in sys!!.exts } } catch (e: Exception) { Diag.error("retro.scan", e.toString()); emptyList() }
             val roots = RomScanner.roots().joinToString(", ") { it.second }
             Diag.put("retro.rom", "${found.size} trovate · cercate in: $roots")
             ui.post {
@@ -71,12 +74,19 @@ class RetroActivity : Activity() {
             setBackgroundColor(theme.bg)
             setPadding(dp(48), dp(32), dp(48), dp(24))
         }
-        root.addView(TextView(this).apply {
-            text = getString(R.string.retro_title)
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
+        sys?.let { s -> Arcade.emuIcon(this, s.icon) }?.let { bmp ->
+            val img = android.widget.ImageView(this).apply { setImageBitmap(bmp); scaleType = android.widget.ImageView.ScaleType.CENTER_CROP }
+            Ui.clip(img, dp(16).toFloat())
+            head.addView(img, LinearLayout.LayoutParams(dp(64), dp(64)).apply { marginEnd = dp(20) })
+        }
+        head.addView(TextView(this).apply {
+            text = sys?.name ?: getString(R.string.retro_title)
             setTextColor(theme.text)
             textSize = 34f
             typeface = Typeface.DEFAULT_BOLD
         })
+        root.addView(head)
 
         val scroll = ScrollView(this).apply { isFocusable = false; isVerticalScrollBarEnabled = true }
         val list = LinearLayout(this).apply {
@@ -134,8 +144,9 @@ class RetroActivity : Activity() {
         fun paint(f: Boolean) {
             box.background = GradientDrawable().apply {
                 cornerRadius = dp(14).toFloat()
-                setColor(if (f) theme.glow else theme.panel)
-                if (f) setStroke(dp(3), theme.accent)
+                cornerRadius = dp(18).toFloat()
+                setColor(if (f) theme.warmBg else theme.panel)
+                if (f) setStroke(dp(3), theme.warm)
             }
         }
         paint(false)

@@ -32,5 +32,6 @@
     "pl": "Strategia: buduj ładowarki, ustal cenę i rozwijaj stację przez 7 dni",
     "tr": "Yönetim: şarj üniteleri kur, fiyatı seç ve istasyonu 7 günde büyüt",
     "pt": "Gestão: constrói carregadores, escolhe o preço e faz crescer o posto em 7 dias"
-  }
+  },
+  "gruppo": "strategia"
 }

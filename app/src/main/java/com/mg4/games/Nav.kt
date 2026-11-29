@@ -41,7 +41,11 @@ object Nav {
             (cur ?: first(root))?.requestFocusFromTouch()
             return
         }
-        val next = cur.focusSearch(dir) ?: return
+        val next = cur.focusSearch(dir)
+        if (next == null || (act as? NavFallback)?.navFallback(cur, next, dir) == true) {
+            if (next == null) (act as? NavFallback)?.navFallback(cur, null, dir)
+            return
+        }
         next.requestFocus(dir)
     }
 
@@ -50,4 +54,10 @@ object Nav {
         root.addFocusables(list, View.FOCUS_DOWN, View.FOCUSABLES_ALL)
         return list.firstOrNull { it.isShown && it.isEnabled }
     }
+}
+
+/** Schermate con una barra laterale: decidono loro dove va la selezione quando la ricerca normale non basta. */
+interface NavFallback {
+    /** true = spostamento gestito qui. [next] è dove andrebbe Android (null se da nessuna parte). */
+    fun navFallback(cur: android.view.View, next: android.view.View?, dir: Int): Boolean
 }

@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Color
 import android.hardware.input.InputManager
+import android.net.Uri
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -38,7 +39,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val romFile = intent.getStringExtra(EXTRA_ROM)?.let { java.io.File(it) }?.takeIf { RomScanner.isAllowed(it) }
-        val id = if (romFile != null) "nes" else intent.getStringExtra(EXTRA_ID)?.takeIf { it.matches(Regex("[a-z0-9_-]+")) }
+        val emu = romFile?.let { Emulators.forExt(it.extension) }
+        val id = if (romFile != null) (emu?.id ?: "nes") else intent.getStringExtra(EXTRA_ID)?.takeIf { it.matches(Regex("[a-z0-9_-]+")) }
         if (id == null) { finish(); return }
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -75,7 +77,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         }
         gameId = id
         openedAt = System.currentTimeMillis()
-        Diag.event(if (romFile != null) "apre emulatore NES" else "apre gioco $id ${game?.version}")
+        Diag.event(if (romFile != null) "apre emulatore ${emu?.name}" else "apre gioco $id ${game?.version}")
         web.webChromeClient = object : android.webkit.WebChromeClient() {
             override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
                 if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR && jsErrors < 30) {
@@ -105,7 +107,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         web.addJavascriptInterface(Host(), "MG4Host")
         setContentView(web)
         if (romFile != null) {
-            web.loadUrl("https://$HOST/assets/emu/nes/index.html")
+            web.loadUrl("https://$HOST/" + Emulators.page(emu ?: Emulators.SYSTEMS[0]) + "?rom=" + Uri.encode("/rom/corrente." + romFile.extension.lowercase()))
         } else {
             val base = if (game!!.downloaded) "dl" else "assets"
             web.loadUrl("https://$HOST/$base/games/$id/index.html")
@@ -118,7 +120,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     /** Serve solo la ROM scelta dall'utente, a un indirizzo fisso. Nient'altro della memoria. */
     private class RomPathHandler(private val rom: java.io.File?) : WebViewAssetLoader.PathHandler {
         override fun handle(path: String): WebResourceResponse? {
-            if (rom == null || path != "corrente.nes") return null
+            if (rom == null || (path != "corrente" && !path.startsWith("corrente."))) return null
             return try {
                 WebResourceResponse("application/octet-stream", null, rom.inputStream())
             } catch (e: Exception) {

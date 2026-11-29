@@ -21,6 +21,9 @@ data class CatalogEntry(
     val zip: String,
     val sha256: String,
     val size: Long,
+    val group: String = "arcade",
+    val order: Int = 99,
+    val cover: String = "",
 )
 
 /** Scarica, verifica e installa i giochi del catalogo nello spazio interno dell'app. */
@@ -54,6 +57,8 @@ object Installer {
                     id, Txt.pick(g, "nome", "nomi", id), version, Txt.pick(g, "descrizione", "descrizioni"),
                     g.optString("giocatori", "1"), g.optString("autore"), g.optString("licenza"),
                     g.optString("sorgente"), g.optString("colore"), zip, sha, size,
+                    g.optString("gruppo", "arcade"), g.optInt("ordine", 99),
+                    g.optString("copertina").takeIf { it == "games/$id/cover.png" } ?: "",
                 )
             )
         }

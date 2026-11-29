@@ -32,5 +32,6 @@
     "pl": "Wyścigi 3D arcade na trzech torach, do 4 graczy na podzielonym ekranie. Wymaga aktualnego WebView",
     "tr": "Üç pistte 3B arcade yarış, bölünmüş ekranda 4 oyuncuya kadar. Güncel bir WebView gerekir",
     "pt": "Corridas arcade 3D em três pistas, até 4 jogadores em ecrã dividido. Precisa de uma WebView atualizada"
-  }
+  },
+  "gruppo": "3d"
 }

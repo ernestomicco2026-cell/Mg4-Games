@@ -1,0 +1,37 @@
+{
+  "id": "emu-sms",
+  "nome": "Master System / Game Gear",
+  "versione": "1.0.0",
+  "descrizione": "Emulatore per la sezione Emulatori: gioca le tue ROM .sms e .gg",
+  "giocatori": "1-2",
+  "input": [
+    "pad"
+  ],
+  "colore": "#3D7BFF",
+  "ordine": 90,
+  "autore": "Guillaume Marty (jsSMS) · Chris White (JavaGear) · MG4 Games",
+  "licenza": "GPL-3.0",
+  "sorgente": "https://github.com/gmarty/jsSMS",
+  "rete": false,
+  "nomi": {
+    "it": "Master System / Game Gear",
+    "en": "Master System / Game Gear",
+    "es": "Master System / Game Gear",
+    "de": "Master System / Game Gear",
+    "fr": "Master System / Game Gear",
+    "pl": "Master System / Game Gear",
+    "tr": "Master System / Game Gear",
+    "pt": "Master System / Game Gear"
+  },
+  "descrizioni": {
+    "it": "Emulatore per la sezione Emulatori: gioca le tue ROM .sms e .gg",
+    "en": "Emulator for the Emulators section: play your own .sms and .gg ROMs",
+    "es": "Emulador para la sección Emuladores: juega tus ROM .sms y .gg",
+    "de": "Emulator für den Bereich Emulatoren: spiele deine eigenen .sms- und .gg-ROMs",
+    "fr": "Émulateur pour la section Émulateurs : jouez vos propres ROM .sms et .gg",
+    "pl": "Emulator do sekcji Emulatory: graj we własne ROM-y .sms i .gg",
+    "tr": "Emülatörler bölümü için emülatör: kendi .sms ve .gg ROM'larını oyna",
+    "pt": "Emulador para a secção Emuladores: joga as tuas ROM .sms e .gg"
+  },
+  "gruppo": "strumenti"
+}

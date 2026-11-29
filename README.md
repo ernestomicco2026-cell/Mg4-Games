@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.5.9.apk"><img alt="Scarica / Download 0.5.9" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.5.9-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.6.0.apk"><img alt="Scarica / Download 0.6.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.6.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -73,11 +73,14 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
 - **Giochi**: giochi in HTML5, alcuni inclusi nell'app e altri da scaricare dal catalogo con **+ Scarica giochi**.
   I giochi del catalogo si installano, si aggiornano e si rimuovono dall'app, senza installare una nuova versione.
   Ogni download viene controllato (dimensione e impronta SHA-256) prima di essere installato.
-- **Retro**: emulatore **NES** con le tue ROM, prese dalla memoria interna o da una chiavetta USB.
-- **Info**: versione, WebView, pad collegati, invio dei log, prova dei comandi al volante e crediti di ogni gioco.
+- **Home a carosello**: in alto le schede per gruppo (3D, Arcade, Da tavolo, In compagnia, Strategia), al centro le icone dei giochi.
+  Quelli da scaricare hanno il segno ↓ e con **A** si scaricano e si aprono.
+- **Emulatori**: **NES** e **Game Boy / Color** inclusi; **Master System / Game Gear** si scarica a parte dal catalogo.
+  Le ROM sono le tue, dalla memoria interna o da una chiavetta USB.
+- **Impostazioni** (⚙ in alto a destra): giochi scaricati e crediti, pad e comandi, emulatori, aspetto e lingua, sistema.
 - **Pad**: l'app legge i pad da Android e li passa ai giochi, così funzionano anche i pad generici.
   I pad **USB** (anche senza fili con ricevitore USB) funzionano subito; i pad **Bluetooth** si collegano da
-  **Info → Collega pad Bluetooth**, perché le impostazioni dell'auto mostrano solo i telefoni.
+  **Impostazioni → Pad e comandi → Collega pad Bluetooth**, perché le impostazioni dell'auto mostrano solo i telefoni.
   Con un solo pad, nei giochi a due l'avversario è il computer.
 - **Uscita da un gioco**: tasto **Home** del pad, oppure **Select + Start** insieme, oppure il tasto indietro dell'auto.
 - **Tema giorno/notte** con la stessa palette di [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
@@ -108,13 +111,14 @@ compaiono nell'app. Se sei l'autore di un gioco e vuoi che venga tolto o citato 
 
 ### Retro
 
-1. Copia i tuoi file **.nes** in una cartella, per esempio `ROM`, della chiavetta USB o della memoria interna.
-2. Apri **Retro**: la prima volta l'app chiede il permesso di leggere la memoria.
+1. Copia le tue ROM (**.nes**, **.gb**, **.gbc**, **.sms**, **.gg**) in una cartella, per esempio `ROM`, della chiavetta USB o della memoria interna.
+2. Apri **Emulatori** e scegli la console: la prima volta l'app chiede il permesso di leggere la memoria.
 3. Scegli il gioco con il pad e premi **A**. **X** cerca di nuovo le ROM.
 
-Comandi: A = A, B o X = B, Select e Start come sul NES; con due pad si gioca in due.
+Comandi: A = A (tasto 1 sul Master System), B o X = B (tasto 2), Select e Start come sulla console; con due pad si gioca in due (NES e Master System).
 **L'app non contiene ROM e non dice dove trovarle**: usa solo giochi che possiedi o giochi homebrew liberi.
-Emulatore: [JSNES](https://github.com/bfirsh/jsnes) di Ben Firshman (Apache-2.0).
+Emulatori: [JSNES](https://github.com/bfirsh/jsnes) di Ben Firshman (Apache-2.0), [GameBoy-Online](https://github.com/taisel/GameBoy-Online) di Grant Galitz (MIT),
+[jsSMS](https://github.com/gmarty/jsSMS) di Guillaume Marty (GPL-3, scaricabile a parte).
 
 ### Comandi al volante
 
@@ -122,9 +126,9 @@ Il **joystick destro** del volante può fare da pad: direzioni, **OK** = A, **st
 **stella destra** = Start. Va bene per i menu, Snake, i giochi da tavolo e molti giochi NES; per i giochi con
 due stick il pad resta molto meglio.
 
-Si attiva da **Info → Comandi al volante**. Usa un servizio di accessibilità che trattiene i tasti del volante
+Si attiva da **Impostazioni → Pad e comandi → Comandi al volante**. Usa un servizio di accessibilità che trattiene i tasti del volante
 **solo mentre MG4 Games è aperta**: nelle altre app volume e brani funzionano come sempre. Non legge lo schermo né
-le altre app. Con **Info → Prova volante** vedi quali tasti arrivano all'app.
+le altre app. Con **Impostazioni → Pad e comandi → Prova volante** vedi quali tasti arrivano all'app.
 
 Codici dei tasti e metodo ricavati da [MG4Control](https://github.com/SliDeeN/MG4Control) di Slice Denkins.
 
@@ -136,7 +140,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.5.9.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.6.0.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -147,7 +151,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.5.9.apk
+adb install -r -f MG4Games-0.6.0.apk
 ```
 
 ### MG4 Store
@@ -163,7 +167,7 @@ Lo trovi qui: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
 
 ### Segnalare un problema
 
-Con l'invio dei log attivo i log arrivano da soli. In **Info** trovi il **codice per le segnalazioni**: scrivilo
+Con l'invio dei log attivo i log arrivano da soli. In **Impostazioni → Sistema** trovi il **codice per le segnalazioni**: scrivilo
 nella segnalazione così il tuo log si trova subito. Con **Invia log ora** ne parte uno subito.
 Le segnalazioni si aprono nella sezione [Issues](../../issues) del repository.
 
@@ -176,6 +180,8 @@ Le segnalazioni si aprono nella sezione [Issues](../../issues) del repository.
 - Giochi AI con **Cloudflare Workers AI** (modelli Llama 3.3 di Meta e FLUX.1 schnell di Black Forest Labs), gratis
   entro la quota giornaliera: ogni auto ha un limite di richieste al giorno.
 - Emulatore [JSNES](https://github.com/bfirsh/jsnes) di **Ben Firshman** e collaboratori — Apache-2.0.
+- Emulatore [GameBoy-Online](https://github.com/taisel/GameBoy-Online) di **Grant Galitz** — MIT.
+- Emulatore [jsSMS](https://github.com/gmarty/jsSMS) di **Guillaume Marty** (da JavaGear di Chris White) — GPL-3, pacchetto a parte nel catalogo.
 - Codici dei comandi al volante da [MG4Control](https://github.com/SliDeeN/MG4Control) di **Slice Denkins**.
 - Ogni gioco scaricato contiene il proprio file di licenza.
 
@@ -190,6 +196,12 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.6.0
+- **Nuova Home a carosello**: schede per gruppo in alto, icone grandi al centro, sotto nome, dettagli e pulsante. I giochi da scaricare sono nella stessa fila.
+- **Icone nuove** per tutti i giochi e le console.
+- **Emulatori**: oltre al NES c'è il **Game Boy / Color** (GameBoy-Online, MIT). **Master System / Game Gear** (jsSMS, GPL-3) si scarica a parte dal catalogo, con licenza e sorgenti.
+- **Impostazioni** rifatte come nel launcher: sezioni a sinistra, interruttori e pulsanti a destra. Da qui si tolgono i giochi scaricati e si disinstalla l'app.
 
 #### 0.5.9
 - **Pad Bluetooth funzionanti** (sperimentale, solo firmware SWI68 R69): in **Info → Collega pad Bluetooth** c'è **Installa fix**. Aggiorna l'app Bluetooth dell'auto perché accetti i pad, senza toccare i file di sistema. Si toglie con **Ripristina Bluetooth originale**. Provato con un pad Xbox compatibile.
@@ -300,11 +312,14 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
 - **Games**: HTML5 games, some built in and others downloaded from the catalogue with **+ Get games**.
   Catalogue games are installed, updated and removed from the app, with no new app version needed.
   Every download is checked (size and SHA-256 fingerprint) before it is installed.
-- **Retro**: **NES** emulator with your own ROMs, from internal storage or a USB stick.
-- **Info**: version, WebView, connected pads, log upload, steering wheel test and credits for every game.
+- **Carousel home**: group tabs at the top (3D, Arcade, Board and cards, Party, Strategy), game icons in the middle.
+  Games still to download show ↓ and **A** downloads and opens them.
+- **Emulators**: **NES** and **Game Boy / Color** built in; **Master System / Game Gear** is a separate download from the catalog.
+  You bring the ROMs, from internal storage or a USB stick.
+- **Settings** (⚙ top right): downloaded games and credits, pads and controls, emulators, look and language, system.
 - **Gamepads**: the app reads pads through Android and hands them to the games, so generic pads work too.
   **USB** pads (including wireless ones with a USB receiver) work straight away; **Bluetooth** pads are paired from
-  **Info → Connect Bluetooth pad**, since the car's settings only show phones.
+  **Settings → Pads and controls → Connect Bluetooth pad**, since the car's settings only show phones.
   With a single pad, two-player games put you against the computer.
 - **Leaving a game**: pad **Home** button, or **Select + Start** together, or the car's back button.
 - **Day/night theme** with the same palette as [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
@@ -335,13 +350,14 @@ original are shown in the app. If you are the author of a game and want it remov
 
 ### Retro
 
-1. Copy your **.nes** files into a folder, for example `ROM`, on a USB stick or internal storage.
-2. Open **Retro**: the first time, the app asks for permission to read storage.
+1. Copy your ROMs (**.nes**, **.gb**, **.gbc**, **.sms**, **.gg**) into a folder, for example `ROM`, on a USB stick or internal storage.
+2. Open **Emulators** and pick the console: the first time, the app asks for permission to read storage.
 3. Pick a game with the pad and press **A**. **X** searches for ROMs again.
 
-Controls: A = A, B or X = B, Select and Start as on the NES; two pads for two players.
+Controls: A = A (button 1 on Master System), B or X = B (button 2), Select and Start as on the console; two pads for two players (NES and Master System).
 **The app contains no ROMs and does not say where to get them**: only use games you own or free homebrew games.
-Emulator: [JSNES](https://github.com/bfirsh/jsnes) by Ben Firshman (Apache-2.0).
+Emulators: [JSNES](https://github.com/bfirsh/jsnes) by Ben Firshman (Apache-2.0), [GameBoy-Online](https://github.com/taisel/GameBoy-Online) by Grant Galitz (MIT),
+[jsSMS](https://github.com/gmarty/jsSMS) by Guillaume Marty (GPL-3, separate download).
 
 ### Steering wheel controls
 
@@ -349,9 +365,9 @@ The **right joystick** on the steering wheel can act as a pad: directions, **OK*
 **right star** = Start. It works well for menus, Snake, board games and many NES games; for twin-stick games a pad is
 still much better.
 
-Turn it on from **Info → Comandi al volante**. It uses an accessibility service that keeps the steering wheel keys
+Turn it on from **Settings → Pads and controls → Wheel controls**. It uses an accessibility service that keeps the steering wheel keys
 **only while MG4 Games is open**: in other apps volume and tracks work as usual. It does not read the screen or other
-apps. **Info → Prova volante** shows which keys reach the app.
+apps. **Settings → Pads and controls → Wheel test** shows which keys reach the app.
 
 Key codes and method taken from [MG4Control](https://github.com/SliDeeN/MG4Control) by Slice Denkins.
 
@@ -363,7 +379,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.5.9.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.6.0.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -374,7 +390,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.5.9.apk
+adb install -r -f MG4Games-0.6.0.apk
 ```
 
 ### MG4 Store
@@ -390,7 +406,7 @@ Find it here: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
 
 ### Reporting a problem
 
-With log upload on, logs arrive by themselves. In **Info** you find the **report code**: add it to your report so
+With log upload on, logs arrive by themselves. In **Settings → System** you find the **report code**: add it to your report so
 your log can be found straight away. **Send logs now** sends one immediately.
 Reports go in the repository's [Issues](../../issues) section.
 
@@ -403,6 +419,8 @@ Reports go in the repository's [Issues](../../issues) section.
 - AI games with **Cloudflare Workers AI** (Meta Llama 3.3 and Black Forest Labs FLUX.1 schnell models), free within
   the daily quota: every car has a daily request limit.
 - [JSNES](https://github.com/bfirsh/jsnes) emulator by **Ben Firshman** and contributors — Apache-2.0.
+- [GameBoy-Online](https://github.com/taisel/GameBoy-Online) emulator by **Grant Galitz** — MIT.
+- [jsSMS](https://github.com/gmarty/jsSMS) emulator by **Guillaume Marty** (from JavaGear by Chris White) — GPL-3, separate catalog package.
 - Steering wheel key codes from [MG4Control](https://github.com/SliDeeN/MG4Control) by **Slice Denkins**.
 - Every downloaded game includes its own licence file.
 
@@ -417,6 +435,12 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.6.0
+- **New carousel home**: group tabs at the top, big icons in the middle, name, details and button below. Games to download sit in the same row.
+- **New icons** for every game and console.
+- **Emulators**: **Game Boy / Color** (GameBoy-Online, MIT) joins the NES. **Master System / Game Gear** (jsSMS, GPL-3) is a separate catalog download, with licence and sources.
+- **Settings** redone like the launcher: sections on the left, switches and buttons on the right. Remove downloaded games and uninstall the app from here.
 
 #### 0.5.9
 - **Bluetooth pads working** (experimental, SWI68 R69 firmware only): **Info → Connect Bluetooth pad** has **Install fix**. It updates the car Bluetooth app so it accepts pads, without touching system files. Remove it with **Restore original Bluetooth**. Tested with a compatible Xbox pad.

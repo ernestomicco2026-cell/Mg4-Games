@@ -32,5 +32,6 @@
     "pl": "Dojedź do ładowarki z prawie pustą baterią: dawkuj gaz i odzyskuj energię przy hamowaniu",
     "tr": "Neredeyse boş bataryayla istasyona ulaş: gazı ayarla, frenle enerji kazan",
     "pt": "Chega ao carregador com a bateria quase vazia: doseia o acelerador e recupera a travar"
-  }
+  },
+  "gruppo": "strategia"
 }

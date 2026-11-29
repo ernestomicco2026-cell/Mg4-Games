@@ -1,36 +1,70 @@
 package com.mg4.games
 
+import android.animation.ValueAnimator
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.res.Configuration
-import android.graphics.Typeface
 import android.hardware.input.InputManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.TextUtils
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * Home a tessere. Si usa con il pad (croce/stick per spostarsi, A apre, B esce)
- * oppure con il tocco.
+ * Home a carosello: in alto le schede (Tutti, i gruppi, Emulatori) e l'ingranaggio delle impostazioni,
+ * al centro una fila di icone grandi dove quella selezionata cresce, sotto nome, dettagli e pulsante.
+ * I giochi da scaricare stanno nella stessa fila con il segno ↓: A li scarica e li apre.
+ * Colori solo dalla palette MG4 (giorno/notte dal launcher).
  */
-class HomeActivity : Activity(), InputManager.InputDeviceListener {
+class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
     private lateinit var theme: Theme
+    private val ui = Handler(Looper.getMainLooper())
+    private var tab = "all"                         // "all", un gruppo, oppure "emu"
+    private var catalog: List<CatalogEntry> = emptyList()
+    private var items: List<ArcadeItem> = emptyList()
+    private var offline = false
+    private val busy = HashMap<String, Int>()       // id -> percentuale di download
+    private val cards = HashMap<String, Card>()
+    private val focusedByTab = HashMap<String, String>()
+    private var focusedId: String? = null
+
+    private class Card(val box: View, val img: ImageView, val badge: TextView, var anim: ValueAnimator? = null)
+
+    private lateinit var tabsRow: LinearLayout
+    private val tabViews = LinkedHashMap<String, View>()
+    private lateinit var gear: View
+    private lateinit var content: FrameLayout
     private lateinit var padStatus: TextView
-    private val tiles = mutableListOf<View>()
+    private var strip: HorizontalScrollView? = null
+    private var infoTitle: TextView? = null
+    private var infoMeta: TextView? = null
+    private var infoDesc: TextView? = null
+    private var infoAction: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Registration.startInBackground(this) // l'auto si registra al servizio (sicuro farlo a ogni avvio)
+        Registration.startInBackground(this)
+        catalog = Arcade.cachedCatalog(this)
         build()
         (getSystemService(INPUT_SERVICE) as InputManager).registerInputDeviceListener(this, null)
         DirectPad.addListener(padListener)
+        refreshCatalog()
     }
 
-    private val padListener: () -> Unit = { updatePadStatus() }
+    override fun onResume() { super.onResume(); if (::content.isInitialized) reloadItems() }
+
+    private val padListener: () -> Unit = { ui.post { updatePadStatus() } }
 
     override fun onDestroy() {
         (getSystemService(INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
@@ -38,79 +72,319 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener {
         super.onDestroy()
     }
 
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        val focused = tiles.indexOfFirst { it.isFocused }.coerceAtLeast(0)
-        build()
-        tiles.getOrNull(focused)?.requestFocus()
+    override fun onConfigurationChanged(newConfig: Configuration) { super.onConfigurationChanged(newConfig); build() }
+
+    private fun dp(v: Int) = Ui.dp(this, v)
+
+    // ------------------------------------------------------------------ dati
+    private fun refreshCatalog() {
+        Thread({
+            val fresh = try { Arcade.refreshCatalog(this) } catch (e: Exception) { Diag.error("catalogo", Net.friendly(e)); null }
+            ui.post { offline = fresh == null; if (fresh != null) catalog = fresh; reloadItems() }
+            val got = Arcade.fetchCovers(this, fresh ?: catalog)
+            if (got.isNotEmpty()) ui.post { render() }
+        }, "catalogo").start()
     }
 
-    private fun dp(v: Int) = Tiles.dp(this, v)
+    private fun reloadItems() { items = Arcade.items(this, catalog); buildTabs(); render() }
 
+    private fun visible(): List<ArcadeItem> =
+        if (tab == "all") Arcade.GROUPS.flatMap { g -> items.filter { it.group == g } } else items.filter { it.group == tab }
+
+    // ------------------------------------------------------------------ struttura
     private fun build() {
         theme = Theme.of(this)
-        tiles.clear()
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(theme.bg) }
 
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundColor(theme.bg)
-            setPadding(dp(48), dp(32), dp(48), dp(24))
-        }
+        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(40), dp(22), dp(32), dp(6)) }
+        top.addView(Ui.text(this, getString(R.string.app_name), 28f, theme.text, true).apply { setPadding(0, 0, dp(28), 0) })
+        tabsRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        top.addView(tabsRow, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        padStatus = Ui.text(this, "", 16f, theme.sub).apply { setPadding(dp(12), 0, dp(18), 0); maxLines = 1; ellipsize = TextUtils.TruncateAt.END; gravity = Gravity.END }
+        top.addView(padStatus, LinearLayout.LayoutParams(dp(320), ViewGroup.LayoutParams.WRAP_CONTENT))
+        gear = Ui.text(this, "⚙", 24f, theme.text).apply { gravity = Gravity.CENTER; setPadding(dp(18), dp(8), dp(18), dp(8)) }
+        paintTab(gear, false, false)
+        gear.isFocusable = true; gear.isClickable = true
+        gear.setOnFocusChangeListener { v, f -> paintTab(v, f, false) }
+        gear.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+        top.addView(gear)
+        root.addView(top, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
-        root.addView(TextView(this).apply {
-            text = getString(R.string.app_name)
-            setTextColor(theme.text)
-            textSize = 34f
-            typeface = Typeface.DEFAULT_BOLD
-        })
-
-        val row = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-        }
-        root.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-
-        val sections = listOf(
-            Tiles.make(this, theme, getString(R.string.home_games), listOf(getString(R.string.home_games_sub))) {
-                startActivity(Intent(this, GamesActivity::class.java))
-            },
-            Tiles.make(this, theme, getString(R.string.home_retro), listOf(getString(R.string.home_retro_sub1), getString(R.string.home_retro_sub2))) {
-                startActivity(Intent(this, RetroActivity::class.java))
-            },
-            Tiles.make(this, theme, getString(R.string.home_ai), listOf(getString(R.string.home_ai_sub))) {
-                startActivity(Intent(this, CatalogActivity::class.java))
-            },
-            Tiles.make(this, theme, getString(R.string.home_info), listOf(getString(R.string.home_info_sub))) {
-                startActivity(Intent(this, InfoActivity::class.java))
-            },
-        )
-        sections.forEachIndexed { i, tile ->
-            val lp = LinearLayout.LayoutParams(0, dp(260), 1f)
-            if (i > 0) lp.marginStart = dp(24)
-            row.addView(tile, lp)
-            tiles.add(tile)
-        }
-
-        val footer = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        padStatus = TextView(this).apply { setTextColor(theme.textDim); textSize = 16f }
-        footer.addView(padStatus, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        footer.addView(TextView(this).apply {
-            text = getString(R.string.home_footer, AppInfo.versionName(this@HomeActivity))
-            setTextColor(theme.textDim)
-            textSize = 16f
-        })
-        root.addView(footer)
-
+        content = FrameLayout(this)
+        root.addView(content, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
+        items = Arcade.items(this, catalog)
+        buildTabs()
+        render()
         updatePadStatus()
-        tiles.firstOrNull()?.requestFocus()
     }
 
-    /** Tasto A (e Invio/centro croce) = apri; B = indietro. Croce e stick li gestisce Android. */
+    private fun buildTabs() {
+        if (!::tabsRow.isInitialized) return
+        val had = tabViews.values.any { it.isFocused }
+        tabsRow.removeAllViews(); tabViews.clear()
+        val keys = listOf("all") + Arcade.GROUPS.filter { g -> items.any { it.group == g } } + "emu"
+        if (tab !in keys) tab = "all"
+        for (k in keys) {
+            val label = if (k == "emu") "🕹  " + getString(R.string.nav_emu) else groupName(k)
+            val t = Ui.text(this, label, 19f, theme.text, true).apply { setPadding(dp(22), dp(10), dp(22), dp(10)) }
+            t.isFocusable = true; t.isClickable = true
+            t.setOnFocusChangeListener { v, f -> paintTab(v, f, tab == k); if (f && tab != k) { tab = k; render() } }
+            t.setOnClickListener { firstCard()?.requestFocus() }
+            tabsRow.addView(t, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
+            tabViews[k] = t
+        }
+        paintTabs()
+        if (had) tabViews[tab]?.requestFocus()
+    }
+
+    private fun paintTab(v: View, focused: Boolean, current: Boolean) {
+        v.background = Ui.round(if (focused) theme.warmBg else if (current) theme.chip else theme.bg, dp(24).toFloat(), theme.warm, if (focused) dp(3) else 0)
+        (v as? TextView)?.setTextColor(if (focused || current) theme.text else theme.sub)
+    }
+
+    private fun paintTabs() { for ((k, v) in tabViews) paintTab(v, v.isFocused, tab == k) }
+
+    private fun groupName(g: String) = getString(when (g) {
+        "all" -> R.string.grp_all
+        "3d" -> R.string.grp_3d; "tavolo" -> R.string.grp_tavolo; "party" -> R.string.grp_party
+        "strategia" -> R.string.grp_strategia; "strumenti" -> R.string.grp_strumenti; else -> R.string.grp_arcade
+    })
+
+    private fun render() {
+        if (!::content.isInitialized) return
+        val keep = currentFocus
+        content.removeAllViews(); cards.clear(); strip = null
+        paintTabs()
+        if (tab == "emu") renderEmu() else renderGames()
+        if (keep == null || !keep.isAttachedToWindow) (firstCard() ?: tabViews[tab])?.requestFocus()
+    }
+
+    private fun firstCard(): View? {
+        if (tab == "emu") return emuFirst
+        val id = focusedByTab[tab]?.takeIf { cards.containsKey(it) } ?: visible().firstOrNull()?.id
+        return id?.let { cards[it]?.box }
+    }
+
+    // ------------------------------------------------------------------ carosello
+    private val small get() = dp(230)
+    private val big get() = dp(330)
+
+    private fun renderGames() {
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val hs = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; clipChildren = false; clipToPadding = false; isFocusable = false }
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; setPadding(dp(110), 0, dp(900), 0) }
+        val list = visible()
+        if (focusedId == null || list.none { it.id == focusedId }) focusedId = focusedByTab[tab]?.takeIf { id -> list.any { it.id == id } } ?: list.firstOrNull()?.id
+        for (it in list) row.addView(card(it))
+        hs.addView(row)
+        strip = hs
+        col.addView(hs, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, big + dp(40)).apply { topMargin = dp(26) })
+
+        val info = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(110), dp(14), dp(60), 0) }
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        infoTitle = Ui.text(this, "", 42f, theme.text, true).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
+        infoMeta = Ui.text(this, "", 18f, theme.sub).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; setPadding(0, dp(2), 0, 0) }
+        infoDesc = Ui.text(this, "", 19f, theme.text).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPadding(0, dp(6), 0, 0) }
+        texts.addView(infoTitle); texts.addView(infoMeta); texts.addView(infoDesc)
+        info.addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        infoAction = Ui.text(this, "", 21f, 0xFFFFFFFF.toInt(), true).apply {
+            background = Ui.round(theme.warm, dp(28).toFloat()); setPadding(dp(30), dp(14), dp(30), dp(14))
+        }
+        info.addView(infoAction, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(40) })
+        col.addView(info, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        if (offline) col.addView(Ui.text(this, getString(R.string.arcade_offline), 15f, theme.sub).apply { setPadding(dp(110), dp(10), 0, 0) })
+        content.addView(col)
+        list.firstOrNull { it.id == focusedId }?.let { showInfo(it) }
+        // porta subito in vista l'icona ricordata
+        ui.post { focusedId?.let { id -> strip?.scrollTo(slotX(id), 0) } }
+    }
+
+    private fun card(it: ArcadeItem): View {
+        val sel = it.id == focusedId
+        val box = FrameLayout(this).apply { clipChildren = false; clipToPadding = false }
+        val img = ImageView(this).apply { scaleType = ImageView.ScaleType.CENTER_CROP; background = Ui.round(theme.chip, dp(30).toFloat()) }
+        val cover = Arcade.cover(this, it.id)
+        if (cover != null) img.setImageBitmap(cover)
+        Ui.clip(img, dp(30).toFloat())
+        box.addView(img, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        if (cover == null) box.addView(Ui.text(this, it.name.take(1), 80f, theme.sub, true).apply { gravity = Gravity.CENTER },
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        val badge = Ui.text(this, "", 17f, 0xFFFFFFFF.toInt(), true).apply { gravity = Gravity.CENTER; minWidth = dp(38); setPadding(dp(8), dp(4), dp(8), dp(4)) }
+        box.addView(badge, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(12), dp(12), 0) })
+        val c = Card(box, img, badge)
+        cards[it.id] = c
+        paintBadge(it)
+        val s = if (sel) big else small
+        box.layoutParams = LinearLayout.LayoutParams(s, s).apply { marginEnd = dp(30) }
+        img.alpha = if (sel) 1f else 0.72f
+        box.isFocusable = true; box.isClickable = true
+        box.setOnFocusChangeListener { _, f ->
+            if (f) grow(c, true, true)
+            else ui.post { // uscendo dalla fila (verso le schede) l'icona scelta resta grande, senza bordo
+                val stays = focusedId == it.id && cards.values.none { o -> o.box.isFocused }
+                grow(c, stays, false)
+            }
+            if (f) {
+                focusedId = it.id; focusedByTab[tab] = it.id
+                showInfo(it)
+                strip?.smoothScrollTo(slotX(it.id), 0)
+            }
+        }
+        box.setOnClickListener { _ -> open(it) }
+        box.setOnLongClickListener { _ -> askRemove(it); true }
+        return box
+    }
+
+    /** Posizione di scorrimento che mette l'icona a sinistra, calcolata sulle misure finali (non durante l'animazione). */
+    private fun slotX(id: String): Int = maxOf(0, visible().indexOfFirst { it.id == id }) * (small + dp(30))
+
+    /** L'icona selezionata cresce e prende il bordo caldo; le altre restano più piccole e un po' spente. */
+    private fun grow(c: Card, on: Boolean, ring: Boolean) {
+        c.anim?.cancel()
+        val lp = c.box.layoutParams
+        val from = lp.width; val to = if (on) big else small
+        c.box.foreground = if (ring) Ui.round(0, dp(34).toFloat(), theme.warm, dp(5)) else null
+        c.img.animate().alpha(if (on) 1f else 0.72f).setDuration(160).start()
+        if (from == to) return
+        c.anim = ValueAnimator.ofInt(from, to).setDuration(160).apply {
+            addUpdateListener { a -> val v = a.animatedValue as Int; lp.width = v; lp.height = v; c.box.layoutParams = lp }
+            start()
+        }
+    }
+
+    private fun showInfo(it: ArcadeItem) {
+        infoTitle?.text = it.name
+        val meta = mutableListOf(groupName(it.group), getString(R.string.arcade_players, it.players))
+        if (it.author.isNotEmpty()) meta.add(it.author)
+        infoMeta?.text = meta.joinToString("  ·  ")
+        infoDesc?.text = it.description
+        val pct = busy[it.id]
+        infoAction?.text = when {
+            pct != null -> getString(R.string.arcade_downloading, pct)
+            !it.installed -> "A  " + getString(R.string.arcade_download) + (it.entry?.let { e -> "  ·  " + size(e.size) } ?: "")
+            it.update -> "A  " + getString(R.string.arcade_update)
+            else -> "A  " + getString(R.string.arcade_play)
+        }
+    }
+
+    private fun paintBadge(it: ArcadeItem) {
+        val c = cards[it.id] ?: return
+        val pct = busy[it.id]
+        c.badge.text = when { pct != null -> "$pct%"; !it.installed -> "↓"; it.update -> "↻"; else -> "" }
+        c.badge.visibility = if (c.badge.text.isEmpty()) View.GONE else View.VISIBLE
+        c.badge.background = Ui.round(if (pct != null || it.update) theme.warm else 0xCC000000.toInt(), dp(19).toFloat())
+    }
+
+    private fun size(b: Long) = if (b < 1024 * 1024) "${(b + 1023) / 1024} KB" else String.format("%.1f MB", b / 1048576.0)
+
+    private fun open(it: ArcadeItem) {
+        if (busy.containsKey(it.id)) return
+        val e = it.entry
+        if ((!it.installed || it.update) && e != null) { download(it, e); return }
+        if (!it.installed) return
+        Diag.event("apre il gioco ${it.id}")
+        startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, it.id))
+    }
+
+    private fun download(it: ArcadeItem, e: CatalogEntry) {
+        busy[it.id] = 0; progress(it)
+        Diag.event("scarica ${it.id} ${e.version}")
+        Thread({
+            val r = try { Installer.install(this, e) { pct -> ui.post { busy[it.id] = pct; progress(it) } }; null } catch (ex: Exception) { ex }
+            ui.post {
+                busy.remove(it.id)
+                if (r != null) { Diag.error("download", "${it.id}: ${Net.friendly(r)}"); AlertDialog.Builder(this).setMessage(Net.friendly(r)).setPositiveButton(android.R.string.ok, null).show() }
+                reloadItems()
+                if (r == null) startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, it.id))
+            }
+        }, "download").start()
+    }
+
+    private fun progress(it: ArcadeItem) { paintBadge(it); if (focusedId == it.id) showInfo(it) }
+
+    private fun askRemove(it: ArcadeItem) {
+        if (!it.installed || it.bundled) return
+        AlertDialog.Builder(this).setMessage(getString(R.string.arcade_remove_q, it.name))
+            .setPositiveButton(R.string.arcade_remove) { _, _ -> Installer.uninstall(this, it.id); Diag.event("rimosso ${it.id}"); reloadItems() }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    // ------------------------------------------------------------------ emulatori
+    private var emuFirst: View? = null
+
+    private fun renderEmu() {
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(110), dp(20), dp(110), dp(20)) }
+        col.addView(Ui.text(this, getString(R.string.emu_sub), 18f, theme.sub).apply { setPadding(0, 0, 0, dp(24)) })
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false }
+        val roms = try { RomScanner.scan() } catch (e: Exception) { emptyList() }
+        emuFirst = null
+        for (sys in Emulators.SYSTEMS) {
+            val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL; setPadding(dp(18), dp(18), dp(18), dp(18)) }
+            val img = ImageView(this).apply { scaleType = ImageView.ScaleType.CENTER_CROP; setImageBitmap(Arcade.emuIcon(this@HomeActivity, sys.icon)) }
+            Ui.clip(img, dp(30).toFloat())
+            box.addView(img, LinearLayout.LayoutParams(dp(220), dp(220)))
+            box.addView(Ui.text(this, sys.name, 22f, theme.text, true).apply { gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(4)) })
+            val n = roms.count { sys.exts.contains(it.file.extension.lowercase()) }
+            val state = Emulators.state(this, sys, catalog)
+            val sub = when (state) {
+                Emulators.State.READY -> if (n > 0) getString(R.string.emu_roms, n) else getString(R.string.emu_none)
+                Emulators.State.DOWNLOAD -> getString(R.string.emu_download)
+                Emulators.State.SOON -> getString(R.string.emu_soon)
+            }
+            box.addView(Ui.text(this, sub, 16f, theme.sub).apply { gravity = Gravity.CENTER })
+            Ui.focusable(box, box, theme, dp(30).toFloat(), theme.panel)
+            box.setOnClickListener { openEmu(sys, state) }
+            if (emuFirst == null) emuFirst = box
+            row.addView(box, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(22) })
+        }
+        col.addView(row)
+        col.addView(Ui.text(this, getString(R.string.emu_hint), 16f, theme.sub).apply { setPadding(0, dp(22), 0, 0) })
+        content.addView(col)
+    }
+
+    private fun openEmu(sys: Emulators.Sys, state: Emulators.State) {
+        when (state) {
+            Emulators.State.READY -> startActivity(Intent(this, RetroActivity::class.java).putExtra(RetroActivity.EXTRA_SYSTEM, sys.id))
+            Emulators.State.DOWNLOAD -> catalog.firstOrNull { it.id == sys.packageId }?.let { e ->
+                Thread({
+                    val r = try { Installer.install(this, e) {}; null } catch (ex: Exception) { ex }
+                    ui.post { if (r != null) AlertDialog.Builder(this).setMessage(Net.friendly(r)).setPositiveButton(android.R.string.ok, null).show(); render() }
+                }, "emu").start()
+            }
+            Emulators.State.SOON -> {}
+        }
+    }
+
+    // ------------------------------------------------------------------ tasti
+    /** Su dalla fila torna alla scheda in uso; giù dalle schede entra nella fila. */
+    override fun navFallback(cur: View, next: View?, dir: Int): Boolean {
+        val inContent = isInside(cur, content)
+        if (dir == View.FOCUS_UP && inContent && (next == null || !isInside(next, content))) { tabViews[tab]?.requestFocus(); return true }
+        if (dir == View.FOCUS_DOWN && !inContent && (cur in tabViews.values || cur === gear)) { firstCard()?.requestFocus(); return true }
+        return false
+    }
+
+    private fun isInside(v: View, parent: View): Boolean { var p: android.view.ViewParent? = v.parent; while (p != null) { if (p === parent) return true; p = p.parent }; return false }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN && (event.keyCode == KeyEvent.KEYCODE_DPAD_UP || event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN)) {
+            val c = currentFocus
+            val dir = if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP) View.FOCUS_UP else View.FOCUS_DOWN
+            if (c != null && navFallback(c, c.focusSearch(dir), dir)) return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
             KeyEvent.KEYCODE_BUTTON_A -> { currentFocus?.performClick(); return true }
-            KeyEvent.KEYCODE_BUTTON_B -> { finish(); return true }
+            KeyEvent.KEYCODE_BUTTON_X -> { items.firstOrNull { it.id == focusedId && cards[it.id]?.box?.isFocused == true }?.let { askRemove(it) }; return true }
+            KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK -> {
+                val c = currentFocus
+                if (c != null && isInside(c, content)) { tabViews[tab]?.requestFocus(); return true }
+                finish(); return true
+            }
         }
         return super.onKeyDown(keyCode, event)
     }
@@ -123,7 +397,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener {
     private fun updatePadStatus() {
         val names = PadManager.connectedPadNames()
         Diag.put("pad.collegati", names.joinToString(", ").ifEmpty { "nessuno" })
-        padStatus.text = if (names.isEmpty()) getString(R.string.pad_none) else getString(R.string.pad_list, names.joinToString(", "))
+        padStatus.text = if (names.isEmpty()) getString(R.string.pad_none) else "🎮  " + names.joinToString(", ")
     }
 
     override fun onInputDeviceAdded(deviceId: Int) { padEvent("collegato", deviceId); updatePadStatus() }

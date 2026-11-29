@@ -1,0 +1,13 @@
+Pacchetto "Master System / Game Gear" di MG4 Games
+
+Emulatore: jsSMS di Guillaume Marty, basato su JavaGear di Chris White.
+Licenza: GNU GPL versione 3 (testo completo in LICENSE-jsSMS.txt).
+Sorgente originale: https://github.com/gmarty/jsSMS (commit 5a85c08296ae404ef472158d43a5be5a421b95c0)
+jssms.concat.js e' il file min/jssms.concat.js di quel commit, senza modifiche.
+
+File aggiunti da MG4 Games (stessa licenza GPL-3): index.html, sms-mg4.js (schermo, pad, suono, caricamento della ROM).
+mg4lang.js (MIT) sceglie la lingua dei testi.
+Sorgente di questo pacchetto:
+https://github.com/ernestomicco2026-cell/Mg4-Games/tree/main/catalogo/giochi/emu-sms
+
+Nessuna ROM e' inclusa: le ROM le fornisce l'utente.

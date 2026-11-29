@@ -32,5 +32,6 @@
     "pl": "Wyścigi motorówek 3D po jeziorze, lagunie i porcie, do 4 graczy na podzielonym ekranie. Wymaga aktualnego WebView",
     "tr": "Göl, lagün ve limanda 3B sürat teknesi yarışı, bölünmüş ekranda 4 oyuncuya kadar. Güncel bir WebView gerekir",
     "pt": "Corridas de lanchas em 3D em lago, lagoa e porto, até 4 jogadores em ecrã dividido. Precisa de uma WebView atualizada"
-  }
+  },
+  "gruppo": "3d"
 }
