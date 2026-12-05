@@ -77,7 +77,8 @@ class SettingsActivity : Activity() {
         parent.addView(box, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
         box.isFocusable = true; box.isClickable = true
         box.setOnFocusChangeListener { _, f -> if (f && section != index) { section = index; render() } else paintNav() }
-        box.setOnClickListener { content.findViewWithTag<View>("primo")?.requestFocus() }
+        // col dito apre la sezione; col pad (A) entra nella sezione già aperta
+        box.setOnClickListener { if (box.isInTouchMode) { if (section != index) { section = index; render() } } else content.findViewWithTag<View>("primo")?.requestFocus() }
         return box
     }
 

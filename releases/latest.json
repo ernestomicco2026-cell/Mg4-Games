@@ -1,6 +1,6 @@
 {
-  "version": "0.6.0",
-  "apk": "releases/MG4Games-0.6.0.apk",
-  "size": 6115243,
-  "notes": "Nuova home a carosello in stile arcade, impostazioni come nel launcher, sezione Emulatori con Game Boy e Game Boy Color inclusi e Master System / Game Gear scaricabili a parte, icone nuove per tutti i giochi."
+  "version": "0.6.1",
+  "apk": "releases/MG4Games-0.6.1.apk",
+  "size": 6120029,
+  "notes": "La home e le impostazioni ora rispondono anche al tocco: scorri il carosello col dito per cambiare gioco, tocca una copertina per sceglierla e toccala di nuovo per giocare."
 }

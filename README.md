@@ -1,6 +1,6 @@
 # MG4 Games
 
-<p align="center"><img src="screenshots/home.png" alt="Home di MG4 Games (simulazione) · MG4 Games home (mock-up)" width="100%"></p>
+<p align="center"><img src="screenshots/hero.png" alt="MG4 Games per l'infotainment MG4, tema notte e giorno · MG4 Games for the MG4 infotainment, night and day theme" width="100%"></p>
 
 <p align="center">
 <b>Giochi con il pad per l'infotainment MG4, anche in due, ad auto ferma</b><br>
@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.6.0.apk"><img alt="Scarica / Download 0.6.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.6.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.6.1.apk"><img alt="Scarica / Download 0.6.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.6.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -140,7 +140,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.6.0.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.6.1.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -151,7 +151,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.6.0.apk
+adb install -r -f MG4Games-0.6.1.apk
 ```
 
 ### MG4 Store
@@ -196,6 +196,9 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.6.1
+- **Touch**: nella Home il carosello si ferma sul gioco dove stacchi il dito e lo sceglie. Il primo tocco su un'icona la sceglie, il secondo la apre. Il pulsante arancione si può toccare e si cambia gioco anche trascinando sotto la fila. Nelle Impostazioni le sezioni a sinistra si aprono col dito.
 
 #### 0.6.0
 - **Nuova Home a carosello**: schede per gruppo in alto, icone grandi al centro, sotto nome, dettagli e pulsante. I giochi da scaricare sono nella stessa fila.
@@ -379,7 +382,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.6.0.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.6.1.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -390,7 +393,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.6.0.apk
+adb install -r -f MG4Games-0.6.1.apk
 ```
 
 ### MG4 Store
@@ -435,6 +438,9 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.6.1
+- **Touch**: on the Home screen the carousel stops on the game where you lift your finger and selects it. The first tap on an icon selects it, the second opens it. The orange button can be tapped, and you can switch game by swiping below the row too. In Settings, the sections on the left open with a tap.
 
 #### 0.6.0
 - **New carousel home**: group tabs at the top, big icons in the middle, name, details and button below. Games to download sit in the same row.

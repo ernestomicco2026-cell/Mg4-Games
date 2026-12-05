@@ -11,7 +11,9 @@ import android.os.Handler
 import android.os.Looper
 import android.text.TextUtils
 import android.view.Gravity
+import android.view.GestureDetector
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -172,7 +174,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
     private fun renderGames() {
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val hs = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; clipChildren = false; clipToPadding = false; isFocusable = false }
+        val hs = Strip().apply { isHorizontalScrollBarEnabled = false; clipChildren = false; clipToPadding = false; isFocusable = false }
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; setPadding(dp(110), 0, dp(900), 0) }
         val list = visible()
         if (focusedId == null || list.none { it.id == focusedId }) focusedId = focusedByTab[tab]?.takeIf { id -> list.any { it.id == id } } ?: list.firstOrNull()?.id
@@ -190,11 +192,22 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         info.addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         infoAction = Ui.text(this, "", 21f, 0xFFFFFFFF.toInt(), true).apply {
             background = Ui.round(theme.warm, dp(28).toFloat()); setPadding(dp(30), dp(14), dp(30), dp(14))
+            // col dito: tocco sul pulsante = A sul gioco selezionato
+            setOnClickListener { visible().firstOrNull { it.id == focusedId }?.let { open(it) } }
         }
         info.addView(infoAction, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(40) })
         col.addView(info, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         if (offline) col.addView(Ui.text(this, getString(R.string.arcade_offline), 15f, theme.sub).apply { setPadding(dp(110), dp(10), 0, 0) })
         content.addView(col)
+        // trascinare il dito anche sotto la fila (nome e descrizione) passa al gioco vicino
+        val swipe = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent) = true
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+                if (Math.abs(vx) < Math.abs(vy)) return false
+                step(if (vx < 0) 1 else -1); return true
+            }
+        })
+        info.setOnTouchListener { _, e -> swipe.onTouchEvent(e) }
         list.firstOrNull { it.id == focusedId }?.let { showInfo(it) }
         // porta subito in vista l'icona ricordata
         ui.post { focusedId?.let { id -> strip?.scrollTo(slotX(id), 0) } }
@@ -220,20 +233,59 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         img.alpha = if (sel) 1f else 0.72f
         box.isFocusable = true; box.isClickable = true
         box.setOnFocusChangeListener { _, f ->
-            if (f) grow(c, true, true)
-            else ui.post { // uscendo dalla fila (verso le schede) l'icona scelta resta grande, senza bordo
+            if (f) { select(it, true); return@setOnFocusChangeListener }
+            ui.post { // uscendo dalla fila (verso le schede) l'icona scelta resta grande, senza bordo
                 val stays = focusedId == it.id && cards.values.none { o -> o.box.isFocused }
                 grow(c, stays, false)
             }
-            if (f) {
-                focusedId = it.id; focusedByTab[tab] = it.id
-                showInfo(it)
-                strip?.smoothScrollTo(slotX(it.id), 0)
-            }
         }
-        box.setOnClickListener { _ -> open(it) }
+        // col dito: il primo tocco sceglie l'icona, il secondo la apre (col pad A apre subito)
+        box.setOnClickListener { _ -> if (box.isInTouchMode && focusedId != it.id) select(it, false) else open(it) }
         box.setOnLongClickListener { _ -> askRemove(it); true }
         return box
+    }
+
+    /** Rende [it] il gioco scelto: icona grande, dettagli sotto, fila che lo porta a sinistra. */
+    private fun select(it: ArcadeItem, fromFocus: Boolean, scroll: Boolean = true) {
+        val old = focusedId
+        focusedId = it.id; focusedByTab[tab] = it.id
+        if (old != null && old != it.id) cards[old]?.let { o -> if (!o.box.isFocused) grow(o, false, false) }
+        cards[it.id]?.let { c -> grow(c, true, fromFocus) }
+        showInfo(it)
+        if (scroll) strip?.smoothScrollTo(slotX(it.id), 0)
+    }
+
+    /** Gioco precedente/successivo (trascinando il dito sotto la fila). */
+    private fun step(d: Int) {
+        val list = visible()
+        val i = list.indexOfFirst { it.id == focusedId }
+        val n = (i + d).coerceIn(0, list.size - 1)
+        if (n != i && n >= 0) list.getOrNull(n)?.let { select(it, false) }
+    }
+
+    /** Fila che, quando il dito si stacca e lo scorrimento si ferma, si aggancia al gioco più vicino e lo sceglie. */
+    private inner class Strip : HorizontalScrollView(this@HomeActivity) {
+        private var touching = false
+        private var lastX = -1
+        private val settle = object : Runnable {
+            override fun run() {
+                if (touching) return
+                if (scrollX != lastX) { lastX = scrollX; postDelayed(this, 80); return }
+                val list = visible()
+                if (list.isEmpty()) return
+                val slot = small + dp(30)
+                val i = ((scrollX + slot / 2) / slot).coerceIn(0, list.size - 1)
+                val it = list[i]
+                if (it.id != focusedId) select(it, false) else if (scrollX != slotX(it.id)) smoothScrollTo(slotX(it.id), 0)
+            }
+        }
+        override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> { touching = true; removeCallbacks(settle) }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { touching = false; lastX = -1; postDelayed(settle, 80) }
+            }
+            return super.dispatchTouchEvent(ev)
+        }
     }
 
     /** Posizione di scorrimento che mette l'icona a sinistra, calcolata sulle misure finali (non durante l'animazione). */
