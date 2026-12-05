@@ -34,7 +34,7 @@
     <string name="info_btn_send">Enviar registos agora</string>
     <string name="info_btn_send_sub">Para um relatório</string>
     <string name="info_btn_bt">Ligar comando Bluetooth</string>
-    <string name="info_btn_bt_sub">Comando no modo Switch (S)</string>
+    <string name="info_btn_bt_sub">Compatíveis com Switch, Xbox e PS4 · até 2 comandos</string>
     <string name="info_btn_wheel">Comandos no volante</string>
     <string name="info_btn_wheel_sub">Usar o joystick do volante</string>
     <string name="info_btn_keytest">Testar volante</string>
@@ -241,4 +241,26 @@
     <string name="set_uninstall">Desinstalar MG4 Games</string>
     <string name="set_uninstall_sub">Remove a app com os jogos descarregados e os jogos guardados</string>
     <string name="set_uninstall_btn">Desinstalar</string>
+    <string name="dp_full">já há %1$d comandos Bluetooth ligados: desliga um para ligar outro</string>
+    <string name="dp_not_pad">este dispositivo não é um comando: o MG4 Games só liga comandos</string>
+    <string name="dp_unsupported">%1$s está ligado, mas este comando não é suportado: se tiver modo Switch, usa esse</string>
+    <string name="bt_fmt">formato %1$s reconhecido</string>
+    <string name="bt_fmt_wait">carrega num botão para testar</string>
+    <string name="dev_remembered">memorizado: volta a ligar-se sozinho</string>
+    <string name="pl_title">Jogadores</string>
+    <string name="pl_set_sub">Quem é o jogador 1 e quem é o 2</string>
+    <string name="pl_help">Carrega em A no comando de quem quer jogar: o primeiro passa a jogador 1, o segundo a jogador 2.  X troca · Y repõe · Start liga um comando Bluetooth · B voltar</string>
+    <string name="pl_player">Jogador %1$d</string>
+    <string name="pl_free">livre: carrega em A num comando</string>
+    <string name="pl_missing">comando desligado: liga-o ou carrega em A noutro comando</string>
+    <string name="pl_others">Outros comandos ligados: %1$s</string>
+    <string name="pl_none">Nenhum comando ligado. Liga um comando USB, ou um comando Bluetooth com o botão abaixo.</string>
+    <string name="pl_swap">Trocar</string>
+    <string name="pl_clear">Repor</string>
+    <string name="pl_bt">Ligar um comando Bluetooth</string>
+    <string name="pl_back">Voltar</string>
+    <string name="gp_paused">Pausa</string>
+    <string name="gp_pad_lost">O comando do jogador %1$d desligou-se.</string>
+    <string name="gp_resume_hint">Volta a ligá-lo e o jogo continua sozinho, ou carrega em A noutro comando.</string>
+    <string name="two_players">2 jogadores</string>
 </resources>

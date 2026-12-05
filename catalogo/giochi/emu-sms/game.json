@@ -33,5 +33,6 @@
     "tr": "Emülatörler bölümü için emülatör: kendi .sms ve .gg ROM'larını oyna",
     "pt": "Emulador para a secção Emuladores: joga as tuas ROM .sms e .gg"
   },
-  "gruppo": "strumenti"
+  "gruppo": "strumenti",
+  "due_giocatori": true
 }

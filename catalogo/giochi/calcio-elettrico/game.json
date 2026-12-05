@@ -1,0 +1,38 @@
+{
+  "id": "calcio-elettrico",
+  "nome": "Calcio elettrico",
+  "versione": "1.0.0",
+  "descrizione": "Auto elettriche e una palla gigante: 1 contro 1 o 2 contro 2, in due o contro il computer",
+  "giocatori": "1-2",
+  "input": [
+    "pad"
+  ],
+  "colore": "#FF7A3D",
+  "ordine": 5,
+  "autore": "MG4 Games · three.js (three.js authors, MIT)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/Mg4-Games",
+  "rete": false,
+  "nomi": {
+    "it": "Calcio elettrico",
+    "en": "Electric football",
+    "es": "Fútbol eléctrico",
+    "de": "Elektro-Fußball",
+    "fr": "Foot électrique",
+    "pl": "Elektryczna piłka",
+    "tr": "Elektrikli futbol",
+    "pt": "Futebol elétrico"
+  },
+  "descrizioni": {
+    "it": "Auto elettriche e una palla gigante: 1 contro 1 o 2 contro 2, in due o contro il computer",
+    "en": "Electric cars and a giant ball: 1 vs 1 or 2 vs 2, with a friend or against the computer",
+    "es": "Coches eléctricos y un balón gigante: 1 contra 1 o 2 contra 2, a dos o contra el ordenador",
+    "de": "Elektroautos und ein Riesenball: 1 gegen 1 oder 2 gegen 2, zu zweit oder gegen den Computer",
+    "fr": "Voitures électriques et ballon géant : 1 contre 1 ou 2 contre 2, à deux ou contre l'ordinateur",
+    "pl": "Elektryczne auta i wielka piłka: 1 na 1 albo 2 na 2, we dwóch lub z komputerem",
+    "tr": "Elektrikli arabalar ve dev bir top: 1'e 1 ya da 2'ye 2, iki kişi veya bilgisayara karşı",
+    "pt": "Carros elétricos e uma bola gigante: 1 contra 1 ou 2 contra 2, a dois ou contra o computador"
+  },
+  "gruppo": "3d",
+  "due_giocatori": true
+}

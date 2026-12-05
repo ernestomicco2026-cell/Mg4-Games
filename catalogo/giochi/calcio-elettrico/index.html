@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Calcio elettrico</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Roboto", "Segoe UI", sans-serif; color: #fff; }
+  canvas { display: block; }
+  #top { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 4px 20px; border-radius: 14px; background: rgba(0,0,0,.55); display: flex; justify-content: center; align-items: center; gap: 22px; font-size: 34px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.6); pointer-events: none; }
+  #top .clock { font-size: 26px; background: rgba(0,0,0,.45); border-radius: 10px; padding: 4px 14px; }
+  .bst { position: absolute; bottom: 16px; width: 190px; pointer-events: none; font-size: 18px; font-weight: 800; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+  .bst div { height: 14px; border: 2px solid rgba(255,255,255,.85); border-radius: 5px; margin-top: 4px; }
+  .bst i { display: block; height: 100%; }
+  #msg { position: absolute; left: 0; right: 0; top: 16%; text-align: center; font-size: 70px; font-weight: 900; text-shadow: 0 4px 0 rgba(0,0,0,.6); pointer-events: none; }
+  #msg small { display: block; font-size: 26px; font-weight: 700; margin-top: 10px; color: #e6f2ff; }
+  #menu { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 70px; background: linear-gradient(100deg, rgba(6,16,10,.93) 40%, rgba(6,16,10,.2)); }
+  #menu h1 { font-size: 58px; margin: 0 0 6px; font-weight: 900; }
+  #menu h1 span { color: #ff7a3d; }
+  #menu .sub { color: #a9c0b0; font-size: 20px; margin-bottom: 26px; }
+  .row { display: flex; width: 700px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 16px 22px; font-size: 26px; margin-bottom: 12px; border: 3px solid transparent; }
+  .row.sel { border-color: #ff7a3d; }
+  .row .v { margin-left: auto; color: #ff7a3d; font-weight: 800; }
+  .hint { color: #a9c0b0; font-size: 18px; margin-top: 10px; max-width: 800px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="bars"></div>
+<div id="msg"></div>
+<div id="menu"></div>
+<script src="../../lib/mg4pad.js"></script>
+<script src="mg4lang.js"></script>
+<script type="module" src="calcio.js"></script>
+</body>
+</html>

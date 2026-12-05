@@ -1,7 +1,7 @@
 {
   "id": "scacchi",
   "nome": "Scacchi",
-  "versione": "1.1.0",
+  "versione": "1.1.1",
   "descrizione": "Contro il computer o in due · col tocco",
   "giocatori": "1-2",
   "input": [

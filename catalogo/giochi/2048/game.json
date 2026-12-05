@@ -1,0 +1,37 @@
+{
+  "id": "2048",
+  "nome": "2048",
+  "versione": "1.0.0",
+  "descrizione": "Unisci le tessere uguali fino ad arrivare a 2048",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#EDC22E",
+  "ordine": 8,
+  "autore": "Gabriele Cirulli",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/gabrielecirulli/2048",
+  "rete": false,
+  "nomi": {
+    "it": "2048",
+    "en": "2048",
+    "es": "2048",
+    "de": "2048",
+    "fr": "2048",
+    "pl": "2048",
+    "tr": "2048",
+    "pt": "2048"
+  },
+  "descrizioni": {
+    "it": "Unisci le tessere uguali fino ad arrivare a 2048",
+    "en": "Merge equal tiles until you reach 2048",
+    "es": "Une fichas iguales hasta llegar a 2048",
+    "de": "Verbinde gleiche Kacheln bis zur 2048",
+    "fr": "Fusionnez les tuiles identiques jusqu'à 2048",
+    "pl": "Łącz takie same kafelki, aż dojdziesz do 2048",
+    "tr": "Aynı kareleri birleştirerek 2048'e ulaş",
+    "pt": "Junta quadrados iguais até chegares a 2048"
+  },
+  "gruppo": "strategia"
+}

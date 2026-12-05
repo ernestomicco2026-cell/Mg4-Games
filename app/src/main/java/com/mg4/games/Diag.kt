@@ -31,15 +31,21 @@ object Diag {
         put("app.versione", AppInfo.versionName(ctx) + " (" + AppInfo.versionCode(ctx) + ")")
         put("webview", webViewVersion(ctx))
         put("dispositivo", "${Build.MANUFACTURER} ${Build.MODEL} · ${Build.DISPLAY}")
-        put("pad.collegati", PadManager.connectedPadNames().joinToString(", ").ifEmpty { "nessuno" })
+        put("pad.collegati", PadManager.allPads().joinToString(", ") { it.logName }.ifEmpty { "nessuno" })
         event("avvio app")
     }
 
     fun put(key: String, value: String) {
-        synchronized(lock) { values[key] = value.take(400) }
+        val v = value.take(400)
+        val changed = synchronized(lock) { (values.put(key, v) != v) }
+        // le verifiche e lo stato dei pad vanno anche nel logcat: le legge MG4 Collaudo (etichetta MG4Games)
+        if (changed && (key.startsWith("verifica.") || key.startsWith("pad."))) logcat("$key = $v")
     }
 
+    private fun logcat(t: String) = try { android.util.Log.i("MG4Games", t) } catch (e: Throwable) { 0 }
+
     fun event(text: String) {
+        if (text.startsWith("pad.bt:") || text.startsWith("pad.giocatori:") || text.startsWith("pad:")) logcat(text)
         synchronized(lock) {
             events.addLast(clock.format(Date()) + "  " + text.take(500))
             while (events.size > MAX_EVENTS) events.removeFirst()
@@ -89,10 +95,19 @@ object Diag {
         sb.append("\n===== MOTIVO DELL'ULTIMO RIAVVIO =====\n").append(bootReason())
         BtConfigProbe.dump().takeIf { it.isNotEmpty() }?.let { sb.append("\n===== CONFIGURAZIONE BLUETOOTH DELL'AUTO =====\n").append(it) }
         sb.append("\n===== FIX BLUETOOTH (modulo nell'app Bluetooth) =====\n").append(fixLogcat())
-        sb.append("\n===== BLUETOOTH DEL SISTEMA =====\n").append(if (BtLogCapture.isEmpty()) btLogcat() else BtLogCapture.dump())
+        sb.append("\n===== BLUETOOTH DEL SISTEMA =====\n").append(hideNames(if (BtLogCapture.isEmpty()) btLogcat() else BtLogCapture.dump()))
         sb.append("\n===== LOGCAT DELL'APP =====\n").append(logcat())
-        return sb.toString()
+        return hideAddresses(sb.toString())
     }
+
+    private val macRegex = Regex("(?i)\\b([0-9a-f]{2}:){4}([0-9a-f]{2}):([0-9a-f]{2})\\b")
+    private val nameRegex = Regex("(?i)\\b(remote ?name|device ?name|bd_?name|friendly ?name|name)(\\s*[:=]\\s*)(\"[^\"\\n]{0,60}\"|'[^'\\n]{0,60}'|[^,;\\]\\)\\n]{1,60})")
+
+    /** Indirizzi Bluetooth: nei log restano solo gli ultimi 4 caratteri (regola dei log, niente dati personali). */
+    fun hideAddresses(t: String): String = t.replace(macRegex) { "…" + it.groupValues[2].uppercase(Locale.US) + it.groupValues[3].uppercase(Locale.US) }
+
+    /** Nomi dei dispositivi nei messaggi del Bluetooth (telefoni vicini, pad): tolti. */
+    fun hideNames(t: String): String = t.replace(nameRegex) { it.groupValues[1] + it.groupValues[2] + "…" }
 
     /** Dopo un invio riuscito il crash è stato consegnato: non va ripetuto. */
     fun crashDelivered(ctx: Context) {

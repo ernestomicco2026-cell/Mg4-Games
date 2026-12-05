@@ -34,7 +34,7 @@
     <string name="info_btn_send">Kayıtları şimdi gönder</string>
     <string name="info_btn_send_sub">Bir bildirim için</string>
     <string name="info_btn_bt">Bluetooth oyun kolu bağla</string>
-    <string name="info_btn_bt_sub">Switch modunda oyun kolu (S)</string>
+    <string name="info_btn_bt_sub">Switch, Xbox ve PS4 uyumlu · en fazla 2 oyun kolu</string>
     <string name="info_btn_wheel">Direksiyon tuşları</string>
     <string name="info_btn_wheel_sub">Direksiyon joystick\'ini kullan</string>
     <string name="info_btn_keytest">Direksiyon testi</string>
@@ -241,4 +241,26 @@
     <string name="set_uninstall">MG4 Games\'i kaldır</string>
     <string name="set_uninstall_sub">Uygulamayı indirilen oyunlar ve kayıtlarla birlikte kaldırır</string>
     <string name="set_uninstall_btn">Kaldır</string>
+    <string name="dp_full">zaten %1$d Bluetooth oyun kolu bağlı: başka birini bağlamak için birinin bağlantısını kesin</string>
+    <string name="dp_not_pad">bu cihaz bir oyun kolu değil: MG4 Games yalnızca oyun kollarını bağlar</string>
+    <string name="dp_unsupported">%1$s bağlı, ancak bu oyun kolu desteklenmiyor: Switch modu varsa onu kullanın</string>
+    <string name="bt_fmt">%1$s biçimi tanındı</string>
+    <string name="bt_fmt_wait">denemek için bir tuşa basın</string>
+    <string name="dev_remembered">hatırlandı: kendiliğinden yeniden bağlanır</string>
+    <string name="pl_title">Oyuncular</string>
+    <string name="pl_set_sub">Kim 1. oyuncu, kim 2. oyuncu</string>
+    <string name="pl_help">Oynamak isteyenin oyun kolunda A\'ya basın: ilki 1. oyuncu, ikincisi 2. oyuncu olur.  X değiştir · Y sıfırla · Start Bluetooth oyun kolu bağla · B geri</string>
+    <string name="pl_player">%1$d. oyuncu</string>
+    <string name="pl_free">boş: bir oyun kolunda A\'ya basın</string>
+    <string name="pl_missing">oyun kolu bağlı değil: açın veya başka bir oyun kolunda A\'ya basın</string>
+    <string name="pl_others">Diğer bağlı oyun kolları: %1$s</string>
+    <string name="pl_none">Bağlı oyun kolu yok. Bir USB oyun kolu takın veya aşağıdaki düğmeyle bir Bluetooth oyun kolu bağlayın.</string>
+    <string name="pl_swap">Değiştir</string>
+    <string name="pl_clear">Sıfırla</string>
+    <string name="pl_bt">Bluetooth oyun kolu bağla</string>
+    <string name="pl_back">Geri</string>
+    <string name="gp_paused">Duraklatıldı</string>
+    <string name="gp_pad_lost">%1$d. oyuncunun oyun kolunun bağlantısı kesildi.</string>
+    <string name="gp_resume_hint">Yeniden bağlayın, oyun kendiliğinden devam eder; ya da başka bir oyun kolunda A\'ya basın.</string>
+    <string name="two_players">2 oyuncu</string>
 </resources>

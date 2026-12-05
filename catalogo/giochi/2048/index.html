@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>2048</title>
+<link href="style/main.css" rel="stylesheet" type="text/css">
+<link href="mg4-2048.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+  <div class="mg4-wrap">
+    <div class="mg4-side">
+      <div class="heading">
+        <h1 class="title">2048</h1>
+        <div class="scores-container">
+          <div class="score-container">0</div>
+          <div class="best-container">0</div>
+        </div>
+      </div>
+      <p class="game-intro" id="t-intro"></p>
+      <a class="restart-button" id="t-new"></a>
+      <p class="game-explanation" id="t-how"></p>
+      <p class="mg4-keys" id="t-keys"></p>
+      <p class="mg4-credits" id="t-credits"></p>
+    </div>
+    <div class="container">
+      <div class="game-container">
+        <div class="game-message">
+          <p></p>
+          <div class="lower">
+            <a class="keep-playing-button" id="t-keep"></a>
+            <a class="retry-button" id="t-retry"></a>
+          </div>
+        </div>
+        <div class="grid-container">
+          <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+          <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+          <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+          <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        </div>
+        <div class="tile-container"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../../lib/mg4pad.js"></script>
+  <script src="mg4lang.js"></script>
+  <script src="testi.js"></script>
+  <script src="js/bind_polyfill.js"></script>
+  <script src="js/classlist_polyfill.js"></script>
+  <script src="js/animframe_polyfill.js"></script>
+  <script src="js/keyboard_input_manager.js"></script>
+  <script src="js/html_actuator.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/tile.js"></script>
+  <script src="js/local_storage_manager.js"></script>
+  <script src="js/game_manager.js"></script>
+  <script src="mg4-2048.js"></script>
+</body>
+</html>

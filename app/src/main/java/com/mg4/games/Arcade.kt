@@ -23,6 +23,7 @@ data class ArcadeItem(
     val entry: CatalogEntry?,
     val author: String,
     val license: String,
+    val twoPlayers: Boolean = false,
 )
 
 object Arcade {
@@ -53,9 +54,9 @@ object Arcade {
             val e = byId[g.id]
             val inst = Installer.installedVersion(ctx, g.id)
             out[g.id] = ArcadeItem(g.id, g.name, g.description, g.players, e?.group ?: g.group, e?.order ?: g.order, true, !g.downloaded,
-                g.downloaded && e != null && inst != null && inst != e.version, e, g.author, g.license)
+                g.downloaded && e != null && inst != null && inst != e.version, e, g.author, g.license, g.twoPlayers || e?.twoPlayers == true)
         }
-        for (e in catalog) if (e.id !in out && !e.id.startsWith("emu-")) out[e.id] = ArcadeItem(e.id, e.name, e.description, e.players, e.group, e.order, false, false, false, e, e.author, e.license)
+        for (e in catalog) if (e.id !in out && !e.id.startsWith("emu-")) out[e.id] = ArcadeItem(e.id, e.name, e.description, e.players, e.group, e.order, false, false, false, e, e.author, e.license, e.twoPlayers)
         return out.values.sortedWith(compareBy({ it.order }, { it.name.lowercase() }))
     }
 

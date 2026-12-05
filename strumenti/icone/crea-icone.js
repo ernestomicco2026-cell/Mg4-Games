@@ -6,7 +6,9 @@ const fs = require('fs'), path = require('path');
   const root = path.resolve(__dirname, '..', '..');
   const b = await chromium.launch(), page = await b.newPage();
   await page.goto('file://' + path.join(__dirname, 'icone.html'));
-  const ids = await page.evaluate(() => window.ICONE);
+  // node crea-icone.js [cartella_anteprime] [id,id,...]: con l'elenco rifà solo quelle icone
+  const only = (process.argv[3] || '').split(',').filter(Boolean);
+  const ids = (await page.evaluate(() => window.ICONE)).filter(i => !only.length || only.includes(i));
   for (const id of ids) {
     const data = await page.evaluate(i => window.disegna(i), id);
     const png = Buffer.from(data.split(',')[1], 'base64');

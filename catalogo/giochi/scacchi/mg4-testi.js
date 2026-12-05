@@ -1854,6 +1854,69 @@ window.MG4_TESTI = {
 "+# altın",
 "+# moedas"
 ],
+"Chest!": [
+"Forziere!",
+"¡Cofre!",
+"Truhe!",
+"Coffre !",
+"Skrzynia!",
+"Sandık!",
+"Baú!"
+],
+"+# upgrade": [
+"+# potenziamento",
+"+# mejora",
+"+# Verbesserung",
+"+# amélioration",
+"+# ulepszenie",
+"+# geliştirme",
+"+# melhoria"
+],
+"+# upgrades": [
+"+# potenziamenti",
+"+# mejoras",
+"+# Verbesserungen",
+"+# améliorations",
+"+# ulepszenia",
+"+# geliştirme",
+"+# melhorias"
+],
+"MAX BUILD": [
+"TUTTO AL MASSIMO",
+"TODO AL MÁXIMO",
+"ALLES MAXIMIERT",
+"TOUT AU MAXIMUM",
+"WSZYSTKO NA MAKSA",
+"HER ŞEY MAKSİMUM",
+"TUDO NO MÁXIMO"
+],
+"HERO UNLOCKED": [
+"EROE SBLOCCATO",
+"HÉROE DESBLOQUEADO",
+"HELD FREIGESCHALTET",
+"HÉROS DÉBLOQUÉ",
+"BOHATER ODBLOKOWANY",
+"KAHRAMAN AÇILDI",
+"HERÓI DESBLOQUEADO"
+],
+"🤖 AI TEST MODE": [
+"🤖 MODALITÀ PROVA AI",
+"🤖 MODO PRUEBA IA",
+"🤖 KI-TESTMODUS",
+"🤖 MODE TEST IA",
+"🤖 TRYB TESTU AI",
+"🤖 YZ TEST MODU",
+"🤖 MODO TESTE IA"
+],
+"A LittleJS prototype.": [
+"Un prototipo LittleJS.",
+"Un prototipo de LittleJS.",
+"Ein LittleJS-Prototyp.",
+"Un prototype LittleJS.",
+"Prototyp LittleJS.",
+"Bir LittleJS prototipi.",
+"Um protótipo LittleJS."
+],
 "Lobs a 🔥 fireball at the nearest enemy.": [
 "Lancia una 🔥 palla di fuoco al nemico più vicino.",
 "Lanza una 🔥 bola de fuego al enemigo más cercano.",

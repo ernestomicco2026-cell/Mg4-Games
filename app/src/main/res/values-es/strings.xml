@@ -34,7 +34,7 @@
     <string name="info_btn_send">Enviar registros ahora</string>
     <string name="info_btn_send_sub">Para un aviso</string>
     <string name="info_btn_bt">Conectar mando Bluetooth</string>
-    <string name="info_btn_bt_sub">Mando en modo Switch (S)</string>
+    <string name="info_btn_bt_sub">Compatibles con Switch, Xbox y PS4 · hasta 2 mandos</string>
     <string name="info_btn_wheel">Mandos del volante</string>
     <string name="info_btn_wheel_sub">Usa el joystick del volante</string>
     <string name="info_btn_keytest">Probar volante</string>
@@ -241,4 +241,26 @@
     <string name="set_uninstall">Desinstalar MG4 Games</string>
     <string name="set_uninstall_sub">Quita la app con los juegos descargados y las partidas</string>
     <string name="set_uninstall_btn">Desinstalar</string>
+    <string name="dp_full">ya hay %1$d mandos Bluetooth conectados: desconecta uno para conectar otro</string>
+    <string name="dp_not_pad">este dispositivo no es un mando: MG4 Games solo conecta mandos</string>
+    <string name="dp_unsupported">%1$s está conectado, pero este mando no es compatible: si tiene modo Switch, úsalo</string>
+    <string name="bt_fmt">formato %1$s reconocido</string>
+    <string name="bt_fmt_wait">pulsa un botón para probar</string>
+    <string name="dev_remembered">recordado: se reconecta solo</string>
+    <string name="pl_title">Jugadores</string>
+    <string name="pl_set_sub">Quién es el jugador 1 y quién el 2</string>
+    <string name="pl_help">Pulsa A en el mando de quien quiera jugar: el primero será el jugador 1, el segundo el jugador 2.  X intercambia · Y reinicia · Start conecta un mando Bluetooth · B atrás</string>
+    <string name="pl_player">Jugador %1$d</string>
+    <string name="pl_free">libre: pulsa A en un mando</string>
+    <string name="pl_missing">mando desconectado: enciéndelo o pulsa A en otro mando</string>
+    <string name="pl_others">Otros mandos conectados: %1$s</string>
+    <string name="pl_none">Ningún mando conectado. Conecta un mando USB, o uno Bluetooth con el botón de abajo.</string>
+    <string name="pl_swap">Intercambiar</string>
+    <string name="pl_clear">Reiniciar</string>
+    <string name="pl_bt">Conectar un mando Bluetooth</string>
+    <string name="pl_back">Atrás</string>
+    <string name="gp_paused">Pausa</string>
+    <string name="gp_pad_lost">El mando del jugador %1$d se ha desconectado.</string>
+    <string name="gp_resume_hint">Vuelve a conectarlo y el juego seguirá solo, o pulsa A en otro mando.</string>
+    <string name="two_players">2 jugadores</string>
 </resources>

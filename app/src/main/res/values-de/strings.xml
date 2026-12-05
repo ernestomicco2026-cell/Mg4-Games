@@ -34,7 +34,7 @@
     <string name="info_btn_send">Logs jetzt senden</string>
     <string name="info_btn_send_sub">Für eine Fehlermeldung</string>
     <string name="info_btn_bt">Bluetooth-Controller verbinden</string>
-    <string name="info_btn_bt_sub">Controller im Switch-Modus (S)</string>
+    <string name="info_btn_bt_sub">Switch-, Xbox- und PS4-kompatibel · bis zu 2 Controller</string>
     <string name="info_btn_wheel">Lenkradtasten</string>
     <string name="info_btn_wheel_sub">Joystick am Lenkrad nutzen</string>
     <string name="info_btn_keytest">Lenkrad testen</string>
@@ -241,4 +241,26 @@
     <string name="set_uninstall">MG4 Games deinstallieren</string>
     <string name="set_uninstall_sub">Entfernt die App mit geladenen Spielen und Spielständen</string>
     <string name="set_uninstall_btn">Deinstallieren</string>
+    <string name="dp_full">es sind bereits %1$d Bluetooth-Controller verbunden: trenne einen, um einen anderen zu verbinden</string>
+    <string name="dp_not_pad">dieses Gerät ist kein Controller: MG4 Games verbindet nur Controller</string>
+    <string name="dp_unsupported">%1$s ist verbunden, aber dieser Controller wird nicht unterstützt: Hat er einen Switch-Modus, nutze diesen</string>
+    <string name="bt_fmt">%1$s-Format erkannt</string>
+    <string name="bt_fmt_wait">drücke eine Taste zum Testen</string>
+    <string name="dev_remembered">gespeichert: verbindet sich selbst</string>
+    <string name="pl_title">Spieler</string>
+    <string name="pl_set_sub">Wer Spieler 1 und wer Spieler 2 ist</string>
+    <string name="pl_help">Drücke A auf dem Controller, wer spielen will: der erste wird Spieler 1, der zweite Spieler 2.  X tauschen · Y zurücksetzen · Start Bluetooth-Controller verbinden · B zurück</string>
+    <string name="pl_player">Spieler %1$d</string>
+    <string name="pl_free">frei: drücke A auf einem Controller</string>
+    <string name="pl_missing">Controller getrennt: einschalten oder A auf einem anderen drücken</string>
+    <string name="pl_others">Weitere verbundene Controller: %1$s</string>
+    <string name="pl_none">Kein Controller verbunden. Schließe einen USB-Controller an oder verbinde einen Bluetooth-Controller mit der Taste unten.</string>
+    <string name="pl_swap">Tauschen</string>
+    <string name="pl_clear">Zurücksetzen</string>
+    <string name="pl_bt">Bluetooth-Controller verbinden</string>
+    <string name="pl_back">Zurück</string>
+    <string name="gp_paused">Pause</string>
+    <string name="gp_pad_lost">Der Controller von Spieler %1$d wurde getrennt.</string>
+    <string name="gp_resume_hint">Verbinde ihn wieder und das Spiel geht von selbst weiter, oder drücke A auf einem anderen Controller.</string>
+    <string name="two_players">2 Spieler</string>
 </resources>

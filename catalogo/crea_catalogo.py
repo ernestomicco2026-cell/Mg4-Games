@@ -121,6 +121,7 @@ def main():
             "nomi": testi(info, "nomi", gid),
             "descrizioni": testi(info, "descrizioni", gid),
             "rete": bool(info.get("rete", False)),
+            "due_giocatori": bool(info.get("due_giocatori", False)),
             "gruppo": info.get("gruppo", "arcade"),
             "ordine": int(info.get("ordine", 99)),
             "zip": rel_zip,

@@ -82,7 +82,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     private fun refreshCatalog() {
         Thread({
             val fresh = try { Arcade.refreshCatalog(this) } catch (e: Exception) { Diag.error("catalogo", Net.friendly(e)); null }
-            ui.post { offline = fresh == null; if (fresh != null) catalog = fresh; reloadItems() }
+            ui.post { offline = fresh == null; if (fresh != null) { catalog = fresh; checkNewGames(fresh) }; reloadItems() }
             val got = Arcade.fetchCovers(this, fresh ?: catalog)
             if (got.isNotEmpty()) ui.post { render() }
         }, "catalogo").start()
@@ -132,7 +132,8 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
             val t = Ui.text(this, label, 19f, theme.text, true).apply { setPadding(dp(22), dp(10), dp(22), dp(10)) }
             t.isFocusable = true; t.isClickable = true
             t.setOnFocusChangeListener { v, f -> paintTab(v, f, tab == k); if (f && tab != k) { tab = k; render() } }
-            t.setOnClickListener { firstCard()?.requestFocus() }
+            // al tocco la scheda non prende il focus: si cambia sezione col clic (col pad si entra nei giochi)
+            t.setOnClickListener { if (t.isInTouchMode) { if (tab != k) { tab = k; render() } } else firstCard()?.requestFocus() }
             tabsRow.addView(t, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
             tabViews[k] = t
         }
@@ -305,9 +306,19 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         }
     }
 
+    /** Verifica nel log: i giochi nuovi della 0.7.0 sono nel catalogo scaricato? */
+    private fun checkNewGames(list: List<CatalogEntry>) {
+        val want = listOf("2048", "hextris", "radius-raid", "scia-luminosa", "calcio-elettrico")
+        val have = list.map { it.id }.toSet()
+        val missing = want.filter { it !in have }
+        Diag.put("verifica.giochi.nuovi", if (missing.isEmpty()) "✓ ${want.size}/${want.size} nel catalogo" else "✗ mancano nel catalogo: ${missing.joinToString()}")
+        Diag.put("verifica.giochi.due", "✓ con l'etichetta 2 giocatori: " + list.filter { it.twoPlayers }.joinToString { it.id }.ifEmpty { "nessuno (catalogo vecchio)" })
+    }
+
     private fun showInfo(it: ArcadeItem) {
         infoTitle?.text = it.name
         val meta = mutableListOf(groupName(it.group), getString(R.string.arcade_players, it.players))
+        if (it.twoPlayers) meta.add(getString(R.string.two_players))
         if (it.author.isNotEmpty()) meta.add(it.author)
         infoMeta?.text = meta.joinToString("  ·  ")
         infoDesc?.text = it.description
@@ -384,7 +395,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
                 Emulators.State.DOWNLOAD -> getString(R.string.emu_download)
                 Emulators.State.SOON -> getString(R.string.emu_soon)
             }
-            box.addView(Ui.text(this, sub, 16f, theme.sub).apply { gravity = Gravity.CENTER })
+            box.addView(Ui.text(this, if (sys.twoPlayers) sub + "  ·  " + getString(R.string.two_players) else sub, 16f, theme.sub).apply { gravity = Gravity.CENTER })
             Ui.focusable(box, box, theme, dp(30).toFloat(), theme.panel)
             box.setOnClickListener { openEmu(sys, state) }
             if (emuFirst == null) emuFirst = box
@@ -448,7 +459,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
     private fun updatePadStatus() {
         val names = PadManager.connectedPadNames()
-        Diag.put("pad.collegati", names.joinToString(", ").ifEmpty { "nessuno" })
+        Players.padsChanged()
         padStatus.text = if (names.isEmpty()) getString(R.string.pad_none) else "🎮  " + names.joinToString(", ")
     }
 

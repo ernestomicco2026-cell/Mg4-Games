@@ -8,12 +8,13 @@ import android.content.Context
  * Le ROM le mette sempre l'utente.
  */
 object Emulators {
-    data class Sys(val id: String, val name: String, val icon: String, val exts: Set<String>, val packageId: String?)
+    /** [twoPlayers]: l'emulatore usa il secondo pad come giocatore 2 (schermata Giocatori). */
+    data class Sys(val id: String, val name: String, val icon: String, val exts: Set<String>, val packageId: String?, val twoPlayers: Boolean = false)
 
     val SYSTEMS = listOf(
-        Sys("nes", "NES", "nes", setOf("nes"), null),
+        Sys("nes", "NES", "nes", setOf("nes"), null, twoPlayers = true),
         Sys("gb", "Game Boy / Color", "gb", setOf("gb", "gbc"), null),
-        Sys("sms", "Master System / Game Gear", "sms", setOf("sms", "gg"), "emu-sms"),
+        Sys("sms", "Master System / Game Gear", "sms", setOf("sms", "gg"), "emu-sms", twoPlayers = true),
         Sys("md", "Mega Drive", "md", setOf("md", "gen", "smd"), "emu-md"),
     )
 

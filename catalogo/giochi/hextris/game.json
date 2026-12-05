@@ -1,0 +1,37 @@
+{
+  "id": "hextris",
+  "nome": "Hextris",
+  "versione": "1.0.0",
+  "descrizione": "Gira l'esagono e unisci i blocchi dello stesso colore prima che escano",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#E74C3C",
+  "ordine": 9,
+  "autore": "Logan Engstrom, Garrett Finucane (Hextris)",
+  "licenza": "GPL-3.0",
+  "sorgente": "https://github.com/Hextris/hextris",
+  "rete": false,
+  "nomi": {
+    "it": "Hextris",
+    "en": "Hextris",
+    "es": "Hextris",
+    "de": "Hextris",
+    "fr": "Hextris",
+    "pl": "Hextris",
+    "tr": "Hextris",
+    "pt": "Hextris"
+  },
+  "descrizioni": {
+    "it": "Gira l'esagono e unisci i blocchi dello stesso colore prima che escano",
+    "en": "Rotate the hexagon and match same-colour blocks before they spill out",
+    "es": "Gira el hexágono y une los bloques del mismo color antes de que se salgan",
+    "de": "Dreh das Sechseck und verbinde gleichfarbige Blöcke, bevor sie überlaufen",
+    "fr": "Faites tourner l'hexagone et assemblez les blocs de même couleur avant qu'ils débordent",
+    "pl": "Obracaj sześciokąt i łącz klocki tego samego koloru, zanim wypadną",
+    "tr": "Altıgeni döndür ve taşmadan önce aynı renkteki blokları birleştir",
+    "pt": "Roda o hexágono e junta os blocos da mesma cor antes que saiam"
+  },
+  "gruppo": "arcade"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "radius-raid",
+  "nome": "Radius Raid",
+  "versione": "1.0.0",
+  "descrizione": "Sparatutto spaziale con due levette: muovi con la sinistra, mira e spara con la destra",
+  "giocatori": "1",
+  "input": [
+    "pad"
+  ],
+  "colore": "#3DF2FF",
+  "ordine": 10,
+  "autore": "Jack Rugile (Radius Raid)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/jackrugile/radius-raid-js13k",
+  "rete": false,
+  "nomi": {
+    "it": "Radius Raid",
+    "en": "Radius Raid",
+    "es": "Radius Raid",
+    "de": "Radius Raid",
+    "fr": "Radius Raid",
+    "pl": "Radius Raid",
+    "tr": "Radius Raid",
+    "pt": "Radius Raid"
+  },
+  "descrizioni": {
+    "it": "Sparatutto spaziale con due levette: muovi con la sinistra, mira e spara con la destra",
+    "en": "Twin-stick space shooter: move with the left stick, aim and fire with the right",
+    "es": "Matamarcianos con dos palancas: mueve con la izquierda, apunta y dispara con la derecha",
+    "de": "Weltraum-Shooter mit zwei Sticks: links bewegen, rechts zielen und schießen",
+    "fr": "Shoot spatial à deux sticks : bougez avec le gauche, visez et tirez avec le droit",
+    "pl": "Kosmiczna strzelanka na dwie gałki: lewą się ruszasz, prawą celujesz i strzelasz",
+    "tr": "İki çubuklu uzay nişancı oyunu: sol çubukla hareket et, sağla nişan al ve ateş et",
+    "pt": "Jogo de tiros espacial com duas alavancas: move-te com a esquerda, aponta e dispara com a direita"
+  },
+  "gruppo": "arcade"
+}

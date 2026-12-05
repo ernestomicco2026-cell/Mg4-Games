@@ -24,6 +24,8 @@ data class CatalogEntry(
     val group: String = "arcade",
     val order: Int = 99,
     val cover: String = "",
+    /** Gioco adattato a due pad (etichetta "2 giocatori" nella scheda). */
+    val twoPlayers: Boolean = false,
 )
 
 /** Scarica, verifica e installa i giochi del catalogo nello spazio interno dell'app. */
@@ -59,6 +61,7 @@ object Installer {
                     g.optString("sorgente"), g.optString("colore"), zip, sha, size,
                     g.optString("gruppo", "arcade"), g.optInt("ordine", 99),
                     g.optString("copertina").takeIf { it == "games/$id/cover.png" } ?: "",
+                    g.optBoolean("due_giocatori", false),
                 )
             )
         }

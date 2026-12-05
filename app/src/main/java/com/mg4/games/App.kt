@@ -7,10 +7,12 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         Txt.init(this)
+        Players.init(this)
         Diag.init(this)
         LogUploader.start(this)
         PadTestFlag.afterBoot(this)
         HidSafety.run(this)
+        HidSafety.watch(this)
         DirectPad.start(this)
         // tutto schermo in ogni schermata; i comandi al volante vanno alla schermata di MG4 Games in primo piano, e a nessun'altra
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {

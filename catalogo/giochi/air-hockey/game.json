@@ -33,5 +33,6 @@
     "tr": "Hava masasında 1'e 1, bilgisayara karşı veya iki kişi",
     "pt": "Duelo 1 contra 1 na mesa de ar, contra o computador ou a dois"
   },
-  "gruppo": "arcade"
+  "gruppo": "arcade",
+  "due_giocatori": true
 }

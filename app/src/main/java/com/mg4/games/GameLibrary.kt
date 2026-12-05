@@ -18,6 +18,7 @@ data class GameInfo(
     val order: Int,
     val downloaded: Boolean,
     val group: String = "arcade",
+    val twoPlayers: Boolean = false,
 )
 
 object GameLibrary {
@@ -69,6 +70,7 @@ object GameLibrary {
             order = j.optInt("ordine", 100),
             downloaded = downloaded,
             group = j.optString("gruppo", "arcade"),
+            twoPlayers = j.optBoolean("due_giocatori", false),
         )
     }
 }

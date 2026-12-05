@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Scia luminosa</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Roboto", "Segoe UI", sans-serif; color: #fff; }
+  canvas { display: block; }
+  #hud { position: absolute; inset: 0; pointer-events: none; }
+  .vp { position: absolute; }
+  .vp .who { position: absolute; left: 16px; top: 12px; font-size: 26px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+  .vp .bst { position: absolute; left: 16px; bottom: 16px; width: 170px; height: 14px; border: 2px solid rgba(255,255,255,.8); border-radius: 5px; }
+  .vp .bst i { display: block; height: 100%; }
+  .vp .bst b { position: absolute; left: 0; top: -24px; font-size: 16px; font-weight: 700; }
+  #score { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgba(0,0,0,.55); border-radius: 12px; padding: 4px 16px; text-align: center; font-size: 30px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
+  #score span { margin: 0 14px; }
+  #msg { position: absolute; left: 0; right: 0; top: 36%; text-align: center; font-size: 64px; font-weight: 900; text-shadow: 0 4px 0 rgba(0,0,0,.6); }
+  #msg small { display: block; font-size: 26px; font-weight: 700; margin-top: 10px; color: #cfe3ff; }
+  #menu { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 70px; background: linear-gradient(100deg, rgba(4,6,16,.93) 40%, rgba(4,6,16,.2)); }
+  #menu h1 { font-size: 58px; margin: 0 0 6px; font-weight: 900; }
+  #menu h1 span { color: #3df2ff; }
+  #menu .sub { color: #9fb0c0; font-size: 20px; margin-bottom: 26px; }
+  .row { display: flex; width: 660px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 16px 22px; font-size: 26px; margin-bottom: 12px; border: 3px solid transparent; }
+  .row.sel { border-color: #3df2ff; }
+  .row .v { margin-left: auto; color: #3df2ff; font-weight: 800; }
+  .hint { color: #9fb0c0; font-size: 18px; margin-top: 10px; max-width: 760px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<div id="score"></div>
+<div id="msg"></div>
+<div id="menu"></div>
+<script src="../../lib/mg4pad.js"></script>
+<script src="mg4lang.js"></script>
+<script type="module" src="scia.js"></script>
+</body>
+</html>

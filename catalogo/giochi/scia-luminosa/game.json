@@ -1,0 +1,38 @@
+{
+  "id": "scia-luminosa",
+  "nome": "Scia luminosa",
+  "versione": "1.0.0",
+  "descrizione": "Moto di luce in 3D: chi tocca una scia è fuori. Contro il computer o in due a schermo diviso",
+  "giocatori": "1-2",
+  "input": [
+    "pad"
+  ],
+  "colore": "#3DF2FF",
+  "ordine": 4,
+  "autore": "MG4 Games · three.js (three.js authors, MIT)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/ernestomicco2026-cell/Mg4-Games",
+  "rete": false,
+  "nomi": {
+    "it": "Scia luminosa",
+    "en": "Light trail",
+    "es": "Estela de luz",
+    "de": "Lichtspur",
+    "fr": "Traînée lumineuse",
+    "pl": "Świetlny ślad",
+    "tr": "Işık izi",
+    "pt": "Rasto de luz"
+  },
+  "descrizioni": {
+    "it": "Moto di luce in 3D: chi tocca una scia è fuori. Contro il computer o in due a schermo diviso",
+    "en": "3D light cycles: touch a trail and you're out. Against the computer or two players on split screen",
+    "es": "Motos de luz en 3D: quien toca una estela queda fuera. Contra el ordenador o a dos en pantalla dividida",
+    "de": "Lichtmotorräder in 3D: Wer eine Spur berührt, ist raus. Gegen den Computer oder zu zweit mit geteiltem Bildschirm",
+    "fr": "Motos de lumière en 3D : qui touche une traînée est éliminé. Contre l'ordinateur ou à deux en écran partagé",
+    "pl": "Świetlne motocykle w 3D: kto dotknie śladu, odpada. Z komputerem albo we dwóch na podzielonym ekranie",
+    "tr": "3B ışık motorları: ize dokunan elenir. Bilgisayara karşı ya da bölünmüş ekranda iki kişi",
+    "pt": "Motas de luz em 3D: quem toca num rasto está fora. Contra o computador ou a dois em ecrã dividido"
+  },
+  "gruppo": "3d",
+  "due_giocatori": true
+}

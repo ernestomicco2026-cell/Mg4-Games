@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.6.1.apk"><img alt="Scarica / Download 0.6.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.6.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.7.0.apk"><img alt="Scarica / Download 0.7.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -54,6 +54,18 @@
 <td width="50%" valign="top"><img src="screenshots/avventura-ai.png" alt="Avventura illustrata" width="100%"><br>
 <sub>Avventura illustrata (testo e disegni dell'AI) · <i>Illustrated adventure</i></sub></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/scia-luminosa.png" alt="Scia luminosa" width="100%"><br>
+<sub>Scia luminosa in due a schermo diviso · <i>Light trail, two players</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/calcio-elettrico.png" alt="Calcio elettrico" width="100%"><br>
+<sub>Calcio elettrico · <i>Electric football</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/giocatori.png" alt="Schermata Giocatori" width="100%"><br>
+<sub>Giocatori: chi è il giocatore 1 e chi il 2 · <i>Players screen</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/hextris-tedesco.png" alt="Hextris in tedesco" width="100%"><br>
+<sub>Hextris con l'auto in tedesco · <i>Hextris with the car set to German</i></sub></td>
+</tr>
 </table>
 
 ---
@@ -92,6 +104,11 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
 | Gioco | Giocatori | Comandi | Autore | Licenza |
 |---|---|---|---|---|
 | **Kart elettrico** (3D) | 1–4 | pad | MG4 Games · [three.js](https://threejs.org) | MIT |
+| **Scia luminosa** (3D) | 1–2 | pad | MG4 Games · three.js | MIT |
+| **Calcio elettrico** (3D) | 1–2 | pad | MG4 Games · three.js | MIT |
+| **Radius Raid** | 1 | pad | [Jack Rugile](https://github.com/jackrugile/radius-raid-js13k) | MIT |
+| **Hextris** | 1 | pad | [Logan Engstrom, Garrett Finucane](https://github.com/Hextris/hextris) | GPL-3.0 (sorgenti nel pacchetto) |
+| **2048** | 1 | pad | [Gabriele Cirulli](https://github.com/gabrielecirulli/2048) | MIT |
 | **Arena laser** (3D) | 1–2 | pad | MG4 Games · three.js | MIT |
 | **Quiz AI** (serve internet) | 1–4 | pad | MG4 Games · domande di Workers AI | MIT |
 | **Avventura illustrata** (serve internet) | 1–4 | pad | MG4 Games · testi e disegni di Workers AI | MIT |
@@ -120,6 +137,22 @@ Comandi: A = A (tasto 1 sul Master System), B o X = B (tasto 2), Select e Start 
 Emulatori: [JSNES](https://github.com/bfirsh/jsnes) di Ben Firshman (Apache-2.0), [GameBoy-Online](https://github.com/taisel/GameBoy-Online) di Grant Galitz (MIT),
 [jsSMS](https://github.com/gmarty/jsSMS) di Guillaume Marty (GPL-3, scaricabile a parte).
 
+### Pad provati e due giocatori
+
+| Pad | Collegamento | Modalità da usare | Stato |
+|---|---|---|---|
+| Pad USB (tutti quelli provati) | cavo USB | — | funzionano |
+| Pad generico (compatibile Switch/Xbox) | Bluetooth, dall'app | **Switch** | funziona |
+| Compatibile "Xbox Wireless Controller" | Bluetooth, dall'app | Xbox | si collega e legge i tasti; ricollegamento automatico da provare (0.7.0) |
+| Compatibile PS4 ("Wireless Controller") | Bluetooth, dall'app | PS4 | formato aggiunto nella 0.7.0, da provare |
+
+I pad Bluetooth si collegano da **Impostazioni → Pad e comandi → Collega pad Bluetooth** (servono il firmware SWI68 R69 e il fix Bluetooth).
+L'app si ricorda i pad già collegati e li ricollega da sola quando li accendi con MG4 Games aperta. Se un pad manda un formato che l'app
+non conosce, lo dice: se il pad ha la modalità Switch, usa quella. Si possono usare **due pad insieme** (USB+USB, USB+Bluetooth,
+Bluetooth+Bluetooth): in **Impostazioni → Pad e comandi → Giocatori** premi A sul pad di chi è il giocatore 1, poi su quello del giocatore 2.
+Se durante un gioco un pad si stacca, il gioco va in pausa finché non torna. Giochi con l'etichetta **2 giocatori**: Air hockey,
+Kart elettrico, Arena laser, Scia luminosa, Calcio elettrico, NES e Master System.
+
 ### Comandi al volante
 
 Il **joystick destro** del volante può fare da pad: direzioni, **OK** = A, **stella sinistra** = B,
@@ -140,7 +173,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.6.1.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.7.0.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -151,7 +184,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.6.1.apk
+adb install -r -f MG4Games-0.7.0.apk
 ```
 
 ### MG4 Store
@@ -196,6 +229,15 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.7.0
+- **Pad Bluetooth**: se il primo collegamento non riesce l'app riprova da sola; si ricorda i pad già collegati e li ricollega quando li accendi con MG4 Games aperta. Legge i formati Switch, Xbox e PS4; se il formato non è conosciuto lo dice. Si collegano solo i pad, mai telefoni o altri dispositivi. In "Collega pad Bluetooth" c'è il disegno del pad che si illumina con i tasti.
+- **Due pad insieme** e nuova schermata **Giocatori** (giocatore 1 arancione, giocatore 2 verde). Se un pad si stacca durante un gioco, il gioco va in pausa e lo dice. Etichetta **2 giocatori** nella scheda dei giochi adatti.
+- **Sicurezza**: se il profilo pad di sistema si riaccende o un pad si collega "da Android", l'app lo stacca subito e lo scrive nel log.
+- **Giochi nuovi** nel catalogo: Scia luminosa e Calcio elettrico (nostri, anche in due), Radius Raid (Jack Rugile, MIT), Hextris (Logan Engstrom e Garrett Finucane, GPL-3.0), 2048 (Gabriele Cirulli, MIT). Da Hextris sono stati tolti pubblicità, statistiche e invii in rete.
+- **Lingue**: tutti i giochi hanno i testi in 8 lingue; i giochi LittleJS hanno le scritte che mancavano e scrivono nel log quelle ancora senza traduzione. Controllo automatico in `strumenti/controlla-testi.py`.
+- **Log**: niente più nomi dei pad né indirizzi Bluetooth completi, solo tipo e ultimi 4 caratteri. Verifiche automatiche (pad, giocatori, lingua, giochi nuovi, profilo pad) nel log e per MG4 Collaudo.
+- **Touch**: le schede in alto nella Home ora cambiano anche al tocco.
 
 #### 0.6.1
 - **Touch**: nella Home il carosello si ferma sul gioco dove stacchi il dito e lo sceglie. Il primo tocco su un'icona la sceglie, il secondo la apre. Il pulsante arancione si può toccare e si cambia gioco anche trascinando sotto la fila. Nelle Impostazioni le sezioni a sinistra si aprono col dito.
@@ -334,6 +376,11 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
 | Game | Players | Controls | Author | Licence |
 |---|---|---|---|---|
 | **Electric kart** (3D) | 1–4 | pad | MG4 Games · [three.js](https://threejs.org) | MIT |
+| **Light trail** (3D) | 1–2 | pad | MG4 Games · three.js | MIT |
+| **Electric football** (3D) | 1–2 | pad | MG4 Games · three.js | MIT |
+| **Radius Raid** | 1 | pad | [Jack Rugile](https://github.com/jackrugile/radius-raid-js13k) | MIT |
+| **Hextris** | 1 | pad | [Logan Engstrom, Garrett Finucane](https://github.com/Hextris/hextris) | GPL-3.0 (sources in the package) |
+| **2048** | 1 | pad | [Gabriele Cirulli](https://github.com/gabrielecirulli/2048) | MIT |
 | **Laser arena** (3D) | 1–2 | pad | MG4 Games · three.js | MIT |
 | **AI Quiz** (internet needed) | 1–4 | pad | MG4 Games · questions by Workers AI | MIT |
 | **Illustrated adventure** (internet needed) | 1–4 | pad | MG4 Games · text and pictures by Workers AI | MIT |
@@ -362,6 +409,21 @@ Controls: A = A (button 1 on Master System), B or X = B (button 2), Select and S
 Emulators: [JSNES](https://github.com/bfirsh/jsnes) by Ben Firshman (Apache-2.0), [GameBoy-Online](https://github.com/taisel/GameBoy-Online) by Grant Galitz (MIT),
 [jsSMS](https://github.com/gmarty/jsSMS) by Guillaume Marty (GPL-3, separate download).
 
+### Tested pads and two players
+
+| Pad | Connection | Mode to use | Status |
+|---|---|---|---|
+| USB pads (all tested so far) | USB cable | — | working |
+| Generic pad (Switch/Xbox compatible) | Bluetooth, from the app | **Switch** | working |
+| "Xbox Wireless Controller" compatible | Bluetooth, from the app | Xbox | connects and reads the buttons; automatic reconnection to be tested (0.7.0) |
+| PS4 compatible ("Wireless Controller") | Bluetooth, from the app | PS4 | format added in 0.7.0, to be tested |
+
+Bluetooth pads are connected from **Settings → Pads and controls → Connect Bluetooth pad** (SWI68 R69 firmware and the Bluetooth fix are needed).
+The app remembers the pads already connected and reconnects them by itself when you switch them on with MG4 Games open. If a pad sends a format
+the app doesn't know, it says so: if the pad has a Switch mode, use that. **Two pads together** work (USB+USB, USB+Bluetooth, Bluetooth+Bluetooth):
+in **Settings → Pads and controls → Players** press A on player 1's pad, then on player 2's. If a pad disconnects during a game, the game pauses
+until it's back. Games with the **2 players** label: Air hockey, Electric kart, Laser arena, Light trail, Electric football, NES and Master System.
+
 ### Steering wheel controls
 
 The **right joystick** on the steering wheel can act as a pad: directions, **OK** = A, **left star** = B,
@@ -382,7 +444,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.6.1.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.7.0.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -393,7 +455,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.6.1.apk
+adb install -r -f MG4Games-0.7.0.apk
 ```
 
 ### MG4 Store
@@ -438,6 +500,15 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.7.0
+- **Bluetooth pads**: if the first connection fails the app retries by itself; it remembers the pads already connected and reconnects them when you switch them on with MG4 Games open. It reads Switch, Xbox and PS4 formats and says so when a format is unknown. Only pads are connected, never phones or other devices. "Connect Bluetooth pad" shows a pad drawing that lights up with the buttons.
+- **Two pads together** and a new **Players** screen (player 1 orange, player 2 green). If a pad disconnects during a game, the game pauses and says so. **2 players** label on the games that support it.
+- **Safety**: if the system pad profile comes back on or a pad connects "through Android", the app disconnects it at once and logs it.
+- **New games** in the catalogue: Light trail and Electric football (ours, two players too), Radius Raid (Jack Rugile, MIT), Hextris (Logan Engstrom and Garrett Finucane, GPL-3.0), 2048 (Gabriele Cirulli, MIT). Ads, analytics and network calls were removed from Hextris.
+- **Languages**: every game has its texts in 8 languages; the LittleJS games got their missing texts and log any text still untranslated. Automatic check in `strumenti/controlla-testi.py`.
+- **Logs**: no more pad names or full Bluetooth addresses, only type and last 4 characters. Automatic checks (pads, players, language, new games, pad profile) in the log and for MG4 Collaudo.
+- **Touch**: the tabs at the top of Home now switch on touch too.
 
 #### 0.6.1
 - **Touch**: on the Home screen the carousel stops on the game where you lift your finger and selects it. The first tap on an icon selects it, the second opens it. The orange button can be tapped, and you can switch game by swiping below the row too. In Settings, the sections on the left open with a tap.

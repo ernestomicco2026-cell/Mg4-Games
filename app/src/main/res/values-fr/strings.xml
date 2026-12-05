@@ -34,7 +34,7 @@
     <string name="info_btn_send">Envoyer les journaux</string>
     <string name="info_btn_send_sub">Pour un signalement</string>
     <string name="info_btn_bt">Connecter une manette Bluetooth</string>
-    <string name="info_btn_bt_sub">Manette en mode Switch (S)</string>
+    <string name="info_btn_bt_sub">Compatibles Switch, Xbox et PS4 · jusqu\'à 2 manettes</string>
     <string name="info_btn_wheel">Commandes au volant</string>
     <string name="info_btn_wheel_sub">Utiliser le joystick du volant</string>
     <string name="info_btn_keytest">Tester le volant</string>
@@ -241,4 +241,26 @@
     <string name="set_uninstall">Désinstaller MG4 Games</string>
     <string name="set_uninstall_sub">Supprime l\'app avec les jeux téléchargés et les sauvegardes</string>
     <string name="set_uninstall_btn">Désinstaller</string>
+    <string name="dp_full">%1$d manettes Bluetooth sont déjà connectées : déconnectez-en une pour en connecter une autre</string>
+    <string name="dp_not_pad">cet appareil n\'est pas une manette : MG4 Games ne connecte que des manettes</string>
+    <string name="dp_unsupported">%1$s est connectée, mais cette manette n\'est pas prise en charge : si elle a un mode Switch, utilisez-le</string>
+    <string name="bt_fmt">format %1$s reconnu</string>
+    <string name="bt_fmt_wait">appuyez sur une touche pour tester</string>
+    <string name="dev_remembered">mémorisée : se reconnecte toute seule</string>
+    <string name="pl_title">Joueurs</string>
+    <string name="pl_set_sub">Qui est le joueur 1 et qui est le joueur 2</string>
+    <string name="pl_help">Appuyez sur A sur la manette de qui veut jouer : la première devient joueur 1, la deuxième joueur 2.  X échanger · Y réinitialiser · Start connecter une manette Bluetooth · B retour</string>
+    <string name="pl_player">Joueur %1$d</string>
+    <string name="pl_free">libre : appuyez sur A sur une manette</string>
+    <string name="pl_missing">manette déconnectée : allumez-la ou appuyez sur A sur une autre manette</string>
+    <string name="pl_others">Autres manettes connectées : %1$s</string>
+    <string name="pl_none">Aucune manette connectée. Branchez une manette USB, ou connectez une manette Bluetooth avec le bouton ci-dessous.</string>
+    <string name="pl_swap">Échanger</string>
+    <string name="pl_clear">Réinitialiser</string>
+    <string name="pl_bt">Connecter une manette Bluetooth</string>
+    <string name="pl_back">Retour</string>
+    <string name="gp_paused">Pause</string>
+    <string name="gp_pad_lost">La manette du joueur %1$d s\'est déconnectée.</string>
+    <string name="gp_resume_hint">Reconnectez-la et le jeu reprend tout seul, ou appuyez sur A sur une autre manette.</string>
+    <string name="two_players">2 joueurs</string>
 </resources>

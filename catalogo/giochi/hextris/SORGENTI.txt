@@ -1,0 +1,10 @@
+Hextris - Logan Engstrom, Garrett Finucane e collaboratori - GPL-3.0 (testo completo in LICENSE-hextris.txt)
+Sorgente originale: https://github.com/Hextris/hextris (commit 3f4847dc8fd7dab3d1c87e6324b9159d92fbd396)
+
+Questo pacchetto contiene il codice sorgente completo, non minificato, nella forma in cui gira (cartella js/).
+Modifiche fatte per MG4 Games (tutte segnate nel codice con "MG4 Games"):
+  - tolti pubblicità, statistiche di Google, invio del punteggio a un server esterno, link ai negozi e ai social, cookie;
+  - testi nella lingua dell'auto (testi.js, 8 lingue) e comandi col pad (mg4-hextris.js);
+  - in auto si usano sempre le impostazioni "senza tocco"; salvataggio con pagehide invece di unload.
+Librerie incluse: jQuery 1.9.1 (MIT), Keypress 1.0.8 di David Mauro (Apache-2.0), JSONfn di Vadim Kiryukhin (MIT).
+Caratteri: quelli di sistema (tolti i file Exo 2 per non portarsi dietro licenze di caratteri).

@@ -34,7 +34,7 @@
     <string name="info_btn_send">Invia log ora</string>
     <string name="info_btn_send_sub">Per una segnalazione</string>
     <string name="info_btn_bt">Collega pad Bluetooth</string>
-    <string name="info_btn_bt_sub">Pad in modalità Switch (S)</string>
+    <string name="info_btn_bt_sub">Switch, Xbox e PS4 compatibili · fino a 2 pad</string>
     <string name="info_btn_wheel">Comandi al volante</string>
     <string name="info_btn_wheel_sub">Usa il joystick del volante</string>
     <string name="info_btn_keytest">Prova volante</string>
@@ -241,4 +241,26 @@
     <string name="set_uninstall">Disinstalla MG4 Games</string>
     <string name="set_uninstall_sub">Toglie l\'app con i giochi scaricati e i salvataggi</string>
     <string name="set_uninstall_btn">Disinstalla</string>
+    <string name="dp_full">ci sono già %1$d pad Bluetooth collegati: staccane uno per collegarne un altro</string>
+    <string name="dp_not_pad">questo dispositivo non è un pad: MG4 Games collega solo i pad</string>
+    <string name="dp_unsupported">%1$s è collegato, ma questo pad non è supportato: se il pad ha la modalità Switch, usa quella</string>
+    <string name="bt_fmt">formato %1$s riconosciuto</string>
+    <string name="bt_fmt_wait">premi un tasto per la prova</string>
+    <string name="dev_remembered">ricordato: si ricollega da solo</string>
+    <string name="pl_title">Giocatori</string>
+    <string name="pl_set_sub">Chi è il giocatore 1 e chi il 2</string>
+    <string name="pl_help">Premi A sul pad di chi vuole giocare: il primo diventa giocatore 1, il secondo giocatore 2.  X scambia · Y azzera · Start collega un pad Bluetooth · B indietro</string>
+    <string name="pl_player">Giocatore %1$d</string>
+    <string name="pl_free">libero: premi A su un pad</string>
+    <string name="pl_missing">pad scollegato: accendilo o premi A su un altro pad</string>
+    <string name="pl_others">Altri pad collegati: %1$s</string>
+    <string name="pl_none">Nessun pad collegato. Collega un pad USB, oppure un pad Bluetooth col pulsante qui sotto.</string>
+    <string name="pl_swap">Scambia</string>
+    <string name="pl_clear">Azzera</string>
+    <string name="pl_bt">Collega un pad Bluetooth</string>
+    <string name="pl_back">Indietro</string>
+    <string name="gp_paused">Pausa</string>
+    <string name="gp_pad_lost">Il pad del giocatore %1$d si è scollegato.</string>
+    <string name="gp_resume_hint">Ricollegalo e il gioco riparte da solo, oppure premi A su un altro pad.</string>
+    <string name="two_players">2 giocatori</string>
 </resources>

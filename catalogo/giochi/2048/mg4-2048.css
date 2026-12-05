@@ -1,0 +1,16 @@
+/* 2048 per MG4 Games: impaginazione per lo schermo 1920x720 (gioco a destra, punteggi e aiuto a sinistra). */
+html, body { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; height: 100%; overflow: hidden; }
+body { margin: 0; }
+.mg4-wrap { display: flex; align-items: center; justify-content: center; height: 720px; gap: 90px; }
+.mg4-side { width: 620px; }
+.mg4-side .heading { margin-bottom: 18px; }
+.mg4-side .title { font-size: 96px; }
+.mg4-side .game-intro { float: none; line-height: 1.4; font-size: 26px; margin: 10px 0 22px; }
+.mg4-side .restart-button { float: none; display: inline-block; font-size: 22px; height: 54px; line-height: 54px; padding: 0 28px; }
+.mg4-side .game-explanation { font-size: 22px; line-height: 1.45; margin: 28px 0 8px; }
+.mg4-keys { font-size: 20px; color: #8f7a66; margin: 6px 0; }
+.mg4-credits { font-size: 16px; color: #a89b8c; margin-top: 26px; }
+.container { width: 500px; margin: 0; zoom: 1.3; }
+.game-container { margin-top: 0; }
+.game-message a { font-size: 18px; }
+.score-container, .best-container { min-width: 96px; padding: 15px 18px; }

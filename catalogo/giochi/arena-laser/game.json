@@ -33,5 +33,6 @@
     "tr": "Botlara karşı birinci şahıs 3B lazer oyunu, bölünmüş ekranda iki kişilik de. Güncel bir WebView gerekir",
     "pt": "Laser tag 3D na primeira pessoa contra bots, também a dois em ecrã dividido. Precisa de uma WebView atualizada"
   },
-  "gruppo": "3d"
+  "gruppo": "3d",
+  "due_giocatori": true
 }

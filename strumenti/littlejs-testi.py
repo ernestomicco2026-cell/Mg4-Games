@@ -360,6 +360,14 @@ T = {
 "🔱  (no weapons)": ["🔱  (nessuna arma)", "🔱  (sin armas)", "🔱  (keine Waffen)", "🔱  (aucune arme)", "🔱  (brak broni)", "🔱  (silah yok)", "🔱  (sem armas)"],
 "+15 HP   +3💰": ["+15 PV   +3💰", "+15 PS   +3💰", "+15 LP   +3💰", "+15 PV   +3💰", "+15 PŻ   +3💰", "+15 CP   +3💰", "+15 PV   +3💰"],
 "+# coins": ["+# monete", "+# monedas", "+# Münzen", "+# pièces", "+# monet", "+# altın", "+# moedas"],
+# ------------------------------------------------------------------ 0.7.0: scritte trovate da strumenti/controlla-testi.py
+"Chest!": ["Forziere!", "¡Cofre!", "Truhe!", "Coffre !", "Skrzynia!", "Sandık!", "Baú!"],
+"+# upgrade": ["+# potenziamento", "+# mejora", "+# Verbesserung", "+# amélioration", "+# ulepszenie", "+# geliştirme", "+# melhoria"],
+"+# upgrades": ["+# potenziamenti", "+# mejoras", "+# Verbesserungen", "+# améliorations", "+# ulepszenia", "+# geliştirme", "+# melhorias"],
+"MAX BUILD": ["TUTTO AL MASSIMO", "TODO AL MÁXIMO", "ALLES MAXIMIERT", "TOUT AU MAXIMUM", "WSZYSTKO NA MAKSA", "HER ŞEY MAKSİMUM", "TUDO NO MÁXIMO"],
+"HERO UNLOCKED": ["EROE SBLOCCATO", "HÉROE DESBLOQUEADO", "HELD FREIGESCHALTET", "HÉROS DÉBLOQUÉ", "BOHATER ODBLOKOWANY", "KAHRAMAN AÇILDI", "HERÓI DESBLOQUEADO"],
+"🤖 AI TEST MODE": ["🤖 MODALITÀ PROVA AI", "🤖 MODO PRUEBA IA", "🤖 KI-TESTMODUS", "🤖 MODE TEST IA", "🤖 TRYB TESTU AI", "🤖 YZ TEST MODU", "🤖 MODO TESTE IA"],
+"A LittleJS prototype.": ["Un prototipo LittleJS.", "Un prototipo de LittleJS.", "Ein LittleJS-Prototyp.", "Un prototype LittleJS.", "Prototyp LittleJS.", "Bir LittleJS prototipi.", "Um protótipo LittleJS."],
 }
 
 # armi, bonus, eroi, livelli, colori: compaiono dentro scritte composte

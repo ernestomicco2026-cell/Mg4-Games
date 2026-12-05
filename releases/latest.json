@@ -1,6 +1,6 @@
 {
-  "version": "0.6.1",
-  "apk": "releases/MG4Games-0.6.1.apk",
-  "size": 6120029,
-  "notes": "La home e le impostazioni ora rispondono anche al tocco: scorri il carosello col dito per cambiare gioco, tocca una copertina per sceglierla e toccala di nuovo per giocare."
+  "version": "0.7.0",
+  "apk": "releases/MG4Games-0.7.0.apk",
+  "size": 6195917,
+  "notes": "Pad Bluetooth che si ricollegano da soli (Switch, Xbox, PS4), due pad insieme con la nuova schermata Giocatori e pausa se un pad si stacca. Nuovi giochi: Scia luminosa, Calcio elettrico, Radius Raid, Hextris e 2048."
 }

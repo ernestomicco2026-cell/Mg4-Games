@@ -48,10 +48,21 @@ class BtPadActivity : Activity() {
 
     private var hidTries = 0
     private val padListener: () -> Unit = {
-        val n = DirectPad.name
-        if (n != null) status = getString(R.string.bt_connected_home, n)
-        else if (DirectPad.failed) status = DirectPad.status
+        val n = DirectPad.names()
+        if (DirectPad.failed) status = DirectPad.status
+        else if (n.isNotEmpty()) status = getString(R.string.bt_connected_home, n.joinToString(", "))
         build()
+    }
+
+    /** Disegni dei pad diretti collegati, per provare i tasti; aggiornati 30 volte al secondo. */
+    private val testViews = ArrayList<Pair<String, PadView>>()
+    private val testLoop = object : Runnable {
+        override fun run() {
+            if (isFinishing) return
+            val snaps = DirectPad.snapshots().associateBy { it.key }
+            for ((k, v) in testViews) { val s = snaps[k]; v.present = s != null; v.set(s?.keys, s?.axes) }
+            ui.postDelayed(this, 33)
+        }
     }
 
     private val ui = Handler(Looper.getMainLooper())
@@ -115,6 +126,7 @@ class BtPadActivity : Activity() {
         hid?.let { adapter?.closeProfileProxy(HID_HOST, it) }
         if (current === this) current = null
         DirectPad.removeListener(padListener)
+        ui.removeCallbacks(testLoop)
         Diag.event("bt pad: schermata chiusa")
         LogUploader.requestNow(force = true)
         super.onDestroy()
@@ -133,7 +145,7 @@ class BtPadActivity : Activity() {
                     hidState = "presente"
                     Diag.put("bt.hid", "profilo HID presente")
                     Diag.event("bt pad: profilo HID disponibile, collegati: " +
-                        proxy.connectedDevices.joinToString { d -> nameOf(d) }.ifEmpty { "nessuno" })
+                        proxy.connectedDevices.joinToString { d -> logName(d) }.ifEmpty { "nessuno" })
                     ui.post { build() }
                 }
                 override fun onServiceDisconnected(profile: Int) {
@@ -257,7 +269,7 @@ class BtPadActivity : Activity() {
         try {
             val r = d.javaClass.getMethod("removeBond").invoke(d)
             Diag.event("bt pad: dimenticato ${logName(d)} → $r")
-            DirectPad.forget()
+            DirectPad.forget(d.address)
             status = getString(R.string.bt_forgotten, nameOf(d))
         } catch (e: Exception) {
             Diag.error("bt pad", "removeBond: ${e.cause ?: e}")
@@ -346,7 +358,7 @@ class BtPadActivity : Activity() {
     private fun dp(v: Int) = Tiles.dp(this, v)
     private fun nameOf(d: BluetoothDevice) = names[d.address] ?: d.name ?: d.address
     /** Nome per i log: solo per i pad. Telefoni e altri dispositivi vicini non finiscono nei log (dati personali). */
-    private fun logName(d: BluetoothDevice) = if (looksLikePad(d)) nameOf(d) else "dispositivo non pad"
+    private fun logName(d: BluetoothDevice) = if (looksLikePad(d)) PadLog.tag(nameOf(d), d.address) else "dispositivo non pad"
     private fun classOf(d: BluetoothDevice): String = try {
         val c = d.bluetoothClass
         if (c == null) "?" else "0x" + Integer.toHexString(c.deviceClass)
@@ -411,6 +423,28 @@ class BtPadActivity : Activity() {
         chip(R.string.bt_restore) { confirmRestore() }
         chip(R.string.bt_reboot) { confirmReboot() }
         root.addView(sys, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })
+        // prova dei tasti dei pad diretti collegati (fino a 2), col colore del giocatore
+        testViews.clear()
+        ui.removeCallbacks(testLoop)
+        val snaps = DirectPad.snapshots()
+        if (snaps.isNotEmpty()) {
+            val tr = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
+            for (sn in snaps) {
+                val slot = Players.slotOf(sn.key)
+                val col = if (slot == 1) theme.battery else theme.warm
+                val pv = PadView(this, theme, col)
+                tr.addView(pv, LinearLayout.LayoutParams(dp(170), LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(10) })
+                val fmt = DirectPad.formatOf(sn.key.removePrefix("bt:"))
+                tr.addView(TextView(this).apply {
+                    text = sn.label + "\n" + (if (fmt == null || fmt == DirectPad.Fmt.NONE) getString(R.string.bt_fmt_wait) else getString(R.string.bt_fmt, fmt.label)) +
+                        (if (slot >= 0) "\n" + getString(R.string.pl_player, slot + 1) else "")
+                    setTextColor(theme.text); textSize = 16f
+                }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                testViews.add(sn.key to pv)
+            }
+            root.addView(tr, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })
+            ui.post(testLoop)
+        }
         // Fix Bluetooth per i pad (solo firmware R69): installa o toglie l'aggiornamento dell'app Bluetooth
         if (BtFix.state != BtFix.State.UNSUPPORTED) {
             val fx = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
@@ -480,7 +514,8 @@ class BtPadActivity : Activity() {
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         box.addView(TextView(this).apply {
             text = when {
-                connectedNow(d) -> getString(R.string.dev_connected)
+                DirectPad.isConnected(d.address) || connectedNow(d) -> getString(R.string.dev_connected)
+                d.address in DirectPad.remembered() && d.bondState == BluetoothDevice.BOND_BONDED -> getString(R.string.dev_remembered)
                 d.bondState == BluetoothDevice.BOND_BONDED -> getString(R.string.dev_paired)
                 d.bondState == BluetoothDevice.BOND_BONDING -> getString(R.string.dev_pairing)
                 else -> getString(R.string.dev_new)

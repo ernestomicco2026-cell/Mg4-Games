@@ -63,12 +63,25 @@
     return w !== s ? w : null;
   }
 
+  // scritte rimaste in inglese: nel log dell'app (le prime 8) e il conteggio, per completare il dizionario
+  var miss = 0, missSeen = {};
+  function missing(s) {
+    if (s.length < 3 || !/[A-Za-z]{3}/.test(s) || missSeen[s]) return;
+    missSeen[s] = true; miss++;
+    var h = window.MG4Host;
+    try {
+      if (h && h.value) h.value('testi.mancanti', String(miss));
+      if (h && h.log && miss <= 8) h.log('testo senza traduzione (' + L + '): ' + s.slice(0, 80));
+    } catch (e) {}
+  }
+
   function tr(s) {
     if (typeof s !== 'string' || !/[A-Za-z]/.test(s)) return s;
     var c = cache.get(s);
     if (c !== undefined) return c;
     var lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0], body = s.trim();
     var out = core(body);
+    if (out == null) missing(body);
     out = out == null ? s : lead + out + tail;
     if (cache.size > 5000) cache.clear();
     cache.set(s, out);

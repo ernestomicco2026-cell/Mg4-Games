@@ -30,6 +30,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         /** Percorso di una ROM scelta in Retro: apre l'emulatore invece di un gioco HTML5. */
         const val EXTRA_ROM = "rom"
         private const val HOST = "appassets.androidplatform.net"
+        private val LANGS = setOf("it", "en", "es", "de", "fr", "pl", "tr", "pt")
     }
 
     private lateinit var web: WebView
@@ -105,7 +106,10 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
                 request.url.host != HOST
         }
         web.addJavascriptInterface(Host(), "MG4Host")
-        setContentView(web)
+        val root = android.widget.FrameLayout(this)
+        root.addView(web)
+        root.addView(buildPauseOverlay())
+        setContentView(root)
         if (romFile != null) {
             web.loadUrl("https://$HOST/" + Emulators.page(emu ?: Emulators.SYSTEMS[0]) + "?rom=" + Uri.encode("/rom/corrente." + romFile.extension.lowercase()))
         } else {
@@ -155,7 +159,12 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             if (key != null && key.matches(Regex("[a-z0-9._-]{1,30}"))) Diag.put("gioco.$gameId.$key", (v ?: "").take(100))
         }
         /** Lingua dell'auto ("it", "en", ...), per i testi dei giochi. */
-        @JavascriptInterface fun lang(): String = java.util.Locale.getDefault().language
+        @JavascriptInterface fun lang(): String {
+            val l = java.util.Locale.getDefault().language
+            val shown = if (l in LANGS) l else "en"
+            Diag.put("verifica.lingua", "✓ $gameId chiede la lingua: $l (testi in $shown)")
+            return l
+        }
 
         /**
          * Giochi AI: il gioco chiede una cosa al Worker (percorso /ai/...), l'app la invia con l'ID dell'auto
@@ -256,6 +265,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     }
 
     override fun onPause() {
+        watching = false
+        ui.removeCallbacks(watch)
         callJs("window.mg4OnPause && mg4OnPause()")
         if (::web.isInitialized) web.onPause()
         super.onPause()
@@ -263,8 +274,106 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
 
     override fun onResume() {
         super.onResume()
-        if (::web.isInitialized) web.onResume()
+        if (::web.isInitialized && !padPaused) web.onResume()
         hideBars()
+        watching = true
+        ui.post(watch)
+    }
+
+    // --- Pad staccato durante il gioco: pausa finché non torna (o finché si preme A su un altro pad) ---
+
+    private val ui = android.os.Handler(android.os.Looper.getMainLooper())
+    private var watching = false
+    private var padPaused = false
+    /** Pad visti nel gioco: chiave → (da quando, numero del giocatore). */
+    private val padSeen = HashMap<String, Pair<Long, Int>>()
+    private var lostKey: String? = null
+    private var lostSlot = 0
+    private var aWasDown = true
+    private lateinit var pauseBox: View
+    private lateinit var pauseMsg: android.widget.TextView
+
+    private fun buildPauseOverlay(): View {
+        val t = Theme.of(this)
+        val box = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER
+            setBackgroundColor(0xCC000000.toInt())
+            visibility = View.GONE
+            isClickable = true
+        }
+        val card = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
+            background = Ui.round(t.panel, Ui.dp(this@GameActivity, 24).toFloat())
+            setPadding(Ui.dp(this@GameActivity, 40), Ui.dp(this@GameActivity, 28), Ui.dp(this@GameActivity, 40), Ui.dp(this@GameActivity, 28))
+        }
+        card.addView(Ui.text(this, getString(R.string.gp_paused), 34f, t.text, true))
+        pauseMsg = Ui.text(this, "", 22f, t.text).apply { gravity = android.view.Gravity.CENTER; setPadding(0, Ui.dp(this@GameActivity, 10), 0, Ui.dp(this@GameActivity, 6)) }
+        card.addView(pauseMsg)
+        card.addView(Ui.text(this, getString(R.string.gp_resume_hint), 18f, t.sub).apply { gravity = android.view.Gravity.CENTER })
+        card.addView(Ui.text(this, getString(R.string.game_continue), 22f, 0xFFFFFFFF.toInt(), true).apply {
+            background = Ui.round(t.warm, Ui.dp(this@GameActivity, 30).toFloat())
+            setPadding(Ui.dp(this@GameActivity, 34), Ui.dp(this@GameActivity, 12), Ui.dp(this@GameActivity, 34), Ui.dp(this@GameActivity, 12))
+            isClickable = true
+            setOnClickListener { resumeFromPad("tocco su Continua") }
+        }, android.widget.LinearLayout.LayoutParams(android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Ui.dp(this@GameActivity, 18) })
+        box.addView(card)
+        pauseBox = box
+        return box
+    }
+
+    private val watch = object : Runnable {
+        override fun run() {
+            if (!watching) return
+            checkPads()
+            ui.postDelayed(this, 300)
+        }
+    }
+
+    private fun checkPads() {
+        pads.refresh()
+        val now = android.os.SystemClock.uptimeMillis()
+        val list = pads.entries().filter { it.id != PadManager.WHEEL_ID }
+        val keys = list.map { it.key }.toSet()
+        if (padPaused) {
+            if (lostKey != null && lostKey in keys) { resumeFromPad("pad ricollegato"); return }
+            val a = list.any { it.b[0] > 0.5f }
+            if (a && !aWasDown) { resumeFromPad("A premuto su un altro pad"); return }
+            aWasDown = a
+            return
+        }
+        list.forEachIndexed { i, e -> padSeen[e.key] = Pair(padSeen[e.key]?.first ?: now, i) }
+        val lost = padSeen.entries.firstOrNull { it.key !in keys && now - it.value.first > 1_500 }
+        padSeen.keys.retainAll(keys + listOfNotNull(lost?.key))
+        if (lost != null) {
+            padSeen.remove(lost.key)
+            pauseForPad(lost.key, lost.value.second)
+        }
+    }
+
+    private fun pauseForPad(key: String, slot: Int) {
+        padPaused = true
+        lostKey = key
+        lostSlot = slot
+        aWasDown = true
+        pauseMsg.text = getString(R.string.gp_pad_lost, slot + 1)
+        pauseBox.visibility = View.VISIBLE
+        callJs("window.mg4OnPause && mg4OnPause()")
+        web.onPause()
+        Diag.event("pad.giocatori: pad del giocatore ${slot + 1} staccato nel gioco $gameId, pausa")
+        Players.padsChanged()
+    }
+
+    private fun resumeFromPad(why: String) {
+        if (!padPaused) return
+        padPaused = false
+        lostKey = null
+        pauseBox.visibility = View.GONE
+        web.onResume()
+        callJs("window.mg4OnResume && mg4OnResume()")
+        Diag.event("pad.giocatori: si riprende il gioco $gameId ($why)")
+        web.requestFocus()
     }
 
     override fun onDestroy() {

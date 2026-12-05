@@ -34,7 +34,7 @@
     <string name="info_btn_send">Send logs now</string>
     <string name="info_btn_send_sub">For a bug report</string>
     <string name="info_btn_bt">Connect Bluetooth pad</string>
-    <string name="info_btn_bt_sub">Pad in Switch mode (S)</string>
+    <string name="info_btn_bt_sub">Switch, Xbox and PS4 compatible · up to 2 pads</string>
     <string name="info_btn_wheel">Wheel controls</string>
     <string name="info_btn_wheel_sub">Use the wheel joystick</string>
     <string name="info_btn_keytest">Wheel test</string>
@@ -241,4 +241,26 @@
     <string name="set_uninstall">Uninstall MG4 Games</string>
     <string name="set_uninstall_sub">Removes the app with downloaded games and saves</string>
     <string name="set_uninstall_btn">Uninstall</string>
+    <string name="dp_full">%1$d Bluetooth pads are already connected: disconnect one to connect another</string>
+    <string name="dp_not_pad">this device is not a pad: MG4 Games only connects pads</string>
+    <string name="dp_unsupported">%1$s is connected, but this pad is not supported: if the pad has a Switch mode, use that</string>
+    <string name="bt_fmt">%1$s format recognised</string>
+    <string name="bt_fmt_wait">press a button to test</string>
+    <string name="dev_remembered">remembered: reconnects by itself</string>
+    <string name="pl_title">Players</string>
+    <string name="pl_set_sub">Who is player 1 and who is player 2</string>
+    <string name="pl_help">Press A on the pad of whoever wants to play: the first becomes player 1, the second player 2.  X swap · Y reset · Start connect a Bluetooth pad · B back</string>
+    <string name="pl_player">Player %1$d</string>
+    <string name="pl_free">free: press A on a pad</string>
+    <string name="pl_missing">pad disconnected: switch it on or press A on another pad</string>
+    <string name="pl_others">Other connected pads: %1$s</string>
+    <string name="pl_none">No pad connected. Plug in a USB pad, or connect a Bluetooth pad with the button below.</string>
+    <string name="pl_swap">Swap</string>
+    <string name="pl_clear">Reset</string>
+    <string name="pl_bt">Connect a Bluetooth pad</string>
+    <string name="pl_back">Back</string>
+    <string name="gp_paused">Paused</string>
+    <string name="gp_pad_lost">Player %1$d\'s pad has disconnected.</string>
+    <string name="gp_resume_hint">Reconnect it and the game resumes by itself, or press A on another pad.</string>
+    <string name="two_players">2 players</string>
 </resources>

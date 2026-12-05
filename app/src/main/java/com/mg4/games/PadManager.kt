@@ -16,7 +16,7 @@ import kotlin.math.abs
  */
 class PadManager {
 
-    private class Pad(val deviceId: Int, val name: String, val rightOnZ: Boolean) {
+    private class Pad(val deviceId: Int, val name: String, val rightOnZ: Boolean, val key: String) {
         val keys = FloatArray(17)      // tasti premuti come eventi tasto
         var hatX = 0f                  // croce come asse (molti pad generici)
         var hatY = 0f
@@ -77,36 +77,48 @@ class PadManager {
     fun wheel(button: Int, down: Boolean) {
         if (button !in 0..16) return
         synchronized(lock) {
-            val p = pads[WHEEL_ID] ?: Pad(WHEEL_ID, Txt.s(R.string.pad_wheel), false).also { pads[WHEEL_ID] = it }
+            val p = pads[WHEEL_ID] ?: Pad(WHEEL_ID, Txt.s(R.string.pad_wheel), false, "volante").also { pads[WHEEL_ID] = it }
             p.keys[button] = if (down) 1f else 0f
             // il volante va sempre in fondo all'elenco
             pads.remove(WHEEL_ID); pads[WHEEL_ID] = p
         }
     }
 
-    /** Stato di tutti i pad in JSON compatto, letto dal gioco a ogni fotogramma. Ordine: pad Android, pad Bluetooth diretto, volante. */
+    /** Un pad pronto per i giochi: id, chiave stabile (per i giocatori), nome, tasti e assi. */
+    class Entry(val id: Int, val key: String, val name: String, val b: FloatArray, val a: FloatArray)
+
+    /**
+     * Tutti i pad nell'ordine dei giocatori: giocatore 1, giocatore 2 (schermata Giocatori), poi gli altri
+     * pad USB e Bluetooth nell'ordine di arrivo, per ultimo il volante.
+     */
+    fun entries(): List<Entry> {
+        val list = ArrayList<Entry>()
+        var wheel: Entry? = null
+        synchronized(lock) {
+            for (p in pads.values) {
+                val e = Entry(p.deviceId, p.key, p.name, buttons(p), p.axes.copyOf())
+                if (p.deviceId == WHEEL_ID) wheel = e else list.add(e)
+            }
+        }
+        for (s in DirectPad.snapshots()) list.add(Entry(s.id, s.key, s.label, s.keys, s.axes))
+        return Players.order(list) { it.key } + listOfNotNull(wheel)
+    }
+
+    /** Stato di tutti i pad in JSON compatto, letto dal gioco a ogni fotogramma (ordine di entries()). */
     fun json(): String {
         val sb = StringBuilder(256)
         sb.append('[')
         var first = true
-        fun emit(id: Int, name: String, b: FloatArray, a: FloatArray) {
+        for (e in entries()) {
             if (!first) sb.append(',')
             first = false
-            sb.append("{\"id\":").append(id)
-                .append(",\"name\":\"").append(name.replace("\\", "").replace("\"", "'")).append('"')
+            sb.append("{\"id\":").append(e.id)
+                .append(",\"name\":\"").append(e.name.replace("\\", "").replace("\"", "'")).append('"')
                 .append(",\"b\":[")
-            for (i in b.indices) { if (i > 0) sb.append(','); sb.append(fmt(b[i])) }
+            for (i in e.b.indices) { if (i > 0) sb.append(','); sb.append(fmt(e.b[i])) }
             sb.append("],\"a\":[")
-            for (i in a.indices) { if (i > 0) sb.append(','); sb.append(fmt(a[i])) }
+            for (i in e.a.indices) { if (i > 0) sb.append(','); sb.append(fmt(e.a[i])) }
             sb.append("]}")
-        }
-        synchronized(lock) {
-            for (p in pads.values) {
-                if (p.deviceId == WHEEL_ID) continue
-                emit(p.deviceId, p.name, buttons(p), p.axes)
-            }
-            DirectPad.snapshot()?.let { (b, a) -> emit(DirectPad.ID, DirectPad.name ?: Txt.s(R.string.pad_bt), b, a) }
-            pads[WHEEL_ID]?.let { emit(it.deviceId, it.name, buttons(it), it.axes) }
         }
         sb.append(']')
         return sb.toString()
@@ -130,7 +142,7 @@ class PadManager {
         if (dev == null) return null
         pads[dev.id]?.let { return it }
         val rightOnZ = dev.getMotionRange(MotionEvent.AXIS_Z) != null && dev.getMotionRange(MotionEvent.AXIS_RZ) != null
-        val p = Pad(dev.id, dev.name ?: Txt.s(R.string.pad_generic), rightOnZ)
+        val p = Pad(dev.id, dev.name ?: Txt.s(R.string.pad_generic), rightOnZ, usbKey(dev))
         pads[dev.id] = p
         return p
     }
@@ -145,13 +157,23 @@ class PadManager {
                 (s and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
         }
 
-        fun connectedPadNames(): List<String> =
-            InputDevice.getDeviceIds().toList()
+        /** Chiave stabile di un pad Android (USB): il descrittore resta uguale anche se si ricollega. */
+        fun usbKey(dev: InputDevice): String = "usb:" + (dev.descriptor ?: dev.name ?: dev.id.toString())
+
+        /** Pad collegati adesso, per le schermate e i log (nei log niente nomi dei pad Bluetooth). */
+        class PadInfo(val key: String, val label: String, val logName: String, val kind: String)
+
+        fun allPads(): List<PadInfo> {
+            val usb = InputDevice.getDeviceIds().toList()
                 .mapNotNull { InputDevice.getDevice(it) }
                 .filter { isPadDevice(it) }
-                .map { it.name }
-                .plus(listOfNotNull(DirectPad.name))
-                .distinct()
+                .distinctBy { usbKey(it) }
+                .map { PadInfo(usbKey(it), it.name ?: Txt.s(R.string.pad_generic), it.name ?: "pad", "USB") }
+            val bt = DirectPad.snapshots().map { PadInfo(it.key, it.label, it.tag, "Bluetooth") }
+            return Players.order(usb + bt) { it.key }
+        }
+
+        fun connectedPadNames(): List<String> = allPads().map { it.label }.distinct()
 
         fun buttonIndex(code: Int): Int = when (code) {
             KeyEvent.KEYCODE_BUTTON_A -> 0

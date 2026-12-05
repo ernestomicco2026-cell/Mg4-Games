@@ -203,6 +203,7 @@ class SettingsActivity : Activity() {
         val b = box(col)
         infoRow(b, getString(R.string.set_pads_now), names.joinToString(", ").ifEmpty { getString(R.string.none_connected) })
         buttonsRow(b, getString(R.string.info_btn_bt), getString(R.string.info_btn_bt_sub), listOf(getString(R.string.set_open) to { startActivity(Intent(this, BtPadActivity::class.java)) }))
+        buttonsRow(b, getString(R.string.pl_title), getString(R.string.pl_set_sub), listOf(getString(R.string.set_open) to { startActivity(Intent(this, PlayersActivity::class.java)) }))
         val w = box(col)
         val self = WheelKeyService.canSelfEnable(this)
         val wheelState = getString(when {
