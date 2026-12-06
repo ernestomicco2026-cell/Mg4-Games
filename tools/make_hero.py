@@ -20,6 +20,7 @@ TRACK = (38, 42, 48)
 TEXT = (242, 243, 245)
 SUB = (155, 161, 169)
 BATTERY = (52, 199, 123)
+WARM = (255, 122, 61)
 
 FONT_DIRS = ["/usr/share/fonts", "/usr/local/share/fonts", os.path.expanduser("~/.fonts"), "/System/Library/Fonts",
              "/Library/Fonts"]
@@ -98,6 +99,14 @@ def main():
     d = ImageDraw.Draw(hero)
     x = 96
     d.text((x, 150), "MG4 Games", font=medium(86), fill=TEXT)
+    # etichetta BETA accanto al titolo (MG4 Games resta BETA finché i pad Bluetooth non vanno bene)
+    tb = d.textbbox((x, 150), "MG4 Games", font=medium(86))
+    f = medium(30)
+    lb = d.textbbox((0, 0), "BETA", font=f)
+    pw, ph = lb[2] - lb[0] + 40, 48
+    px, py = tb[2] + 30, (tb[1] + tb[3]) // 2 - ph // 2
+    d.rounded_rectangle((px, py, px + pw, py + ph), radius=ph // 2, fill=WARM)
+    d.text((px + 20 - lb[0], py + (ph - (lb[3] - lb[1])) // 2 - lb[1]), "BETA", font=f, fill=BG)
     d.text((x, 258), "SWI68 · SWI69 · SWI132 · SWI133", font=regular(34), fill=SUB)
     d.rounded_rectangle((x, 330, x + 64, 336), radius=3, fill=BATTERY)
     d.text((x, 372), "Giochi con il pad", font=regular(38), fill=TEXT)

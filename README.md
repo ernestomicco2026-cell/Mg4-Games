@@ -1,4 +1,4 @@
-# MG4 Games
+# MG4 Games · BETA
 
 <p align="center"><img src="screenshots/hero.png" alt="MG4 Games per l'infotainment MG4, tema notte e giorno · MG4 Games for the MG4 infotainment, night and day theme" width="100%"></p>
 
@@ -7,8 +7,12 @@
 <i>Gamepad games for the MG4 infotainment, two players too, while parked</i>
 </p>
 
+> **BETA**: l'app funziona, ma è ancora in prova. I pad Bluetooth vanno verificati in auto; le segnalazioni arrivano dai log e dal gruppo Telegram.
+> *BETA: the app works but is still being tested. Bluetooth pads still need checking in the car; reports come from the logs and the Telegram group.*
+
 <p align="center">
 <a href="releases/MG4Games-0.7.1.apk"><img alt="Scarica / Download 0.7.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<img alt="BETA" src="https://img.shields.io/badge/stato%20%2F%20status-BETA-FF7A3D?style=for-the-badge">
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
