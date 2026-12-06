@@ -263,4 +263,19 @@
     <string name="gp_pad_lost">%1$d. oyuncunun oyun kolunun bağlantısı kesildi.</string>
     <string name="gp_resume_hint">Yeniden bağlayın, oyun kendiliğinden devam eder; ya da başka bir oyun kolunda A\'ya basın.</string>
     <string name="two_players">2 oyuncu</string>
+    <string name="net_data_title">Aracın mobil veri bağlantısı</string>
+    <string name="net_data_q">Aracın az MB\'lık mobil veri bağlantısındasın. Yine de %1$s indirilsin mi?</string>
+    <string name="net_switch_q">Wi-Fi koptu, şimdi aracın az MB\'lık mobil verisindesin. Kalan %1$s yine de indirilsin mi?</string>
+    <string name="net_later">Sonra</string>
+    <string name="net_download">İndir</string>
+    <string name="net_paused">Duraklatıldı: Wi-Fi ile kendiliğinden devam eder</string>
+    <string name="net_resume">Devam et</string>
+    <string name="set_net">Mobil veride: önce sor</string>
+    <string name="set_net_sub">Wi-Fi\'da oyunlar ve emülatörler kendiliğinden iner. Şu an: %1$s</string>
+    <string name="net_now_wifi">Wi-Fi</string>
+    <string name="net_now_data">mobil veri</string>
+    <string name="set_updates">Güncellemeler ve indirmeler</string>
+    <string name="un_title">MG4 Games kaldırılsın mı?</string>
+    <string name="un_msg">Önce her şeyi eski haline getiririm: MG4 Games\'i erişilebilirlikten, varsa oyun kolu profilini ve Bluetooth düzeltmesini kaldırırım. Sonra uygulama indirilen oyunlar ve kayıtlarla birlikte kaldırılır.</string>
+    <string name="un_working">Her şey eski haline getiriliyor…</string>
 </resources>

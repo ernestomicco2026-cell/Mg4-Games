@@ -263,4 +263,19 @@
     <string name="gp_pad_lost">Il pad del giocatore %1$d si è scollegato.</string>
     <string name="gp_resume_hint">Ricollegalo e il gioco riparte da solo, oppure premi A su un altro pad.</string>
     <string name="two_players">2 giocatori</string>
+    <string name="net_data_title">Connessione dati dell\'auto</string>
+    <string name="net_data_q">Sei collegato con la connessione dati dell\'auto, che ha pochi MB. Scarico lo stesso %1$s?</string>
+    <string name="net_switch_q">Il Wi-Fi si è staccato e ora sei sulla connessione dati dell\'auto, che ha pochi MB. Scarico lo stesso i %1$s che mancano?</string>
+    <string name="net_later">Più tardi</string>
+    <string name="net_download">Scarica</string>
+    <string name="net_paused">In pausa: riprende da solo con il Wi-Fi</string>
+    <string name="net_resume">Riprendi</string>
+    <string name="set_net">Con la connessione dati: chiedi prima</string>
+    <string name="set_net_sub">In Wi-Fi giochi ed emulatori si scaricano da soli. Ora: %1$s</string>
+    <string name="net_now_wifi">Wi-Fi</string>
+    <string name="net_now_data">connessione dati</string>
+    <string name="set_updates">Aggiornamenti e scaricamenti</string>
+    <string name="un_title">Disinstallare MG4 Games?</string>
+    <string name="un_msg">Prima rimetto tutto com\'era: tolgo MG4 Games dall\'accessibilità e, se ci sono, il profilo pad e il fix Bluetooth. Poi l\'app viene tolta con i giochi scaricati e i salvataggi.</string>
+    <string name="un_working">Rimetto tutto com\'era…</string>
 </resources>

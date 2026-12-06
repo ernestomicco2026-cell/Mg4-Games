@@ -263,4 +263,19 @@
     <string name="gp_pad_lost">Pad gracza %1$d został odłączony.</string>
     <string name="gp_resume_hint">Połącz go ponownie, a gra wznowi się sama, albo naciśnij A na innym padzie.</string>
     <string name="two_players">2 graczy</string>
+    <string name="net_data_title">Transmisja danych w aucie</string>
+    <string name="net_data_q">Korzystasz z transmisji danych auta, która ma mało MB. Pobrać mimo to %1$s?</string>
+    <string name="net_switch_q">Wi-Fi się rozłączyło i korzystasz teraz z transmisji danych auta, która ma mało MB. Pobrać mimo to brakujące %1$s?</string>
+    <string name="net_later">Później</string>
+    <string name="net_download">Pobierz</string>
+    <string name="net_paused">Wstrzymane: wznowi się samo przez Wi-Fi</string>
+    <string name="net_resume">Wznów</string>
+    <string name="set_net">Przy transmisji danych: najpierw pytaj</string>
+    <string name="set_net_sub">Przez Wi-Fi gry i emulatory pobierają się same. Teraz: %1$s</string>
+    <string name="net_now_wifi">Wi-Fi</string>
+    <string name="net_now_data">transmisja danych</string>
+    <string name="set_updates">Aktualizacje i pobieranie</string>
+    <string name="un_title">Odinstalować MG4 Games?</string>
+    <string name="un_msg">Najpierw przywracam wszystko: usuwam MG4 Games z ułatwień dostępu oraz, jeśli są, profil pada i poprawkę Bluetooth. Potem aplikacja zostaje usunięta razem z pobranymi grami i zapisami.</string>
+    <string name="un_working">Przywracam ustawienia…</string>
 </resources>

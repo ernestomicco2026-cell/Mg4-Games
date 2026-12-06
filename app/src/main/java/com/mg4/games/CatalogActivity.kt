@@ -151,29 +151,25 @@ class CatalogActivity : Activity() {
             startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, e.id))
             return
         }
-        busyId = e.id
-        busyPct = 0
+        if (Downloader.busy(e.id)) return
         focusId = e.id
-        message = getString(R.string.cat_downloading, e.name)
-        build()
-        Thread({
-            val err = try {
-                Installer.install(this, e) { pct ->
-                    if (pct != busyPct) { busyPct = pct; ui.post { if (!isFinishing) refreshStatus() } }
-                }
-                null
-            } catch (x: Exception) {
-                x
-            }
-            ui.post {
-                busyId = null
-                if (err == null) Diag.event("installato ${e.id} ${e.version}")
-                else Diag.error("installa ${e.id}", "${err.javaClass.simpleName}: ${err.message}")
-                message = if (err == null) getString(R.string.cat_done, e.name) else getString(R.string.cat_failed, Net.friendly(err))
-                if (!isFinishing) build()
-            }
-        }, "mg4-installa").start()
+        // in Wi-Fi parte subito; con la connessione dati prima chiede (Downloader)
+        Downloader.request(this, e, "gioco ${e.id}") { err ->
+            busyId = null
+            message = if (err == null) getString(R.string.cat_done, e.name) else getString(R.string.cat_failed, Net.friendly(err))
+            if (!isFinishing) build()
+        }
+        if (Downloader.busy(e.id)) { busyId = e.id; busyPct = 0; message = getString(R.string.cat_downloading, e.name); build() }
     }
+
+    private val dlListener: (String) -> Unit = { id ->
+        val j = Downloader.job(id)
+        if (j != null && j.running) { busyId = id; if (j.pct != busyPct) { busyPct = j.pct; refreshStatus() } }
+        else if (j != null && j.paused) { busyId = null; message = getString(R.string.net_paused); build() }
+    }
+
+    override fun onStart() { super.onStart(); Downloader.addListener(dlListener) }
+    override fun onStop() { Downloader.removeListener(dlListener); super.onStop() }
 
     /** Aggiorna solo la percentuale, senza ricostruire tutto a ogni passo. */
     private var lastRefresh = 0L

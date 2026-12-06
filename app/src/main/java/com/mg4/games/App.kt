@@ -10,6 +10,8 @@ class App : Application() {
         Players.init(this)
         Diag.init(this)
         LogUploader.start(this)
+        Rete.start(this)
+        Downloader.start(this)
         PadTestFlag.afterBoot(this)
         HidSafety.run(this)
         HidSafety.watch(this)
@@ -24,6 +26,21 @@ class App : Application() {
             override fun onActivitySaveInstanceState(a: android.app.Activity, b: android.os.Bundle) {}
             override fun onActivityDestroyed(a: android.app.Activity) {}
         })
+        checkIcon()
         Diag.put("volante.servizio", if (WheelKeyService.isEnabled(this)) "abilitato nelle impostazioni" else "non attivo")
     }
+
+    /** Verifica nel log: l'icona è quella nuova delle app MG4 (riquadro scuro, pad bianco, riga arancione). */
+    private fun checkIcon() = Thread({
+        Diag.put("verifica.icona", try {
+            val d = packageManager.getApplicationIcon(packageName)
+            val b = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
+            d.setBounds(0, 0, 96, 96); d.draw(android.graphics.Canvas(b))
+            fun near(c: Int, r: Int, g: Int, bl: Int) = Math.abs(android.graphics.Color.red(c) - r) < 40 && Math.abs(android.graphics.Color.green(c) - g) < 40 && Math.abs(android.graphics.Color.blue(c) - bl) < 40
+            val bar = near(b.getPixel(48, 88), 0xFF, 0x7A, 0x3D)
+            val tile = near(b.getPixel(48, 10), 0x15, 0x17, 0x1B)
+            val pad = near(b.getPixel(48, 34), 0xF2, 0xF3, 0xF5)
+            if (bar && tile && pad) "✓ riquadro scuro, pad bianco, riga arancione" else "✗ icona diversa (riga $bar, fondo $tile, pad $pad)"
+        } catch (e: Throwable) { "non disponibile (${e.javaClass.simpleName})" })
+    }, "verifica-icona").start()
 }

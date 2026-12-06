@@ -160,7 +160,7 @@ class PadManager {
         /** Chiave stabile di un pad Android (USB): il descrittore resta uguale anche se si ricollega. */
         fun usbKey(dev: InputDevice): String = "usb:" + (dev.descriptor ?: dev.name ?: dev.id.toString())
 
-        /** Pad collegati adesso, per le schermate e i log (nei log niente nomi dei pad Bluetooth). */
+        /** Pad collegati adesso, per le schermate e i log (nei log niente nomi dei pad, né USB né Bluetooth). */
         class PadInfo(val key: String, val label: String, val logName: String, val kind: String)
 
         fun allPads(): List<PadInfo> {
@@ -168,7 +168,7 @@ class PadManager {
                 .mapNotNull { InputDevice.getDevice(it) }
                 .filter { isPadDevice(it) }
                 .distinctBy { usbKey(it) }
-                .map { PadInfo(usbKey(it), it.name ?: Txt.s(R.string.pad_generic), it.name ?: "pad", "USB") }
+                .map { PadInfo(usbKey(it), it.name ?: Txt.s(R.string.pad_generic), PadLog.family(it.name), "USB") } // nei log solo il tipo
             val bt = DirectPad.snapshots().map { PadInfo(it.key, it.label, it.tag, "Bluetooth") }
             return Players.order(usb + bt) { it.key }
         }

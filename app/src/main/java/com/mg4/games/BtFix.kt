@@ -73,6 +73,9 @@ object BtFix {
         }, "bt-fix-stato").start()
     }
 
+    /** Stato calcolato subito (bloccante: fuori dal thread principale). */
+    fun stateNow(c: Context): State = try { compute(c.applicationContext).also { state = it } } catch (e: Throwable) { State.UNSUPPORTED }
+
     private fun compute(c: Context): State {
         val ai = c.packageManager.getApplicationInfo(BT_PKG, 0)
         val updated = ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0

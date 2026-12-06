@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Icona delle app MG4 (regola del 06/12, modello di MG4 Energia): riquadro scuro 96x96 con angoli da 20,
+     simbolo bianco grande al centro, riga colorata sotto (56x4 a y=86) con il colore dell'app.
+     MG4 Games: pad bianco, riga arancione (caldo FF7A3D della palette MG4). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#15171B" android:pathData="M18,0h72a18,18 0 0 1 18,18v72a18,18 0 0 1 -18,18h-72a18,18 0 0 1 -18,-18v-72a18,18 0 0 1 18,-18z"/>
-    <!-- colori MG4 notte: fondo pannello 15171B, pad colore testo F2F3F5 -->
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#FF15171B" android:pathData="M20,0h56a20,20 0 0 1 20,20v56a20,20 0 0 1 -20,20h-56a20,20 0 0 1 -20,-20v-56a20,20 0 0 1 20,-20z" />
     <!-- corpo del pad -->
-    <path android:fillColor="#F2F3F5" android:pathData="M30,40h48a14,14 0 0 1 14,14v8a14,14 0 0 1 -14,14h-6l-8,-8h-20l-8,8h-6a14,14 0 0 1 -14,-14v-8a14,14 0 0 1 14,-14z"/>
+    <path android:fillColor="#FFF2F3F5" android:pathData="M27,28h42a14,14 0 0 1 14,14v10a14,14 0 0 1 -14,14h-5l-8,-8h-16l-8,8h-5a14,14 0 0 1 -14,-14v-10a14,14 0 0 1 14,-14z" />
     <!-- croce direzionale -->
-    <path android:fillColor="#15171B" android:pathData="M34,52h5v-5h4v5h5v4h-5v5h-4v-5h-5z"/>
+    <path android:fillColor="#FF15171B" android:pathData="M26,37h6v6h6v6h-6v6h-6v-6h-6v-6h6z" />
     <!-- tasti -->
-    <path android:fillColor="#15171B" android:pathData="M72,50m-3,0a3,3 0 1 0 6,0a3,3 0 1 0 -6,0"/>
-    <path android:fillColor="#15171B" android:pathData="M78,57m-3,0a3,3 0 1 0 6,0a3,3 0 1 0 -6,0"/>
+    <path android:fillColor="#FF15171B" android:pathData="M65,41m-4,0a4,4 0 1 0 8,0a4,4 0 1 0 -8,0" />
+    <path android:fillColor="#FF15171B" android:pathData="M73,49m-4,0a4,4 0 1 0 8,0a4,4 0 1 0 -8,0" />
+    <!-- riga dell'app -->
+    <path android:fillColor="#FFFF7A3D" android:pathData="M20,86h56v4h-56z" />
 </vector>

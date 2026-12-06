@@ -1,6 +1,7 @@
 {
-  "version": "0.7.0",
-  "apk": "releases/MG4Games-0.7.0.apk",
-  "size": 6195917,
-  "notes": "Pad Bluetooth che si ricollegano da soli (Switch, Xbox, PS4), due pad insieme con la nuova schermata Giocatori e pausa se un pad si stacca. Nuovi giochi: Scia luminosa, Calcio elettrico, Radius Raid, Hextris e 2048."
+  "version": "0.7.1",
+  "apk": "releases/MG4Games-0.7.1.apk",
+  "size": 6256957,
+  "sha256": "2365107d781e68c8c7b5dec404b5886f236ebc7142c5a29d39fab08c93a5665a",
+  "notes": "In Wi-Fi giochi ed emulatori si scaricano da soli; con la connessione dati dell'auto l'app chiede prima, con il peso in MB. Sulle auto nuove i giochi del catalogo compaiono subito. Icona nuova e pulsante Disinstalla rosso che prima rimette tutto com'era."
 }

@@ -263,4 +263,19 @@
     <string name="gp_pad_lost">Der Controller von Spieler %1$d wurde getrennt.</string>
     <string name="gp_resume_hint">Verbinde ihn wieder und das Spiel geht von selbst weiter, oder drücke A auf einem anderen Controller.</string>
     <string name="two_players">2 Spieler</string>
+    <string name="net_data_title">Mobile Daten des Autos</string>
+    <string name="net_data_q">Du bist über die mobilen Daten des Autos verbunden, die nur wenige MB haben. Trotzdem %1$s laden?</string>
+    <string name="net_switch_q">Das WLAN ist weg, jetzt nutzt du die mobilen Daten des Autos mit nur wenigen MB. Die restlichen %1$s trotzdem laden?</string>
+    <string name="net_later">Später</string>
+    <string name="net_download">Laden</string>
+    <string name="net_paused">Pausiert: geht im WLAN von selbst weiter</string>
+    <string name="net_resume">Fortsetzen</string>
+    <string name="set_net">Bei mobilen Daten: vorher fragen</string>
+    <string name="set_net_sub">Im WLAN laden Spiele und Emulatoren von selbst. Jetzt: %1$s</string>
+    <string name="net_now_wifi">WLAN</string>
+    <string name="net_now_data">mobile Daten</string>
+    <string name="set_updates">Updates und Downloads</string>
+    <string name="un_title">MG4 Games deinstallieren?</string>
+    <string name="un_msg">Zuerst stelle ich alles wieder her: MG4 Games verschwindet aus der Bedienungshilfe, dazu das Controller-Profil und der Bluetooth-Fix, falls vorhanden. Dann wird die App mit geladenen Spielen und Spielständen entfernt.</string>
+    <string name="un_working">Stelle alles wieder her…</string>
 </resources>

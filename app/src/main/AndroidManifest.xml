@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 0.7.1: per capire se la rete è Wi-Fi o la connessione dati dell'auto -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- dopo un riavvio durante la prova del pad, l'app manda il log da sola -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- per trovare le ROM dell'utente nella memoria e sulle chiavette USB (Android 9) -->
@@ -44,7 +46,7 @@
     <application
         android:name=".App"
         android:allowBackup="false"
-        android:icon="@drawable/ic_launcher"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
 

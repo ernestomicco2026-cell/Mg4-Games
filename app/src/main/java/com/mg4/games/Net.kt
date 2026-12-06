@@ -83,21 +83,38 @@ object Net {
         }
     }
 
-    /** Scarica un file dal Worker dei giochi, con limite di dimensione e avanzamento. */
-    fun download(ctx: Context, path: String, dest: File, maxBytes: Long, progress: (Long) -> Unit) {
+    /** Scaricamento fermato a metà (es. il Wi-Fi è passato ai dati): il file parziale resta per riprendere. */
+    class Stopped : IOException("fermato")
+
+    /**
+     * Scarica un file dal Worker dei giochi, con limite di dimensione e avanzamento.
+     * Se [resume] e [dest] contiene già una parte, chiede solo il resto (Range); se il servizio manda tutto il file
+     * da capo (200 invece di 206), si riparte da zero. [stop] si controlla durante la lettura.
+     */
+    fun download(ctx: Context, path: String, dest: File, maxBytes: Long, resume: Boolean = false, stop: () -> Boolean = { false }, progress: (Long) -> Unit) {
+        val have = if (resume && dest.isFile) dest.length() else 0L
+        if (!resume) dest.delete()
         val c = open(catalogUrl(ctx) + "/" + path.trimStart('/'))
         c.setRequestProperty("X-Auto-Id", autoId(ctx))
+        if (have > 0) c.setRequestProperty("Range", "bytes=$have-")
+        // se la rete cambia durante la lettura (es. Wi-Fi → dati) la connessione si chiude subito invece di aspettare
+        val watch = Thread({
+            try { while (!Thread.currentThread().isInterrupted) { if (stop()) { c.disconnect(); break }; Thread.sleep(400) } } catch (e: InterruptedException) {}
+        }, "scarica-controllo").apply { isDaemon = true; start() }
         try {
             val code = c.responseCode
-            if (code != 200) {
+            if (code != 200 && code != 206) {
                 val txt = c.errorStream?.bufferedReader()?.use { it.readText() } ?: ""
                 throw HttpError(code, errorText(txt))
             }
-            var total = 0L
+            val append = code == 206 && have > 0
+            var total = if (append) have else 0L
+            if (have > 0) Diag.event("scaricamento ripreso da ${total / 1024} KB" + if (append) "" else " (il servizio riparte da capo)")
             c.inputStream.use { input ->
-                dest.outputStream().use { out ->
+                java.io.FileOutputStream(dest, append).use { out ->
                     val buf = ByteArray(32 * 1024)
                     while (true) {
+                        if (stop()) throw Stopped()
                         val n = input.read(buf)
                         if (n < 0) break
                         total += n
@@ -107,7 +124,13 @@ object Net {
                     }
                 }
             }
+        } catch (e: IOException) {
+            // la rete è cambiata a metà: pausa (resta il file parziale), non errore
+            // il socket può rompersi un attimo prima che Android avvisi del cambio di rete: si aspetta fino a 3 s
+            if (e !is Stopped) for (i in 0 until 10) { if (stop()) throw Stopped(); Thread.sleep(300) }
+            throw e
         } finally {
+            watch.interrupt()
             c.disconnect()
         }
     }
@@ -135,7 +158,9 @@ object Net {
 
     private fun open(url: String): HttpURLConnection {
         val u = URL(url)
-        if (u.protocol != "https") throw IOException(Txt.s(R.string.net_https))
+        // solo nella versione di prova (debug, mai consegnata): server locale dell'emulatore in http
+        val localTest = BuildConfig.DEBUG && u.protocol == "http" && u.host == "10.0.2.2"
+        if (u.protocol != "https" && !localTest) throw IOException(Txt.s(R.string.net_https))
         return (u.openConnection() as HttpURLConnection).apply {
             connectTimeout = TIMEOUT
             readTimeout = TIMEOUT

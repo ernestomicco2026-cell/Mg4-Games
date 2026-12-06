@@ -82,14 +82,28 @@ object Installer {
         File(gamesDir(ctx), id).deleteRecursively()
     }
 
-    /** Bloccante: da chiamare fuori dal thread principale. */
-    fun install(ctx: Context, e: CatalogEntry, progress: (Int) -> Unit) {
-        val tmpZip = File(ctx.cacheDir, "dl-${e.id}.zip")
+    /** File parziale di uno scaricamento (resta se si ferma a metà, per riprendere). */
+    fun partFile(ctx: Context, e: CatalogEntry) = File(ctx.cacheDir, "dl-${e.id}-${e.version}.part")
+
+    /** Byte già scaricati di [e] (scaricamento fermato a metà). */
+    fun partBytes(ctx: Context, e: CatalogEntry) = partFile(ctx, e).let { if (it.isFile) it.length() else 0L }
+
+    /**
+     * Bloccante: da chiamare fuori dal thread principale.
+     * Se [stop] ferma lo scaricamento, lancia Net.Stopped e lascia il file parziale per [resume].
+     */
+    fun install(ctx: Context, e: CatalogEntry, resume: Boolean = false, stop: () -> Boolean = { false }, progress: (Int) -> Unit) {
+        val tmpZip = partFile(ctx, e)
         val base = gamesDir(ctx).apply { mkdirs() }
         val tmpDir = File(base, ".tmp-${e.id}")
+        var keepPart = false
         try {
-            tmpZip.delete()
-            Net.download(ctx, e.zip, tmpZip, e.size) { got -> progress(((got * 100) / e.size).toInt().coerceIn(0, 100)) }
+            try {
+                Net.download(ctx, e.zip, tmpZip, e.size, resume, stop) { got -> progress(((got * 100) / e.size).toInt().coerceIn(0, 100)) }
+            } catch (x: Net.Stopped) {
+                keepPart = true
+                throw x
+            }
             if (tmpZip.length() != e.size) throw IOException(Txt.s(R.string.inst_size))
             if (sha256(tmpZip) != e.sha256) throw IOException(Txt.s(R.string.inst_sha))
 
@@ -109,7 +123,7 @@ object Installer {
             dest.deleteRecursively()
             if (!tmpDir.renameTo(dest)) throw IOException(Txt.s(R.string.inst_fail))
         } finally {
-            tmpZip.delete()
+            if (!keepPart) tmpZip.delete()
             tmpDir.deleteRecursively()
         }
     }

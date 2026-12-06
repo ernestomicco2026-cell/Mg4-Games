@@ -263,4 +263,19 @@
     <string name="gp_pad_lost">Player %1$d\'s pad has disconnected.</string>
     <string name="gp_resume_hint">Reconnect it and the game resumes by itself, or press A on another pad.</string>
     <string name="two_players">2 players</string>
+    <string name="net_data_title">Car data connection</string>
+    <string name="net_data_q">You are on the car\'s data connection, which has only a few MB. Download %1$s anyway?</string>
+    <string name="net_switch_q">Wi-Fi dropped and you are now on the car\'s data connection, which has only a few MB. Download the remaining %1$s anyway?</string>
+    <string name="net_later">Later</string>
+    <string name="net_download">Download</string>
+    <string name="net_paused">Paused: resumes by itself on Wi-Fi</string>
+    <string name="net_resume">Resume</string>
+    <string name="set_net">On the data connection: ask first</string>
+    <string name="set_net_sub">On Wi-Fi games and emulators download by themselves. Now: %1$s</string>
+    <string name="net_now_wifi">Wi-Fi</string>
+    <string name="net_now_data">data connection</string>
+    <string name="set_updates">Updates and downloads</string>
+    <string name="un_title">Uninstall MG4 Games?</string>
+    <string name="un_msg">First I put everything back as it was: I remove MG4 Games from accessibility and, if present, the pad profile and the Bluetooth fix. Then the app is removed with downloaded games and saves.</string>
+    <string name="un_working">Putting everything back…</string>
 </resources>

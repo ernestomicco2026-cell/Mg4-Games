@@ -79,6 +79,12 @@ object Arcade {
     /** Bloccante: scarica le icone che mancano. Restituisce gli id scaricati. */
     fun fetchCovers(ctx: Context, catalog: List<CatalogEntry>): List<String> {
         val got = ArrayList<String>()
+        // le copertine pesano fino a ~400 KB l'una: con la connessione dati dell'auto si aspetta il Wi-Fi
+        if (!Rete.wifi) {
+            val missing = catalog.count { it.cover.isNotEmpty() && cover(ctx, it.id) == null }
+            if (missing > 0) Diag.event("aggiornamento.rete: dati · $missing copertine rimandate al Wi-Fi")
+            return got
+        }
         for (e in catalog) {
             if (e.cover.isEmpty() || cover(ctx, e.id) != null) continue
             val f = File(coverDir(ctx), "${e.id}.png")

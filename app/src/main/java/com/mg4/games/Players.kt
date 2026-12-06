@@ -72,7 +72,7 @@ object Players {
         Diag.put("pad.collegati", pads.joinToString(", ") { it.logName }.ifEmpty { "nessuno" })
         val both = keys[0] != null && keys[1] != null && pads.any { it.key == keys[0] } && pads.any { it.key == keys[1] }
         Diag.put("verifica.pad", when {
-            pads.isEmpty() -> "✗ nessun pad collegato"
+            pads.isEmpty() -> "non disponibile (nessun pad collegato)"
             else -> "✓ " + pads.size + " pad (" + pads.joinToString(", ") { it.logName + " " + it.kind } + ")"
         })
         Diag.put("verifica.giocatori", when {

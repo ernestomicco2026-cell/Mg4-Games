@@ -263,4 +263,19 @@
     <string name="gp_pad_lost">O comando do jogador %1$d desligou-se.</string>
     <string name="gp_resume_hint">Volta a ligá-lo e o jogo continua sozinho, ou carrega em A noutro comando.</string>
     <string name="two_players">2 jogadores</string>
+    <string name="net_data_title">Ligação de dados do carro</string>
+    <string name="net_data_q">Estás ligado com a ligação de dados do carro, que tem poucos MB. Descarrego na mesma %1$s?</string>
+    <string name="net_switch_q">O Wi-Fi desligou-se e agora estás na ligação de dados do carro, que tem poucos MB. Descarrego na mesma os %1$s que faltam?</string>
+    <string name="net_later">Mais tarde</string>
+    <string name="net_download">Descarregar</string>
+    <string name="net_paused">Em pausa: retoma sozinho com Wi-Fi</string>
+    <string name="net_resume">Retomar</string>
+    <string name="set_net">Com a ligação de dados: perguntar antes</string>
+    <string name="set_net_sub">Com Wi-Fi jogos e emuladores descarregam-se sozinhos. Agora: %1$s</string>
+    <string name="net_now_wifi">Wi-Fi</string>
+    <string name="net_now_data">ligação de dados</string>
+    <string name="set_updates">Atualizações e transferências</string>
+    <string name="un_title">Desinstalar o MG4 Games?</string>
+    <string name="un_msg">Primeiro deixo tudo como estava: tiro o MG4 Games da acessibilidade e, se existirem, o perfil de comandos e a correção Bluetooth. Depois a app é removida com os jogos descarregados e os jogos guardados.</string>
+    <string name="un_working">A deixar tudo como estava…</string>
 </resources>

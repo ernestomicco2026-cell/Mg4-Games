@@ -148,7 +148,7 @@ class SettingsActivity : Activity() {
 
     /** Riga con pulsanti affiancati a destra (ognuno si seleziona da solo). */
     private fun buttonsRow(parent: LinearLayout, title: String, sub: String?, buttons: List<Pair<String, () -> Unit>>, danger: Boolean = false) {
-        val row = rowBase(parent, title, sub, if (danger) theme.warm else theme.text)
+        val row = rowBase(parent, title, sub, if (danger) Ask.DANGER else theme.text)
         for ((label, act) in buttons) {
             val b = TextView(this).apply {
                 text = label; textSize = 17f; gravity = Gravity.CENTER
@@ -158,8 +158,8 @@ class SettingsActivity : Activity() {
             }
             fun paint(f: Boolean) {
                 b.setTextColor(if (f || danger) 0xFFFFFFFF.toInt() else theme.text)
-                b.background = Ui.round(if (danger || f) theme.warm else theme.chip, dp(22).toFloat())
-                b.alpha = if (danger && !f) 0.85f else 1f
+                b.background = if (danger) Ui.round(Ask.DANGER, dp(22).toFloat(), theme.text, if (f) dp(3) else 0)
+                    else Ui.round(if (f) theme.warm else theme.chip, dp(22).toFloat())
             }
             paint(false)
             b.setOnFocusChangeListener { _, f -> paint(f) }
@@ -268,6 +268,9 @@ class SettingsActivity : Activity() {
 
     private fun system(col: LinearLayout) {
         firstTagged = false
+        // 0.7.1: in Wi-Fi si scarica da solo, con la connessione dati dell'auto si chiede prima
+        val n = box(col, getString(R.string.set_updates))
+        switchRow(n, getString(R.string.set_net), getString(R.string.set_net_sub, Rete.label()), Rete.askOnData(this)) { Rete.setAskOnData(this, !Rete.askOnData(this)) }
         val logOk = LogUploader.configured() && LogUploader.notACar() == null
         if (logOk) {
             val l = box(col)
@@ -285,9 +288,26 @@ class SettingsActivity : Activity() {
         if (logOk) infoRow(a, getString(R.string.info_code, LogUploader.installId(this)), getString(R.string.info_privacy))
         infoRow(a, getString(R.string.info_reg, Registration.lastResult), getString(R.string.info_parked))
         val u = box(col)
-        buttonsRow(u, getString(R.string.set_uninstall), getString(R.string.set_uninstall_sub), listOf(getString(R.string.set_uninstall_btn) to {
-            try { startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName"))) } catch (e: Exception) { Diag.error("disinstalla", e.javaClass.simpleName) }
-        }), danger = true)
+        buttonsRow(u, getString(R.string.set_uninstall), getString(R.string.set_uninstall_sub), listOf(getString(R.string.set_uninstall_btn) to { askUninstall() }), danger = true)
+        Diag.put("verifica.disinstalla.pulsante", if (col.getChildAt(col.childCount - 1) === u) "✓ in fondo a Sistema, rosso E5484D, con domanda" else "✗ non è in fondo a Sistema")
+    }
+
+    /** Disinstalla: prima chiede, poi rimette tutto com'era (Uninstall), poi toglie l'app. */
+    private fun askUninstall() {
+        Diag.event("disinstalla: domanda aperta")
+        Ask.show(this, getString(R.string.un_title), getString(R.string.un_msg),
+            Ask.Choice(getString(R.string.cancel)) { Diag.event("disinstalla: annullato"); render(); restoreFocus(getString(R.string.set_uninstall)) },
+            Ask.Choice(getString(R.string.set_uninstall_btn), danger = true) {
+                content.removeAllViews()
+                content.addView(Ui.text(this, getString(R.string.un_working), 24f, theme.text, true).apply { gravity = Gravity.CENTER },
+                    FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                Uninstall.run(this) { ok ->
+                    if (ok) return@run
+                    // la disinstallazione diretta non è riuscita: si apre quella di Android (chiede di nuovo)
+                    try { startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName"))) } catch (e: Exception) { Diag.error("disinstalla", e.javaClass.simpleName) }
+                    render()
+                }
+            })
     }
 
     // ------------------------------------------------------------------ tasti

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.7.0.apk"><img alt="Scarica / Download 0.7.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.7.1.apk"><img alt="Scarica / Download 0.7.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -173,7 +173,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.7.0.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.7.1.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -184,7 +184,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.7.0.apk
+adb install -r -f MG4Games-0.7.1.apk
 ```
 
 ### MG4 Store
@@ -195,7 +195,8 @@ Lo trovi qui: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
 
 ### Aggiornamenti
 
-- **Giochi**: si aggiornano da soli dal catalogo, in **Giochi → + Scarica giochi** (serve internet).
+- **Giochi**: si scaricano e si aggiornano dal catalogo, dalla scheda del gioco nella Home (serve internet).
+- **Wi-Fi o dati**: in Wi-Fi giochi ed emulatori si scaricano da soli. Con la connessione dati dell'auto, che ha pochi MB, l'app chiede prima e dice quanto pesa il gioco ("Più tardi" è la scelta di serie). Se a metà il Wi-Fi passa ai dati, lo scaricamento si ferma e l'app chiede; quando torna il Wi-Fi riparte da solo. La domanda si può spegnere in **Impostazioni → Sistema → Con la connessione dati: chiedi prima**. I giochi già scaricati si aprono sempre, anche senza rete.
 - **App**: si aggiorna da **MG4 Store**. Senza lo Store, si installa la nuova versione sopra quella vecchia, come la prima volta; i giochi scaricati restano.
 
 ### Segnalare un problema
@@ -229,6 +230,13 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.7.1
+- **Wi-Fi o dati**: in Wi-Fi giochi, emulatori e copertine si scaricano da soli. Con la connessione dati dell'auto l'app chiede prima, con il peso in MB ("Più tardi" di serie). Se a metà il Wi-Fi passa ai dati, lo scaricamento va in pausa e l'app chiede; quando torna il Wi-Fi riparte da solo. Nuova voce in **Impostazioni → Sistema**.
+- **Prima apertura**: sulle auto nuove il catalogo veniva chiesto prima che l'auto finisse di registrarsi, e il servizio rispondeva "auto non riconosciuta". Ora aspetta la registrazione, così i giochi del catalogo compaiono subito.
+- **Icona nuova** sul modello delle altre app MG4: riquadro scuro, pad bianco, riga arancione.
+- **Disinstalla** in fondo a Impostazioni → Sistema ora è rosso e chiede conferma. Prima di togliere l'app rimette tutto com'era: MG4 Games esce dall'accessibilità, profilo pad e fix Bluetooth tornano di fabbrica se erano stati toccati.
+- **Log**: anche i pad USB compaiono solo con il tipo, mai con il nome. Senza pad la verifica dice "non disponibile" invece di dare errore.
 
 #### 0.7.0
 - **Pad Bluetooth**: se il primo collegamento non riesce l'app riprova da sola; si ricorda i pad già collegati e li ricollega quando li accendi con MG4 Games aperta. Legge i formati Switch, Xbox e PS4; se il formato non è conosciuto lo dice. Si collegano solo i pad, mai telefoni o altri dispositivi. In "Collega pad Bluetooth" c'è il disegno del pad che si illumina con i tasti.
@@ -444,7 +452,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.7.0.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.7.1.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -455,7 +463,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.7.0.apk
+adb install -r -f MG4Games-0.7.1.apk
 ```
 
 ### MG4 Store
@@ -466,7 +474,8 @@ Find it here: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
 
 ### Updates
 
-- **Games**: they update from the catalogue, in **Games → + Get games** (internet needed).
+- **Games**: they are downloaded and updated from the catalogue, from the game's card on the Home screen (internet needed).
+- **Wi-Fi or data**: on Wi-Fi games and emulators download by themselves. On the car's data connection, which has only a few MB, the app asks first and shows the size ("Later" is the default). If Wi-Fi drops to data halfway through, the download stops and the app asks; when Wi-Fi is back it resumes by itself. The question can be turned off in **Settings → System → On the data connection: ask first**. Games already downloaded always open, even offline.
 - **App**: it updates from **MG4 Store**. Without the Store, install the new version over the old one, as the first time; downloaded games are kept.
 
 ### Reporting a problem
@@ -500,6 +509,13 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.7.1
+- **Wi-Fi or data**: on Wi-Fi games, emulators and covers download by themselves. On the car's data connection the app asks first and shows the size in MB ("Later" is the default). If Wi-Fi drops to data halfway through, the download pauses and the app asks; when Wi-Fi is back it resumes by itself. New option in **Settings → System**.
+- **First start**: on new cars the catalogue was requested before the car had finished registering, and the service answered "car not recognised". Now it waits for the registration, so the catalogue games show up at once.
+- **New icon** matching the other MG4 apps: dark tile, white pad, orange line.
+- **Uninstall** at the bottom of Settings → System is now red and asks for confirmation. Before removing the app it puts everything back: MG4 Games leaves accessibility, and the pad profile and Bluetooth fix go back to factory if they had been changed.
+- **Logs**: USB pads also appear only with their type, never their name. With no pad the check says "not available" instead of failing.
 
 #### 0.7.0
 - **Bluetooth pads**: if the first connection fails the app retries by itself; it remembers the pads already connected and reconnects them when you switch them on with MG4 Games open. It reads Switch, Xbox and PS4 formats and says so when a format is unknown. Only pads are connected, never phones or other devices. "Connect Bluetooth pad" shows a pad drawing that lights up with the buttons.

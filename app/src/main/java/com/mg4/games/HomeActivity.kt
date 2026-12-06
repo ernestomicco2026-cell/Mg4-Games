@@ -36,7 +36,8 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     private var catalog: List<CatalogEntry> = emptyList()
     private var items: List<ArcadeItem> = emptyList()
     private var offline = false
-    private val busy = HashMap<String, Int>()       // id -> percentuale di download
+    /** Percentuale di download in corso (null = nessuno), dagli scaricamenti del Downloader. */
+    private fun pctOf(id: String): Int? = Downloader.job(id)?.takeIf { it.running }?.pct
     private val cards = HashMap<String, Card>()
     private val focusedByTab = HashMap<String, String>()
     private var focusedId: String? = null
@@ -61,8 +62,19 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         build()
         (getSystemService(INPUT_SERVICE) as InputManager).registerInputDeviceListener(this, null)
         DirectPad.addListener(padListener)
+        Downloader.addListener(dlListener)
+        Rete.addWifiListener(wifiListener)
         refreshCatalog()
     }
+
+    /** Avanzamento, pausa o fine di uno scaricamento (anche ripreso da solo col Wi-Fi). */
+    private val dlListener: (String) -> Unit = { id ->
+        val j = Downloader.job(id)
+        if (j == null) reloadItems() else items.firstOrNull { it.id == id }?.let { progress(it) }
+    }
+
+    /** Torna il Wi-Fi: si scaricano le copertine rimaste indietro. */
+    private val wifiListener: () -> Unit = { Thread({ if (Arcade.fetchCovers(this, catalog).isNotEmpty()) ui.post { render() } }, "copertine").start() }
 
     override fun onResume() { super.onResume(); if (::content.isInitialized) reloadItems() }
 
@@ -71,6 +83,8 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     override fun onDestroy() {
         (getSystemService(INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
         DirectPad.removeListener(padListener)
+        Downloader.removeListener(dlListener)
+        Rete.removeWifiListener(wifiListener)
         super.onDestroy()
     }
 
@@ -81,6 +95,9 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     // ------------------------------------------------------------------ dati
     private fun refreshCatalog() {
         Thread({
+            // prima la registrazione dell'auto: alla prima apertura il catalogo arrivava prima e il servizio
+            // rispondeva "auto non riconosciuta" (log 0.7.0 di 5 auto nuove), lasciando solo i giochi inclusi
+            Registration.ensure(this)
             val fresh = try { Arcade.refreshCatalog(this) } catch (e: Exception) { Diag.error("catalogo", Net.friendly(e)); null }
             ui.post { offline = fresh == null; if (fresh != null) { catalog = fresh; checkNewGames(fresh) }; reloadItems() }
             val got = Arcade.fetchCovers(this, fresh ?: catalog)
@@ -322,9 +339,10 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         if (it.author.isNotEmpty()) meta.add(it.author)
         infoMeta?.text = meta.joinToString("  ·  ")
         infoDesc?.text = it.description
-        val pct = busy[it.id]
+        val pct = pctOf(it.id)
         infoAction?.text = when {
             pct != null -> getString(R.string.arcade_downloading, pct)
+            Downloader.paused(it.id) -> "A  " + getString(R.string.net_resume) + "  ·  " + getString(R.string.net_paused)
             !it.installed -> "A  " + getString(R.string.arcade_download) + (it.entry?.let { e -> "  ·  " + size(e.size) } ?: "")
             it.update -> "A  " + getString(R.string.arcade_update)
             else -> "A  " + getString(R.string.arcade_play)
@@ -333,8 +351,8 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
     private fun paintBadge(it: ArcadeItem) {
         val c = cards[it.id] ?: return
-        val pct = busy[it.id]
-        c.badge.text = when { pct != null -> "$pct%"; !it.installed -> "↓"; it.update -> "↻"; else -> "" }
+        val pct = pctOf(it.id)
+        c.badge.text = when { pct != null -> "$pct%"; Downloader.paused(it.id) -> "⏸"; !it.installed -> "↓"; it.update -> "↻"; else -> "" }
         c.badge.visibility = if (c.badge.text.isEmpty()) View.GONE else View.VISIBLE
         c.badge.background = Ui.round(if (pct != null || it.update) theme.warm else 0xCC000000.toInt(), dp(19).toFloat())
     }
@@ -342,7 +360,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     private fun size(b: Long) = if (b < 1024 * 1024) "${(b + 1023) / 1024} KB" else String.format("%.1f MB", b / 1048576.0)
 
     private fun open(it: ArcadeItem) {
-        if (busy.containsKey(it.id)) return
+        if (Downloader.busy(it.id)) return
         val e = it.entry
         if ((!it.installed || it.update) && e != null) { download(it, e); return }
         if (!it.installed) return
@@ -351,17 +369,14 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     }
 
     private fun download(it: ArcadeItem, e: CatalogEntry) {
-        busy[it.id] = 0; progress(it)
-        Diag.event("scarica ${it.id} ${e.version}")
-        Thread({
-            val r = try { Installer.install(this, e) { pct -> ui.post { busy[it.id] = pct; progress(it) } }; null } catch (ex: Exception) { ex }
-            ui.post {
-                busy.remove(it.id)
-                if (r != null) { Diag.error("download", "${it.id}: ${Net.friendly(r)}"); AlertDialog.Builder(this).setMessage(Net.friendly(r)).setPositiveButton(android.R.string.ok, null).show() }
-                reloadItems()
-                if (r == null) startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, it.id))
-            }
-        }, "download").start()
+        // in Wi-Fi parte subito; con la connessione dati prima chiede (Downloader)
+        Downloader.request(this, e, "gioco ${e.id}") { r ->
+            if (isFinishing) return@request
+            if (r != null) AlertDialog.Builder(this).setMessage(Net.friendly(r)).setPositiveButton(android.R.string.ok, null).show()
+            reloadItems()
+            if (r == null && WheelKeys.current === this) startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, it.id))
+        }
+        progress(it)
     }
 
     private fun progress(it: ArcadeItem) { paintBadge(it); if (focusedId == it.id) showInfo(it) }
@@ -410,10 +425,11 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         when (state) {
             Emulators.State.READY -> startActivity(Intent(this, RetroActivity::class.java).putExtra(RetroActivity.EXTRA_SYSTEM, sys.id))
             Emulators.State.DOWNLOAD -> catalog.firstOrNull { it.id == sys.packageId }?.let { e ->
-                Thread({
-                    val r = try { Installer.install(this, e) {}; null } catch (ex: Exception) { ex }
-                    ui.post { if (r != null) AlertDialog.Builder(this).setMessage(Net.friendly(r)).setPositiveButton(android.R.string.ok, null).show(); render() }
-                }, "emu").start()
+                Downloader.request(this, e, "emulatore ${sys.id}") { r ->
+                    if (isFinishing) return@request
+                    if (r != null) AlertDialog.Builder(this).setMessage(Net.friendly(r)).setPositiveButton(android.R.string.ok, null).show()
+                    render()
+                }
             }
             Emulators.State.SOON -> {}
         }
@@ -454,7 +470,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
     private fun padEvent(what: String, id: Int) {
         val d = android.view.InputDevice.getDevice(id) ?: return
-        if (PadManager.isPadDevice(d)) Diag.event("pad $what: ${d.name} (vendor ${d.vendorId}, product ${d.productId})")
+        if (PadManager.isPadDevice(d)) Diag.event("pad $what: ${PadLog.family(d.name)} (vendor ${d.vendorId}, product ${d.productId})")
     }
 
     private fun updatePadStatus() {

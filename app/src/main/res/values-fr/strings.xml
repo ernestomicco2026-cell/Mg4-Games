@@ -263,4 +263,19 @@
     <string name="gp_pad_lost">La manette du joueur %1$d s\'est déconnectée.</string>
     <string name="gp_resume_hint">Reconnectez-la et le jeu reprend tout seul, ou appuyez sur A sur une autre manette.</string>
     <string name="two_players">2 joueurs</string>
+    <string name="net_data_title">Connexion données de la voiture</string>
+    <string name="net_data_q">Vous êtes sur la connexion données de la voiture, qui n\'a que peu de Mo. Télécharger quand même %1$s ?</string>
+    <string name="net_switch_q">Le Wi-Fi s\'est coupé et vous êtes sur la connexion données de la voiture, qui n\'a que peu de Mo. Télécharger quand même les %1$s restants ?</string>
+    <string name="net_later">Plus tard</string>
+    <string name="net_download">Télécharger</string>
+    <string name="net_paused">En pause : reprend tout seul en Wi-Fi</string>
+    <string name="net_resume">Reprendre</string>
+    <string name="set_net">Avec la connexion données : demander avant</string>
+    <string name="set_net_sub">En Wi-Fi, jeux et émulateurs se téléchargent tout seuls. Maintenant : %1$s</string>
+    <string name="net_now_wifi">Wi-Fi</string>
+    <string name="net_now_data">connexion données</string>
+    <string name="set_updates">Mises à jour et téléchargements</string>
+    <string name="un_title">Désinstaller MG4 Games ?</string>
+    <string name="un_msg">D\'abord je remets tout comme avant : je retire MG4 Games de l\'accessibilité et, s\'ils sont là, le profil manette et le correctif Bluetooth. Ensuite l\'app est supprimée avec les jeux téléchargés et les sauvegardes.</string>
+    <string name="un_working">Je remets tout comme avant…</string>
 </resources>
