@@ -1,7 +1,7 @@
 {
-  "version": "0.7.1",
-  "apk": "releases/MG4Games-0.7.1.apk",
-  "size": 6256957,
-  "sha256": "2365107d781e68c8c7b5dec404b5886f236ebc7142c5a29d39fab08c93a5665a",
-  "notes": "In Wi-Fi giochi ed emulatori si scaricano da soli; con la connessione dati dell'auto l'app chiede prima, con il peso in MB. Sulle auto nuove i giochi del catalogo compaiono subito. Icona nuova e pulsante Disinstalla rosso che prima rimette tutto com'era."
+  "version": "0.7.2",
+  "apk": "releases/MG4Games-0.7.2.apk",
+  "size": 6307095,
+  "sha256": "dc5444e5ab2154c7c6da8ab5f6da22e3d03bc9b919ac4cd3c45e7b4099e1ec5e",
+  "notes": "Il motore web aggiornato si installa anche da MG4 Games: Kart elettrico e gli altri giochi web funzionano su tutte le auto."
 }

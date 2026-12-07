@@ -64,6 +64,22 @@ object Rete {
     } catch (e: Throwable) { false }
 
     fun name() = if (wifi) "wifi" else "dati"
+
+    /** Per gli scaricamenti grossi (motore web, come MG4 Browser): senza rete non si chiede niente, si riprova. */
+    enum class Kind { WIFI, DATA, NONE }
+    fun kind(c: Context): Kind = try {
+        val cm = c.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val n = cm.activeNetwork
+        val caps = n?.let { cm.getNetworkCapabilities(it) }
+        when {
+            n == null -> Kind.NONE
+            caps == null -> Kind.DATA
+            !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) -> Kind.NONE
+            isWifi(caps) -> Kind.WIFI
+            else -> Kind.DATA
+        }
+    } catch (e: Throwable) { Kind.DATA }
+    fun name(c: Context) = when (kind(c)) { Kind.WIFI -> "wifi"; Kind.DATA -> "dati"; Kind.NONE -> "nessuna rete" }
     fun label() = Txt.s(if (wifi) R.string.net_now_wifi else R.string.net_now_data)
 
     fun askOnData(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ASK, true)

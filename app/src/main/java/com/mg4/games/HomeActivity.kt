@@ -54,6 +54,28 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     private var infoMeta: TextView? = null
     private var infoDesc: TextView? = null
     private var infoAction: TextView? = null
+    private var engineLine: TextView? = null
+
+    /** Motore web: aggiorna la riga in basso e la scheda del gioco selezionato. */
+    private val engineListener: () -> Unit = { updateEngine(); visible().firstOrNull { it.id == focusedId }?.let { showInfo(it) } }
+
+    private fun updateEngine() {
+        val l = engineLine ?: return
+        val mb = { b: Long -> (b / 1048576L).toInt() }
+        val text = when (WebEngine.state) {
+            WebEngine.State.RUNNING -> getString(R.string.wv_progress, mb(WebEngine.done), mb(WebEngine.total), if (WebEngine.total > 0) (WebEngine.done * 100 / WebEngine.total).toInt() else 0)
+            WebEngine.State.PAUSED -> getString(R.string.wv_paused)
+            WebEngine.State.WAIT_GAME -> getString(R.string.wv_wait_game)
+            WebEngine.State.INSTALLING -> getString(R.string.wv_installing)
+            WebEngine.State.FAILED -> WebEngine.failText
+            WebEngine.State.OTHER_APP -> getString(R.string.wv_other)
+            WebEngine.State.NEEDED -> getString(R.string.wv_need, WebEngine.SIZE_MB)
+            else -> ""
+        }
+        l.text = text
+        l.visibility = if (text.isEmpty()) View.GONE else View.VISIBLE
+        l.setTextColor(if (WebEngine.state == WebEngine.State.FAILED) Ask.DANGER else theme.sub)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,6 +86,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         DirectPad.addListener(padListener)
         Downloader.addListener(dlListener)
         Rete.addWifiListener(wifiListener)
+        WebEngine.addListener(engineListener)
         refreshCatalog()
     }
 
@@ -76,7 +99,15 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     /** Torna il Wi-Fi: si scaricano le copertine rimaste indietro. */
     private val wifiListener: () -> Unit = { Thread({ if (Arcade.fetchCovers(this, catalog).isNotEmpty()) ui.post { render() } }, "copertine").start() }
 
-    override fun onResume() { super.onResume(); if (::content.isInitialized) reloadItems() }
+    override fun onResume() {
+        super.onResume()
+        if (::content.isInitialized) reloadItems()
+        // motore web: in Wi-Fi parte da solo, con i dati chiede (una volta per avvio); mai durante una partita
+        WebEngine.onHome(this)
+        updateEngine()
+        // verifica.giochi: una volta per versione, con la Home ferma da 20 s e il motore web aggiornato
+        ui.postDelayed({ if (WheelKeys.current === this) GameCheck.maybeRun(this) }, 20_000)
+    }
 
     private val padListener: () -> Unit = { ui.post { updatePadStatus() } }
 
@@ -85,6 +116,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         DirectPad.removeListener(padListener)
         Downloader.removeListener(dlListener)
         Rete.removeWifiListener(wifiListener)
+        WebEngine.removeListener(engineListener)
         super.onDestroy()
     }
 
@@ -98,7 +130,17 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
             // prima la registrazione dell'auto: alla prima apertura il catalogo arrivava prima e il servizio
             // rispondeva "auto non riconosciuta" (log 0.7.0 di 5 auto nuove), lasciando solo i giochi inclusi
             Registration.ensure(this)
-            val fresh = try { Arcade.refreshCatalog(this) } catch (e: Exception) { Diag.error("catalogo", Net.friendly(e)); null }
+            val fresh = try { Arcade.refreshCatalog(this) } catch (e: Net.HttpError) {
+                // 0.7.2 (auto 832749e3): "auto non riconosciuta" → si rifà la registrazione e si riprova una volta
+                if (e.code == 401 || e.code == 403) {
+                    Diag.event("catalogo: auto non riconosciuta (HTTP ${e.code}), rifaccio la registrazione e riprovo")
+                    Registration.forget(); Registration.ensure(this)
+                    try { Arcade.refreshCatalog(this).also { Diag.put("verifica.catalogo", "✓ letto dopo una nuova registrazione (${it.size} giochi)") } }
+                    catch (x: Exception) { Diag.error("catalogo", Net.friendly(x)); null }
+                } else { Diag.error("catalogo", Net.friendly(e)); null }
+            } catch (e: Exception) { Diag.error("catalogo", Net.friendly(e)); null }
+            if (fresh != null && Diag.get("verifica.catalogo")?.contains("nuova registrazione") != true) Diag.put("verifica.catalogo", "✓ letto (${fresh.size} giochi)")
+            if (fresh == null) Diag.put("verifica.catalogo", if (Rete.kind(this) == Rete.Kind.NONE) "non disponibile (nessuna rete)" else "✗ non letto: " + (Diag.get("errore.ultimo") ?: "").take(120))
             ui.post { offline = fresh == null; if (fresh != null) { catalog = fresh; checkNewGames(fresh) }; reloadItems() }
             val got = Arcade.fetchCovers(this, fresh ?: catalog)
             if (got.isNotEmpty()) ui.post { render() }
@@ -131,7 +173,11 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
         content = FrameLayout(this)
         root.addView(content, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        // 0.7.2: stato del motore web aggiornato (avanzamento, pausa, installazione, errore)
+        engineLine = Ui.text(this, "", 18f, theme.sub).apply { setPadding(dp(110), 0, dp(60), dp(18)); maxLines = 1; ellipsize = TextUtils.TruncateAt.END; visibility = View.GONE }
+        root.addView(engineLine, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         setContentView(root)
+        updateEngine()
         items = Arcade.items(this, catalog)
         buildTabs()
         render()
@@ -341,6 +387,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         infoDesc?.text = it.description
         val pct = pctOf(it.id)
         infoAction?.text = when {
+            WebEngine.blocks(this) -> "A  " + getString(R.string.wv_need, WebEngine.SIZE_MB) + "  —  " + getString(R.string.net_download)
             pct != null -> getString(R.string.arcade_downloading, pct)
             Downloader.paused(it.id) -> "A  " + getString(R.string.net_resume) + "  ·  " + getString(R.string.net_paused)
             !it.installed -> "A  " + getString(R.string.arcade_download) + (it.entry?.let { e -> "  ·  " + size(e.size) } ?: "")
@@ -361,6 +408,12 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
     private fun open(it: ArcadeItem) {
         if (Downloader.busy(it.id)) return
+        // motore web vecchio (66): i giochi web non partono, si scarica prima il motore aggiornato (gli emulatori vanno)
+        if (WebEngine.blocks(this)) {
+            Diag.event("gioco ${it.id}: serve il motore web aggiornato")
+            WebEngine.request(this, it.id.takeIf { _ -> it.installed && !it.update })
+            return
+        }
         val e = it.entry
         if ((!it.installed || it.update) && e != null) { download(it, e); return }
         if (!it.installed) return

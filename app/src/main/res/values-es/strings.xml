@@ -278,4 +278,15 @@
     <string name="un_title">¿Desinstalar MG4 Games?</string>
     <string name="un_msg">Primero dejo todo como estaba: quito MG4 Games de la accesibilidad y, si están, el perfil de mandos y el arreglo Bluetooth. Después se quita la app con los juegos descargados y las partidas.</string>
     <string name="un_working">Dejando todo como estaba…</string>
+    <string name="wv_title">Motor web actualizado</string>
+    <string name="wv_data_q">Los juegos necesitan el motor web actualizado (%1$d MB). Estás con la conexión de datos del coche, que tiene pocos MB. ¿Descargo igualmente? Los emuladores funcionan sin él.</string>
+    <string name="wv_need">Necesita el motor web actualizado (%1$d MB)</string>
+    <string name="wv_progress">Motor web: %1$d de %2$d MB · %3$d%%</string>
+    <string name="wv_paused">Motor web en pausa: se reanuda solo con Wi-Fi</string>
+    <string name="wv_wait_game">Motor web descargado: se instala cuando vuelvas aquí</string>
+    <string name="wv_installing">Motor web: instalando… (puede tardar un minuto)</string>
+    <string name="wv_failed">El motor web no se ha instalado. Lo intentaré en el próximo inicio con Wi-Fi.</string>
+    <string name="wv_space">Espacio insuficiente para el motor web: se necesitan %1$d MB libres.</string>
+    <string name="wv_other">MG4 Browser ya está descargando el motor web: espero a que termine</string>
+    <string name="wv_done">Motor web actualizado</string>
 </resources>

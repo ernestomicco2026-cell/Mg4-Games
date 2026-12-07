@@ -11,7 +11,7 @@
 > *BETA: the app works but is still being tested. Bluetooth pads still need checking in the car; reports come from the logs and the Telegram group.*
 
 <p align="center">
-<a href="releases/MG4Games-0.7.1.apk"><img alt="Scarica / Download 0.7.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.7.2.apk"><img alt="Scarica / Download 0.7.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <img alt="BETA" src="https://img.shields.io/badge/stato%20%2F%20status-BETA-FF7A3D?style=for-the-badge">
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
@@ -177,7 +177,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.7.1.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.7.2.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -188,7 +188,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.7.1.apk
+adb install -r -f MG4Games-0.7.2.apk
 ```
 
 ### MG4 Store
@@ -234,6 +234,10 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.7.2
+- **Motore web aggiornato**: il motore web aggiornato si installa anche da MG4 Games, così Kart elettrico e gli altri giochi web funzionano su tutte le auto. È la stessa WebView 138 di MG4 Browser (243 MB, a pezzi da 8 MB con controllo di ciascuno): se c'è già, non si scarica niente. In Wi-Fi si scarica e si installa da sola alla prima apertura; con la connessione dati l'app chiede prima. Finché manca, la scheda dei giochi web dice "Serve il motore web aggiornato (243 MB) — Scarica"; gli emulatori funzionano anche senza. Non si installa mai durante una partita.
+- **Catalogo**: se il servizio risponde "auto non riconosciuta", l'app rifà la registrazione e riprova una volta.
 
 #### 0.7.1
 - **Wi-Fi o dati**: in Wi-Fi giochi, emulatori e copertine si scaricano da soli. Con la connessione dati dell'auto l'app chiede prima, con il peso in MB ("Più tardi" di serie). Se a metà il Wi-Fi passa ai dati, lo scaricamento va in pausa e l'app chiede; quando torna il Wi-Fi riparte da solo. Nuova voce in **Impostazioni → Sistema**.
@@ -456,7 +460,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.7.1.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.7.2.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -467,7 +471,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.7.1.apk
+adb install -r -f MG4Games-0.7.2.apk
 ```
 
 ### MG4 Store
@@ -513,6 +517,10 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.7.2
+- **Updated web engine**: the updated web engine is now installed by MG4 Games too, so Electric kart and the other web games work on every car. It is the same WebView 138 as MG4 Browser (243 MB, in 8 MB pieces, each one checked): if it is already there, nothing is downloaded. On Wi-Fi it downloads and installs by itself at first start; on the data connection the app asks first. Until it is there, web game cards say "Needs the updated web engine (243 MB) — Download"; emulators work without it. It never installs during a game.
+- **Catalogue**: if the service answers "car not recognised", the app registers again and retries once.
 
 #### 0.7.1
 - **Wi-Fi or data**: on Wi-Fi games, emulators and covers download by themselves. On the car's data connection the app asks first and shows the size in MB ("Later" is the default). If Wi-Fi drops to data halfway through, the download pauses and the app asks; when Wi-Fi is back it resumes by itself. New option in **Settings → System**.

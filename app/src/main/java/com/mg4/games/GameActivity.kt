@@ -49,6 +49,9 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
 
         val game = if (romFile != null) null else GameLibrary.find(this, id)
         if (romFile == null && game == null) { finish(); return }
+        // 0.7.2: con il motore web vecchio i giochi web non partono (restano gli emulatori): si torna alla Home,
+        // dove la scheda propone di scaricare il motore aggiornato
+        if (romFile == null && WebEngine.blocks(this)) { Diag.event("gioco $id non aperto: serve il motore web aggiornato"); finish(); return }
 
         // Giochi inclusi:   /assets/games/<id>/   (lib in /assets/lib/)
         // Giochi scaricati: /dl/games/<id>/       (lib in /dl/lib/, stessa struttura)

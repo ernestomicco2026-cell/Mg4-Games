@@ -278,4 +278,15 @@
     <string name="un_title">Odinstalować MG4 Games?</string>
     <string name="un_msg">Najpierw przywracam wszystko: usuwam MG4 Games z ułatwień dostępu oraz, jeśli są, profil pada i poprawkę Bluetooth. Potem aplikacja zostaje usunięta razem z pobranymi grami i zapisami.</string>
     <string name="un_working">Przywracam ustawienia…</string>
+    <string name="wv_title">Zaktualizowany silnik WWW</string>
+    <string name="wv_data_q">Gry potrzebują zaktualizowanego silnika WWW (%1$d MB). Korzystasz z transmisji danych auta, która ma mało MB. Pobrać mimo to? Emulatory działają bez niego.</string>
+    <string name="wv_need">Wymaga zaktualizowanego silnika WWW (%1$d MB)</string>
+    <string name="wv_progress">Silnik WWW: %1$d z %2$d MB · %3$d%%</string>
+    <string name="wv_paused">Silnik WWW wstrzymany: wznowi się sam przez Wi-Fi</string>
+    <string name="wv_wait_game">Silnik WWW pobrany: zainstaluje się, gdy tu wrócisz</string>
+    <string name="wv_installing">Silnik WWW: instalacja… (może potrwać minutę)</string>
+    <string name="wv_failed">Silnik WWW się nie zainstalował. Spróbuję przy następnym uruchomieniu przez Wi-Fi.</string>
+    <string name="wv_space">Za mało miejsca na silnik WWW: potrzeba %1$d MB wolnego miejsca.</string>
+    <string name="wv_other">MG4 Browser już pobiera silnik WWW: czekam, aż skończy</string>
+    <string name="wv_done">Silnik WWW zaktualizowany</string>
 </resources>

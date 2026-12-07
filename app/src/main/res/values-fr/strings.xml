@@ -278,4 +278,15 @@
     <string name="un_title">Désinstaller MG4 Games ?</string>
     <string name="un_msg">D\'abord je remets tout comme avant : je retire MG4 Games de l\'accessibilité et, s\'ils sont là, le profil manette et le correctif Bluetooth. Ensuite l\'app est supprimée avec les jeux téléchargés et les sauvegardes.</string>
     <string name="un_working">Je remets tout comme avant…</string>
+    <string name="wv_title">Moteur web à jour</string>
+    <string name="wv_data_q">Les jeux ont besoin du moteur web à jour (%1$d Mo). Vous êtes sur la connexion données de la voiture, qui n\'a que peu de Mo. Télécharger quand même ? Les émulateurs marchent sans.</string>
+    <string name="wv_need">Nécessite le moteur web à jour (%1$d Mo)</string>
+    <string name="wv_progress">Moteur web : %1$d sur %2$d Mo · %3$d%%</string>
+    <string name="wv_paused">Moteur web en pause : reprend tout seul en Wi-Fi</string>
+    <string name="wv_wait_game">Moteur web téléchargé : il s\'installe à votre retour ici</string>
+    <string name="wv_installing">Moteur web : installation… (peut prendre une minute)</string>
+    <string name="wv_failed">Le moteur web ne s\'est pas installé. Nouvel essai au prochain démarrage en Wi-Fi.</string>
+    <string name="wv_space">Espace insuffisant pour le moteur web : %1$d Mo libres nécessaires.</string>
+    <string name="wv_other">MG4 Browser télécharge déjà le moteur web : j\'attends qu\'il finisse</string>
+    <string name="wv_done">Moteur web mis à jour</string>
 </resources>

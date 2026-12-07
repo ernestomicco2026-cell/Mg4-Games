@@ -12,6 +12,7 @@ class App : Application() {
         LogUploader.start(this)
         Rete.start(this)
         Downloader.start(this)
+        WebEngine.start(this)
         PadTestFlag.afterBoot(this)
         HidSafety.run(this)
         HidSafety.watch(this)

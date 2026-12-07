@@ -278,4 +278,15 @@
     <string name="un_title">MG4 Games deinstallieren?</string>
     <string name="un_msg">Zuerst stelle ich alles wieder her: MG4 Games verschwindet aus der Bedienungshilfe, dazu das Controller-Profil und der Bluetooth-Fix, falls vorhanden. Dann wird die App mit geladenen Spielen und Spielständen entfernt.</string>
     <string name="un_working">Stelle alles wieder her…</string>
+    <string name="wv_title">Aktuelle Web-Engine</string>
+    <string name="wv_data_q">Die Spiele brauchen die aktuelle Web-Engine (%1$d MB). Du nutzt die mobilen Daten des Autos mit nur wenigen MB. Trotzdem laden? Emulatoren laufen auch ohne.</string>
+    <string name="wv_need">Braucht die aktuelle Web-Engine (%1$d MB)</string>
+    <string name="wv_progress">Web-Engine: %1$d von %2$d MB · %3$d%%</string>
+    <string name="wv_paused">Web-Engine pausiert: geht im WLAN von selbst weiter</string>
+    <string name="wv_wait_game">Web-Engine geladen: wird installiert, wenn du hierher zurückkehrst</string>
+    <string name="wv_installing">Web-Engine: Installation… (kann eine Minute dauern)</string>
+    <string name="wv_failed">Die Web-Engine wurde nicht installiert. Neuer Versuch beim nächsten Start im WLAN.</string>
+    <string name="wv_space">Nicht genug Speicher für die Web-Engine: %1$d MB frei nötig.</string>
+    <string name="wv_other">MG4 Browser lädt die Web-Engine bereits: ich warte, bis er fertig ist</string>
+    <string name="wv_done">Web-Engine aktualisiert</string>
 </resources>

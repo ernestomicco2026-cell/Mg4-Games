@@ -278,4 +278,15 @@
     <string name="un_title">Uninstall MG4 Games?</string>
     <string name="un_msg">First I put everything back as it was: I remove MG4 Games from accessibility and, if present, the pad profile and the Bluetooth fix. Then the app is removed with downloaded games and saves.</string>
     <string name="un_working">Putting everything back…</string>
+    <string name="wv_title">Updated web engine</string>
+    <string name="wv_data_q">Games need the updated web engine (%1$d MB). You are on the car\'s data connection, which has only a few MB. Download anyway? Emulators work without it.</string>
+    <string name="wv_need">Needs the updated web engine (%1$d MB)</string>
+    <string name="wv_progress">Web engine: %1$d of %2$d MB · %3$d%%</string>
+    <string name="wv_paused">Web engine paused: resumes by itself on Wi-Fi</string>
+    <string name="wv_wait_game">Web engine downloaded: it installs when you come back here</string>
+    <string name="wv_installing">Web engine: installing… (this may take a minute)</string>
+    <string name="wv_failed">The web engine was not installed. I will try again at the next start on Wi-Fi.</string>
+    <string name="wv_space">Not enough space for the web engine: %1$d MB free needed.</string>
+    <string name="wv_other">MG4 Browser is already downloading the web engine: waiting for it to finish</string>
+    <string name="wv_done">Web engine updated</string>
 </resources>

@@ -278,4 +278,15 @@
     <string name="un_title">MG4 Games kaldırılsın mı?</string>
     <string name="un_msg">Önce her şeyi eski haline getiririm: MG4 Games\'i erişilebilirlikten, varsa oyun kolu profilini ve Bluetooth düzeltmesini kaldırırım. Sonra uygulama indirilen oyunlar ve kayıtlarla birlikte kaldırılır.</string>
     <string name="un_working">Her şey eski haline getiriliyor…</string>
+    <string name="wv_title">Güncel web motoru</string>
+    <string name="wv_data_q">Oyunlar güncel web motoruna ihtiyaç duyar (%1$d MB). Aracın az MB\'lık mobil verisindesin. Yine de indirilsin mi? Emülatörler onsuz da çalışır.</string>
+    <string name="wv_need">Güncel web motoru gerekli (%1$d MB)</string>
+    <string name="wv_progress">Web motoru: %1$d / %2$d MB · %%%3$d</string>
+    <string name="wv_paused">Web motoru duraklatıldı: Wi-Fi ile kendiliğinden devam eder</string>
+    <string name="wv_wait_game">Web motoru indirildi: buraya döndüğünde kurulur</string>
+    <string name="wv_installing">Web motoru: kuruluyor… (bir dakika sürebilir)</string>
+    <string name="wv_failed">Web motoru kurulamadı. Bir sonraki açılışta Wi-Fi ile yeniden denenecek.</string>
+    <string name="wv_space">Web motoru için yer yetersiz: %1$d MB boş alan gerekli.</string>
+    <string name="wv_other">MG4 Browser web motorunu zaten indiriyor: bitmesini bekliyorum</string>
+    <string name="wv_done">Web motoru güncellendi</string>
 </resources>

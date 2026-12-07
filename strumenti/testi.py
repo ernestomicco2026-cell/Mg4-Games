@@ -582,6 +582,36 @@ T = [
  "Primeiro deixo tudo como estava: tiro o MG4 Games da acessibilidade e, se existirem, o perfil de comandos e a correção Bluetooth. Depois a app é removida com os jogos descarregados e os jogos guardados."),
 ("un_working", "Rimetto tutto com'era…", "Putting everything back…", "Dejando todo como estaba…", "Stelle alles wieder her…", "Je remets tout comme avant…", "Przywracam ustawienia…", "Her şey eski haline getiriliyor…", "A deixar tudo como estava…"),
 
+
+# ---------------------------------------------------------------- 0.7.2: motore web aggiornato (WebView 138, come MG4 Browser)
+("wv_title", "Motore web aggiornato", "Updated web engine", "Motor web actualizado", "Aktuelle Web-Engine", "Moteur web à jour", "Zaktualizowany silnik WWW", "Güncel web motoru", "Motor web atualizado"),
+("wv_data_q", "I giochi hanno bisogno del motore web aggiornato (%1$d MB). Sei collegato con la connessione dati dell'auto, che ha pochi MB. Scarico lo stesso? Gli emulatori funzionano anche senza.",
+ "Games need the updated web engine (%1$d MB). You are on the car's data connection, which has only a few MB. Download anyway? Emulators work without it.",
+ "Los juegos necesitan el motor web actualizado (%1$d MB). Estás con la conexión de datos del coche, que tiene pocos MB. ¿Descargo igualmente? Los emuladores funcionan sin él.",
+ "Die Spiele brauchen die aktuelle Web-Engine (%1$d MB). Du nutzt die mobilen Daten des Autos mit nur wenigen MB. Trotzdem laden? Emulatoren laufen auch ohne.",
+ "Les jeux ont besoin du moteur web à jour (%1$d Mo). Vous êtes sur la connexion données de la voiture, qui n'a que peu de Mo. Télécharger quand même ? Les émulateurs marchent sans.",
+ "Gry potrzebują zaktualizowanego silnika WWW (%1$d MB). Korzystasz z transmisji danych auta, która ma mało MB. Pobrać mimo to? Emulatory działają bez niego.",
+ "Oyunlar güncel web motoruna ihtiyaç duyar (%1$d MB). Aracın az MB'lık mobil verisindesin. Yine de indirilsin mi? Emülatörler onsuz da çalışır.",
+ "Os jogos precisam do motor web atualizado (%1$d MB). Estás na ligação de dados do carro, que tem poucos MB. Descarrego na mesma? Os emuladores funcionam sem ele."),
+("wv_need", "Serve il motore web aggiornato (%1$d MB)", "Needs the updated web engine (%1$d MB)", "Necesita el motor web actualizado (%1$d MB)", "Braucht die aktuelle Web-Engine (%1$d MB)",
+ "Nécessite le moteur web à jour (%1$d Mo)", "Wymaga zaktualizowanego silnika WWW (%1$d MB)", "Güncel web motoru gerekli (%1$d MB)", "Precisa do motor web atualizado (%1$d MB)"),
+("wv_progress", "Motore web: %1$d di %2$d MB · %3$d%%", "Web engine: %1$d of %2$d MB · %3$d%%", "Motor web: %1$d de %2$d MB · %3$d%%", "Web-Engine: %1$d von %2$d MB · %3$d%%",
+ "Moteur web : %1$d sur %2$d Mo · %3$d%%", "Silnik WWW: %1$d z %2$d MB · %3$d%%", "Web motoru: %1$d / %2$d MB · %%%3$d", "Motor web: %1$d de %2$d MB · %3$d%%"),
+("wv_paused", "Motore web in pausa: riprende da solo con il Wi-Fi", "Web engine paused: resumes by itself on Wi-Fi", "Motor web en pausa: se reanuda solo con Wi-Fi", "Web-Engine pausiert: geht im WLAN von selbst weiter",
+ "Moteur web en pause : reprend tout seul en Wi-Fi", "Silnik WWW wstrzymany: wznowi się sam przez Wi-Fi", "Web motoru duraklatıldı: Wi-Fi ile kendiliğinden devam eder", "Motor web em pausa: retoma sozinho com Wi-Fi"),
+("wv_wait_game", "Motore web scaricato: si installa quando torni qui", "Web engine downloaded: it installs when you come back here", "Motor web descargado: se instala cuando vuelvas aquí", "Web-Engine geladen: wird installiert, wenn du hierher zurückkehrst",
+ "Moteur web téléchargé : il s'installe à votre retour ici", "Silnik WWW pobrany: zainstaluje się, gdy tu wrócisz", "Web motoru indirildi: buraya döndüğünde kurulur", "Motor web descarregado: instala-se quando voltares aqui"),
+("wv_installing", "Motore web: installazione… (può volerci un minuto)", "Web engine: installing… (this may take a minute)", "Motor web: instalando… (puede tardar un minuto)", "Web-Engine: Installation… (kann eine Minute dauern)",
+ "Moteur web : installation… (peut prendre une minute)", "Silnik WWW: instalacja… (może potrwać minutę)", "Web motoru: kuruluyor… (bir dakika sürebilir)", "Motor web: a instalar… (pode demorar um minuto)"),
+("wv_failed", "Il motore web non si è installato. Riprovo al prossimo avvio in Wi-Fi.", "The web engine was not installed. I will try again at the next start on Wi-Fi.", "El motor web no se ha instalado. Lo intentaré en el próximo inicio con Wi-Fi.",
+ "Die Web-Engine wurde nicht installiert. Neuer Versuch beim nächsten Start im WLAN.", "Le moteur web ne s'est pas installé. Nouvel essai au prochain démarrage en Wi-Fi.", "Silnik WWW się nie zainstalował. Spróbuję przy następnym uruchomieniu przez Wi-Fi.",
+ "Web motoru kurulamadı. Bir sonraki açılışta Wi-Fi ile yeniden denenecek.", "O motor web não foi instalado. Volto a tentar no próximo arranque com Wi-Fi."),
+("wv_space", "Spazio insufficiente per il motore web: servono %1$d MB liberi.", "Not enough space for the web engine: %1$d MB free needed.", "Espacio insuficiente para el motor web: se necesitan %1$d MB libres.", "Nicht genug Speicher für die Web-Engine: %1$d MB frei nötig.",
+ "Espace insuffisant pour le moteur web : %1$d Mo libres nécessaires.", "Za mało miejsca na silnik WWW: potrzeba %1$d MB wolnego miejsca.", "Web motoru için yer yetersiz: %1$d MB boş alan gerekli.", "Espaço insuficiente para o motor web: são precisos %1$d MB livres."),
+("wv_other", "MG4 Browser sta già scaricando il motore web: aspetto che finisca", "MG4 Browser is already downloading the web engine: waiting for it to finish", "MG4 Browser ya está descargando el motor web: espero a que termine", "MG4 Browser lädt die Web-Engine bereits: ich warte, bis er fertig ist",
+ "MG4 Browser télécharge déjà le moteur web : j'attends qu'il finisse", "MG4 Browser już pobiera silnik WWW: czekam, aż skończy", "MG4 Browser web motorunu zaten indiriyor: bitmesini bekliyorum", "O MG4 Browser já está a descarregar o motor web: espero que termine"),
+("wv_done", "Motore web aggiornato", "Web engine updated", "Motor web actualizado", "Web-Engine aktualisiert", "Moteur web mis à jour", "Silnik WWW zaktualizowany", "Web motoru güncellendi", "Motor web atualizado"),
+
 ]
 
 if __name__ == "__main__":

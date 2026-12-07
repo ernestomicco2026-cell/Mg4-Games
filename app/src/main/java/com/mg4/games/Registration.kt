@@ -30,6 +30,9 @@ object Registration {
         }
     }
 
+    /** Il servizio ha detto "auto non riconosciuta": la prossima ensure() rifà la registrazione. */
+    fun forget() = synchronized(lock) { done = false }
+
     fun startInBackground(ctx: Context) {
         val app = ctx.applicationContext
         Thread({ ensure(app) }, "mg4-registra").start()
