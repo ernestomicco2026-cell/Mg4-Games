@@ -97,7 +97,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     }
 
     /** Torna il Wi-Fi: si scaricano le copertine rimaste indietro. */
-    private val wifiListener: () -> Unit = { Thread({ if (Arcade.fetchCovers(this, catalog).isNotEmpty()) ui.post { render() } }, "copertine").start() }
+    private val wifiListener: () -> Unit = { Thread({ if (Arcade.fetchCovers(this, catalog).isNotEmpty()) ui.post { render() }; scheduleCoverRetry() }, "copertine").start() }
 
     override fun onResume() {
         super.onResume()
@@ -117,6 +117,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         Downloader.removeListener(dlListener)
         Rete.removeWifiListener(wifiListener)
         WebEngine.removeListener(engineListener)
+        ui.removeCallbacks(coverRetry)
         super.onDestroy()
     }
 
@@ -144,7 +145,22 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
             ui.post { offline = fresh == null; if (fresh != null) { catalog = fresh; checkNewGames(fresh) }; reloadItems() }
             val got = Arcade.fetchCovers(this, fresh ?: catalog)
             if (got.isNotEmpty()) ui.post { render() }
+            scheduleCoverRetry()
         }, "catalogo").start()
+    }
+
+    /** 0.7.3: le icone che non sono arrivate si riprovano da sole, con attese crescenti, finché la Home è aperta. */
+    private val coverRetry = Runnable {
+        Thread({
+            val got = Arcade.fetchCovers(this, catalog)
+            if (got.isNotEmpty()) ui.post { if (!isFinishing) render() }
+            scheduleCoverRetry()
+        }, "copertine").start()
+    }
+
+    private fun scheduleCoverRetry() {
+        val wait = Arcade.nextCoverRetry(this, catalog) ?: return
+        ui.post { ui.removeCallbacks(coverRetry); if (!isFinishing) ui.postDelayed(coverRetry, wait) }
     }
 
     private fun reloadItems() { items = Arcade.items(this, catalog); buildTabs(); render() }

@@ -289,4 +289,13 @@
     <string name="wv_space">Espacio insuficiente para el motor web: se necesitan %1$d MB libres.</string>
     <string name="wv_other">MG4 Browser ya está descargando el motor web: espero a que termine</string>
     <string name="wv_done">Motor web actualizado</string>
+    <string name="gp_crash_reopen">El juego se ha cerrado, lo vuelvo a abrir</string>
+    <string name="gp_crash_back">El juego se ha cerrado otra vez: vuelvo a la lista de juegos</string>
+    <string name="bt_paired_press_home">%1$s está emparejado. Ahora pulsa el botón Home (o PS) del mando: se conecta solo.</string>
+    <string name="bt_paired_not_connected">%1$s está emparejado pero no se ha conectado. Apágalo y enciéndelo con el botón Home (o PS); si sigue sin ir, pulsa A aquí para probar desde el coche.</string>
+    <string name="bt_pair_failed_hint">No se ha podido emparejar %1$s. %2$s Luego inténtalo de nuevo.</string>
+    <string name="bt_hint_switch">Mando Switch: mantén pulsado el botón de sincronización hasta que las luces se muevan.</string>
+    <string name="bt_hint_xbox">Mando Xbox: mantén pulsado el botón de emparejamiento de arriba hasta que el logo parpadee rápido.</string>
+    <string name="bt_hint_ps">Mando PS4/PS5: mantén pulsados Share (o Crear) y PS hasta que la luz parpadee rápido.</string>
+    <string name="bt_hint_generic">Pon el mando en modo emparejamiento: normalmente se mantiene pulsado un botón hasta que la luz parpadea rápido.</string>
 </resources>

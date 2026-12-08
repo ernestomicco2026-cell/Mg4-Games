@@ -1,7 +1,7 @@
 {
-  "version": "0.7.2",
-  "apk": "releases/MG4Games-0.7.2.apk",
-  "size": 6307095,
-  "sha256": "dc5444e5ab2154c7c6da8ab5f6da22e3d03bc9b919ac4cd3c45e7b4099e1ec5e",
-  "notes": "Il motore web aggiornato si installa anche da MG4 Games: Kart elettrico e gli altri giochi web funzionano su tutte le auto."
+  "version": "0.7.3",
+  "apk": "releases/MG4Games-0.7.3.apk",
+  "size": 6331100,
+  "sha256": "23270bc970b4c8fbf3f49543cbaa11450f0202a5185dd1233a92f4fa8a32f8ba",
+  "notes": "Correttiva: i giochi non si chiudono più male e si riaprono da soli dopo un crash del motore web, le icone mancanti arrivano da sole, i pad Bluetooth si collegano dopo l'accoppiamento premendo Home/PS."
 }

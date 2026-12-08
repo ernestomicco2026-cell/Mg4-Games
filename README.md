@@ -11,7 +11,7 @@
 > *BETA: the app works but is still being tested. Bluetooth pads still need checking in the car; reports come from the logs and the Telegram group.*
 
 <p align="center">
-<a href="releases/MG4Games-0.7.2.apk"><img alt="Scarica / Download 0.7.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.7.3.apk"><img alt="Scarica / Download 0.7.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <img alt="BETA" src="https://img.shields.io/badge/stato%20%2F%20status-BETA-FF7A3D?style=for-the-badge">
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
@@ -177,7 +177,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.7.2.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.7.3.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -188,7 +188,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.7.2.apk
+adb install -r -f MG4Games-0.7.3.apk
 ```
 
 ### MG4 Store
@@ -234,6 +234,12 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.7.3
+- **Giochi che si chiudevano**: il "crash" del motore web visto nei log arrivava alla chiusura del gioco, perché la pagina veniva distrutta mentre era ancora sullo schermo. Ora il gioco si chiude nell'ordine giusto. Se il motore web si ferma davvero durante una partita, l'app non si chiude più: scrive "Il gioco si è chiuso, lo riapro" e lo riapre una volta; se succede di nuovo subito, torna all'elenco dei giochi.
+- **Icone dei giochi**: se un'icona non arriva, al suo posto c'è quella di riserva e l'app riprova da sola dopo 2, 10, 30 e 120 minuti, solo quando c'è rete. Le icone scaricate restano sull'auto. Attesa più lunga per le reti lente dell'auto; nel log al massimo una riga al giorno per icona.
+- **Pad Bluetooth**: dopo l'accoppiamento l'app non chiama più il pad nello stesso momento in cui il pad chiama l'auto, perché i due tentativi si bloccavano a vicenda. Ora l'app aspetta: basta premere Home (o PS) sul pad. Un solo tentativo alla volta, mai durante un accoppiamento. I pad ricordati si ricollegano quando li accendi; il tasto A nella schermata del pad prova ancora a chiamarlo dall'auto. Se l'accoppiamento non riesce, l'app lo dice e spiega come mettere in accoppiamento quel tipo di pad (Switch, Xbox, PS); il pad viene dimenticato una volta sola, mai da solo di continuo. Il Bluetooth dell'auto non viene toccato e il telefono resta collegato.
+- **Log e verifiche**: nuove verifiche sui crash dei giochi, sulle icone e sull'accoppiamento dei pad; righe dei pad più chiare, sempre con gli ultimi 4 caratteri soltanto.
 
 #### 0.7.2
 - **Motore web aggiornato**: il motore web aggiornato si installa anche da MG4 Games, così Kart elettrico e gli altri giochi web funzionano su tutte le auto. È la stessa WebView 138 di MG4 Browser (243 MB, a pezzi da 8 MB con controllo di ciascuno): se c'è già, non si scarica niente. In Wi-Fi si scarica e si installa da sola alla prima apertura; con la connessione dati l'app chiede prima. Finché manca, la scheda dei giochi web dice "Serve il motore web aggiornato (243 MB) — Scarica"; gli emulatori funzionano anche senza. Non si installa mai durante una partita.
@@ -460,7 +466,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.7.2.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.7.3.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -471,7 +477,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.7.2.apk
+adb install -r -f MG4Games-0.7.3.apk
 ```
 
 ### MG4 Store
@@ -517,6 +523,12 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.7.3
+- **Games closing**: the web engine "crash" seen in the logs happened when a game was closed, because the page was destroyed while still on screen. Games now close in the right order. If the web engine really stops during a game, the app no longer closes: it shows "The game closed, reopening it" and reopens it once; if it happens again straight away, it goes back to the game list.
+- **Game icons**: if an icon does not arrive, a fallback icon is shown and the app retries by itself after 2, 10, 30 and 120 minutes, only when there is a network. Downloaded icons stay on the car. Longer wait for the car's slow networks; at most one log line per day per icon.
+- **Bluetooth pads**: after pairing the app no longer calls the pad at the same moment the pad calls the car, because the two attempts blocked each other. The app now waits: just press Home (or PS) on the pad. One attempt at a time, never during pairing. Remembered pads reconnect when you switch them on; the A button on the pad screen still tries to call it from the car. If pairing fails, the app says so and explains how to put that kind of pad in pairing mode (Switch, Xbox, PS); the pad is forgotten only once, never over and over by itself. The car's Bluetooth is not touched and the phone stays connected.
+- **Logs and checks**: new checks for game crashes, icons and pad pairing; clearer pad lines, always with the last 4 characters only.
 
 #### 0.7.2
 - **Updated web engine**: the updated web engine is now installed by MG4 Games too, so Electric kart and the other web games work on every car. It is the same WebView 138 as MG4 Browser (243 MB, in 8 MB pieces, each one checked): if it is already there, nothing is downloaded. On Wi-Fi it downloads and installs by itself at first start; on the data connection the app asks first. Until it is there, web game cards say "Needs the updated web engine (243 MB) — Download"; emulators work without it. It never installs during a game.

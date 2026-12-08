@@ -91,10 +91,11 @@ object Net {
      * Se [resume] e [dest] contiene già una parte, chiede solo il resto (Range); se il servizio manda tutto il file
      * da capo (200 invece di 206), si riparte da zero. [stop] si controlla durante la lettura.
      */
-    fun download(ctx: Context, path: String, dest: File, maxBytes: Long, resume: Boolean = false, stop: () -> Boolean = { false }, progress: (Long) -> Unit) {
+    fun download(ctx: Context, path: String, dest: File, maxBytes: Long, resume: Boolean = false, stop: () -> Boolean = { false },
+                 timeoutMs: Int = TIMEOUT, progress: (Long) -> Unit) {
         val have = if (resume && dest.isFile) dest.length() else 0L
         if (!resume) dest.delete()
-        val c = open(catalogUrl(ctx) + "/" + path.trimStart('/'))
+        val c = open(catalogUrl(ctx) + "/" + path.trimStart('/'), timeoutMs)
         c.setRequestProperty("X-Auto-Id", autoId(ctx))
         if (have > 0) c.setRequestProperty("Range", "bytes=$have-")
         // se la rete cambia durante la lettura (es. Wi-Fi → dati) la connessione si chiude subito invece di aspettare
@@ -156,14 +157,14 @@ object Net {
         }
     }
 
-    private fun open(url: String): HttpURLConnection {
+    private fun open(url: String, timeoutMs: Int = TIMEOUT): HttpURLConnection {
         val u = URL(url)
         // solo nella versione di prova (debug, mai consegnata): server locale dell'emulatore in http
         val localTest = BuildConfig.DEBUG && u.protocol == "http" && u.host == "10.0.2.2"
         if (u.protocol != "https" && !localTest) throw IOException(Txt.s(R.string.net_https))
         return (u.openConnection() as HttpURLConnection).apply {
-            connectTimeout = TIMEOUT
-            readTimeout = TIMEOUT
+            connectTimeout = timeoutMs
+            readTimeout = timeoutMs
             useCaches = false
             setRequestProperty("User-Agent", "MG4Games/" + BuildConfig.VERSION_NAME)
         }

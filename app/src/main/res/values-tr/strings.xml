@@ -289,4 +289,13 @@
     <string name="wv_space">Web motoru için yer yetersiz: %1$d MB boş alan gerekli.</string>
     <string name="wv_other">MG4 Browser web motorunu zaten indiriyor: bitmesini bekliyorum</string>
     <string name="wv_done">Web motoru güncellendi</string>
+    <string name="gp_crash_reopen">Oyun kapandı, yeniden açıyorum</string>
+    <string name="gp_crash_back">Oyun yine kapandı: oyun listesine dönüyorum</string>
+    <string name="bt_paired_press_home">%1$s eşleşti. Şimdi kolun Home (veya PS) tuşuna bas: kendiliğinden bağlanır.</string>
+    <string name="bt_paired_not_connected">%1$s eşleşti ama bağlanmadı. Home (veya PS) tuşuyla kapatıp yeniden aç; yine olmazsa araçtan denemek için burada A\'ya bas.</string>
+    <string name="bt_pair_failed_hint">%1$s ile eşleşme başarısız. %2$s Sonra yeniden dene.</string>
+    <string name="bt_hint_switch">Switch kolu: ışıklar kayana kadar küçük eşleme tuşunu basılı tut.</string>
+    <string name="bt_hint_xbox">Xbox kolu: logo hızlı yanıp sönene kadar üstteki eşleme tuşunu basılı tut.</string>
+    <string name="bt_hint_ps">PS4/PS5 kolu: ışık hızlı yanıp sönene kadar Share (veya Oluştur) ve PS tuşlarını basılı tut.</string>
+    <string name="bt_hint_generic">Kolu eşleme moduna al: genelde ışık hızlı yanıp sönene kadar bir tuş basılı tutulur.</string>
 </resources>

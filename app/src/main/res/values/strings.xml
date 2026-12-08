@@ -289,4 +289,13 @@
     <string name="wv_space">Spazio insufficiente per il motore web: servono %1$d MB liberi.</string>
     <string name="wv_other">MG4 Browser sta già scaricando il motore web: aspetto che finisca</string>
     <string name="wv_done">Motore web aggiornato</string>
+    <string name="gp_crash_reopen">Il gioco si è chiuso, lo riapro</string>
+    <string name="gp_crash_back">Il gioco si è chiuso di nuovo: torno all\'elenco dei giochi</string>
+    <string name="bt_paired_press_home">%1$s è accoppiato. Ora premi il tasto Home (o PS) del pad: si collega da solo.</string>
+    <string name="bt_paired_not_connected">%1$s è accoppiato ma non si è collegato. Spegnilo e riaccendilo con il tasto Home (o PS); se ancora non va, premi A qui per provare dall\'auto.</string>
+    <string name="bt_pair_failed_hint">Accoppiamento non riuscito con %1$s. %2$s Poi riprova.</string>
+    <string name="bt_hint_switch">Pad Switch: tieni premuto il tastino di sincronizzazione finché le luci scorrono.</string>
+    <string name="bt_hint_xbox">Pad Xbox: tieni premuto il tasto di accoppiamento in alto finché il logo lampeggia veloce.</string>
+    <string name="bt_hint_ps">Pad PS4/PS5: tieni premuti Share (o Crea) e PS finché la luce lampeggia veloce.</string>
+    <string name="bt_hint_generic">Metti il pad in modalità accoppiamento: di solito si tiene premuto un tasto finché la luce lampeggia veloce.</string>
 </resources>

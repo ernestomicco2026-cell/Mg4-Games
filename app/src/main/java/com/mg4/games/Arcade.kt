@@ -77,26 +77,71 @@ object Arcade {
     }
 
     /** Bloccante: scarica le icone che mancano. Restituisce gli id scaricati. */
+    /** Attese tra un tentativo e l'altro per un'icona che non arriva: 2 min, 10 min, 30 min, poi ogni 2 ore. */
+    private val COVER_WAITS = longArrayOf(2, 10, 30, 120).map { it * 60_000L }
+    /** La rete dell'auto è lenta: per le icone 30 s invece di 15 (log 07/12: SocketTimeoutException). */
+    private const val COVER_TIMEOUT = 30_000
+
+    /**
+     * Scarica le icone che mancano; restano salvate sull'auto (cartella delle copertine). Le icone che non arrivano
+     * si riprovano da sole con attese crescenti e solo con la rete; nel log una riga al giorno per icona.
+     * I pacchetti degli emulatori (emu-*) non hanno bisogno della copertina: hanno le icone dentro l'app.
+     */
     fun fetchCovers(ctx: Context, catalog: List<CatalogEntry>): List<String> {
         val got = ArrayList<String>()
+        val wanted = catalog.filter { it.cover.isNotEmpty() && !it.id.startsWith("emu-") }
         // le copertine pesano fino a ~400 KB l'una: con la connessione dati dell'auto si aspetta il Wi-Fi
         if (!Rete.wifi) {
-            val missing = catalog.count { it.cover.isNotEmpty() && cover(ctx, it.id) == null }
+            val missing = wanted.count { cover(ctx, it.id) == null }
             if (missing > 0) Diag.event("aggiornamento.rete: dati · $missing copertine rimandate al Wi-Fi")
+            verifyCovers(ctx, wanted)
             return got
         }
-        for (e in catalog) {
-            if (e.cover.isEmpty() || cover(ctx, e.id) != null) continue
+        val sp = ctx.getSharedPreferences("icone", Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+        for (e in wanted) {
+            if (cover(ctx, e.id) != null) continue
+            if (now < sp.getLong("prossimo_${e.id}", 0L)) continue
+            if (Rete.kind(ctx) == Rete.Kind.NONE) break
             val f = File(coverDir(ctx), "${e.id}.png")
             try {
                 val tmp = File(f.path + ".tmp")
-                Net.download(ctx, e.cover, tmp, 2L * 1024 * 1024) {}
-                if (BitmapFactory.decodeFile(tmp.path) != null) { tmp.renameTo(f); got.add(e.id) } else tmp.delete()
+                Net.download(ctx, e.cover, tmp, 2L * 1024 * 1024, timeoutMs = COVER_TIMEOUT) {}
+                if (BitmapFactory.decodeFile(tmp.path) != null) {
+                    tmp.renameTo(f); got.add(e.id)
+                    sp.edit().remove("tentativi_${e.id}").remove("prossimo_${e.id}").apply()
+                } else tmp.delete()
             } catch (ex: Exception) {
-                Diag.error("icone", "${e.id}: ${ex.javaClass.simpleName}")
+                val n = sp.getInt("tentativi_${e.id}", 0)
+                val wait = COVER_WAITS[minOf(n, COVER_WAITS.size - 1)]
+                sp.edit().putInt("tentativi_${e.id}", n + 1).putLong("prossimo_${e.id}", now + wait).apply()
+                if (sp.getString("log_${e.id}", "") != today) {   // una riga al giorno per icona
+                    sp.edit().putString("log_${e.id}", today).apply()
+                    Diag.error("icone", "${e.id}: ${ex.javaClass.simpleName} (riprovo da solo tra ${wait / 60_000} min)")
+                }
             }
         }
+        verifyCovers(ctx, wanted)
         return got
+    }
+
+    /** Tra quanti ms conviene riprovare le icone che mancano (null = nessuna in attesa). */
+    fun nextCoverRetry(ctx: Context, catalog: List<CatalogEntry>): Long? {
+        // senza Wi-Fi (o senza rete) niente giri a vuoto: ci pensa il ritorno del Wi-Fi a riprovarle
+        if (!Rete.wifi || Rete.kind(ctx) == Rete.Kind.NONE) return null
+        val sp = ctx.getSharedPreferences("icone", Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        return catalog.filter { it.cover.isNotEmpty() && !it.id.startsWith("emu-") && cover(ctx, it.id) == null }
+            .map { (sp.getLong("prossimo_${it.id}", 0L) - now).coerceAtLeast(COVER_WAITS[0]) }.minOrNull()
+    }
+
+    /** verifica.icone: quante icone ci sono e quante sono ancora quella di riserva (non è un errore: arrivano da sole). */
+    private fun verifyCovers(ctx: Context, wanted: List<CatalogEntry>) {
+        if (wanted.isEmpty()) return
+        val missing = wanted.filter { cover(ctx, it.id) == null }.map { it.id }
+        Diag.put("verifica.icone", if (missing.isEmpty()) "✓ ${wanted.size} icone presenti"
+            else "✓ ${wanted.size - missing.size} icone presenti, ${missing.size} di riserva in attesa di rete (${missing.take(5).joinToString(", ")})")
     }
 
     fun emuIcon(ctx: Context, sys: String): Bitmap? = try {

@@ -243,6 +243,7 @@ class BtPadActivity : Activity() {
             else -> {
                 status = getString(R.string.bt_pairing, nameOf(d))
                 hidFallbackDone = false
+                DirectPad.pairingWindow(60_000)   // durante l'accoppiamento niente tentativi in uscita
                 // la ricerca deve essere davvero ferma prima di associare, altrimenti alcuni stack rifiutano subito
                 ui.postDelayed({ bond(d) }, 1500)
             }
@@ -293,12 +294,20 @@ class BtPadActivity : Activity() {
                     Diag.event("bt pad: stato associazione ${logName(it)} = ${bondName(s)}" +
                         if (s == BluetoothDevice.BOND_NONE && reason >= 0) " (motivo $reason: ${reasonName(reason)})" else "")
                     if (s == BluetoothDevice.BOND_BONDED) {
-                        // aspettare che l'auto finisca di leggere i servizi del pad: collegarsi subito
-                        // fa fallire la lettura del profilo pad (log 0.4.10, errore SDP 7)
-                        status = getString(R.string.bt_paired_wait, nameOf(it))
+                        // 0.7.3 (log 07/12): appena accoppiato è il pad a chiamare l'auto; se lo chiamiamo noi nello
+                        // stesso momento i due tentativi si rovinano a vicenda. Si aspetta lui, e niente tentativi in uscita.
                         hidTries = 0
                         val dev = it
-                        ui.postDelayed({ hidConnect(dev); build() }, 4000)
+                        DirectPad.pairingWindow(20_000)
+                        status = getString(R.string.bt_paired_press_home, nameOf(dev))
+                        Diag.event("pad.bt: accoppiato ${PadLog.tag(dev.name, dev.address)}, aspetto 20 s che il pad si colleghi da solo")
+                        ui.postDelayed({
+                            if (isFinishing) return@postDelayed
+                            if (DirectPad.isConnected(dev.address)) return@postDelayed
+                            Diag.event("pad.bt: ${PadLog.tag(dev.name, dev.address)} accoppiato ma non collegato dopo 20 s: chiedo di riaccenderlo")
+                            status = getString(R.string.bt_paired_not_connected, nameOf(dev))
+                            build()
+                        }, 20_000)
                     } else if (s == BluetoothDevice.BOND_NONE && it.address == focusAddr) {
                         if (!hidFallbackDone) {
                             // secondo tentativo, sempre in Bluetooth classico, dopo una pausa
@@ -307,7 +316,11 @@ class BtPadActivity : Activity() {
                             val dev = it
                             ui.postDelayed({ bond(dev) }, 2500)
                         } else {
-                            status = getString(R.string.bt_pair_mode_wrong, nameOf(it))
+                            // accoppiamento fallito due volte: si dimentica UNA volta e si spiega cosa fare
+                            Diag.event("pad.bt: accoppiamento con ${PadLog.tag(it.name, it.address)} non riuscito (motivo $reason: ${reasonName(reason)}), lo dimentico una volta")
+                            Diag.put("verifica.pad", "✗ accoppiamento non riuscito con ${PadLog.tag(it.name, it.address)} (motivo $reason)")
+                            if (it.address in DirectPad.remembered()) DirectPad.forget(it.address)
+                            status = getString(R.string.bt_pair_failed_hint, nameOf(it), pairHint(it))
                         }
                     }
                     build()
@@ -329,6 +342,14 @@ class BtPadActivity : Activity() {
                 }
             }
         }
+    }
+
+    /** Come mettere il pad in modalità accoppiamento, secondo il tipo. */
+    private fun pairHint(d: BluetoothDevice): String = when (PadLog.family(d.name)) {
+        "Switch" -> getString(R.string.bt_hint_switch)
+        "Xbox" -> getString(R.string.bt_hint_xbox)
+        "PS4", "PS5", "PS4/PS5" -> getString(R.string.bt_hint_ps)
+        else -> getString(R.string.bt_hint_generic)
     }
 
     private fun reasonName(r: Int) = when (r) {

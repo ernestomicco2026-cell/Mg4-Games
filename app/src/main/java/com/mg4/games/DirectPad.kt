@@ -68,6 +68,28 @@ object DirectPad {
     data class Snap(val id: Int, val key: String, val label: String, val tag: String, val keys: FloatArray, val axes: FloatArray)
 
     private val sessions = CopyOnWriteArrayList<Session>()
+    /**
+     * 0.7.3 (log 36dff2b7 del 07/12): un collegamento in uscita sullo stesso canale (0x11) lascia nello stack Bluetooth
+     * dell'auto una registrazione "in uscita" che poi intercetta il pad quando è lui a chiamare (Service ID 55,
+     * is_orig 1, poi l2c_link_timeout). Quindi: con i canali in ascolto attivi non si chiama il pad in automatico,
+     * un solo tentativo alla volta, e dopo ogni tentativo in uscita i canali in ascolto si riaprono.
+     */
+    @Volatile var listening = false
+        private set
+    @Volatile private var servers: Pair<BluetoothServerSocket, BluetoothServerSocket>? = null
+    @Volatile private var relistenWhy: String? = null
+    @Volatile private var pairingUntil = 0L
+    private var waitLogged = false
+    private val reopenTimes = java.util.ArrayDeque<Long>()
+
+    /** Chiude i canali in ascolto: il ciclo di ascolto li riapre subito, registrati di nuovo da zero. */
+    fun relisten(why: String) {
+        relistenWhy = why
+        servers?.let { closeQuiet(it.first); closeQuiet(it.second) }
+    }
+
+    /** Accoppiamento in corso o appena finito: per [ms] niente collegamenti in uscita, si aspetta che il pad chiami. */
+    fun pairingWindow(ms: Long) { pairingUntil = SystemClock.elapsedRealtime() + ms }
     private val connecting = ConcurrentHashMap.newKeySet<String>()
     private val quietFails = ConcurrentHashMap<String, Int>()
     private val refusedLogged = ConcurrentHashMap.newKeySet<String>()
@@ -148,6 +170,12 @@ object DirectPad {
     /** Solo con MG4 Games in primo piano: un pad ricordato, associato e non collegato, uno alla volta. */
     private fun reconnectRound() {
         if (WheelKeys.current == null || sessions.size >= MAX || connecting.isNotEmpty()) return
+        if (SystemClock.elapsedRealtime() < pairingUntil) return
+        // con i canali in ascolto è il pad a chiamare l'auto quando si accende: chiamarlo noi rovina l'ascolto
+        if (listening) {
+            if (!waitLogged && remembered().isNotEmpty()) { waitLogged = true; Diag.event("pad.bt: ricollegamento: aspetto che il pad chiami l'auto (canali in ascolto), nessun tentativo in uscita") }
+            return
+        }
         val a = BtAdapter.get() ?: return
         if (!a.isEnabled || a.isDiscovering) return
         for (addr in remembered()) {
@@ -180,6 +208,9 @@ object DirectPad {
             if (!quiet) { Diag.event("pad.bt: $tag non è un pad, non lo collego"); changed(Txt.s(R.string.dp_not_pad), fail = true) }
             return
         }
+        // un solo tentativo alla volta, mai durante un accoppiamento
+        if (connecting.isNotEmpty()) { if (!quiet) Diag.event("pad.bt: tentativo verso $tag non avviato: ce n'è già uno in corso"); return }
+        if (quiet && SystemClock.elapsedRealtime() < pairingUntil) return
         if (!connecting.add(d.address)) return
         remember(d)
         Thread({
@@ -189,11 +220,13 @@ object DirectPad {
             var last: Throwable? = null
             for (t in 1..tries) {
                 try {
+                    Diag.event("pad.bt: tentativo in uscita $t/$tries verso $tag")
                     BtAdapter.get()?.cancelDiscovery()
                     val c = open(d, PSM_CTRL)
                     val i = try { open(d, PSM_INTR) } catch (e: IOException) { closeQuiet(c); throw e }
                     connecting.remove(d.address)
                     quietFails.remove(d.address)
+                    relisten("dopo un collegamento in uscita riuscito")
                     session(c, i, d, label, if (quiet) "ricollegato dall'app" else "in uscita, tentativo $t")
                     return@Thread
                 } catch (e: Throwable) {
@@ -205,6 +238,7 @@ object DirectPad {
                 }
             }
             connecting.remove(d.address)
+            relisten("dopo un tentativo in uscita non riuscito")
             val e = last ?: IOException("?")
             if (quiet) {
                 val n = (quietFails[d.address] ?: 0) + 1
@@ -258,11 +292,13 @@ object DirectPad {
                     SystemClock.sleep(30_000); continue
                 }
                 warned = false
+                this.servers = servers
+                listening = true
                 Diag.event("pad diretto: in ascolto sui canali 0x11 e 0x13")
-                var errors = 0
-                while (errors < 3) {
+                while (true) {
+                    var c: BluetoothSocket? = null
                     try {
-                        val c = servers.first.accept()
+                        c = servers.first.accept()
                         val d = c.remoteDevice
                         if (!isPad(d)) {
                             closeQuiet(c)
@@ -270,24 +306,38 @@ object DirectPad {
                             if (refusedLogged.add(d.address)) Diag.event("pad.bt: rifiutato un collegamento in entrata da un dispositivo che non è un pad (${PadLog.tag(null, d.address)})")
                             continue
                         }
+                        Diag.event("pad.bt: il pad ${PadLog.tag(d.name, d.address)} chiama l'auto (canale 0x11), aspetto il canale 0x13")
                         val i = servers.second.accept(15_000)
-                        errors = 0
                         if (i.remoteDevice.address != d.address || isConnected(d.address) || sessions.size >= MAX) {
                             closeQuiet(c); closeQuiet(i); continue
                         }
                         remember(d)
                         quietFails.remove(d.address)
                         val label = d.name ?: Txt.s(R.string.pad_bt)
-                        Thread({ session(c, i, d, label, "in entrata") }, "pad-diretto-entrata").start()
+                        val cc = c
+                        c = null
+                        Thread({ session(cc, i, d, label, "in entrata") }, "pad-diretto-entrata").start()
                     } catch (e: Throwable) {
-                        errors++
-                        SystemClock.sleep(2_000)
+                        // chiusi da noi (relisten) o dal Bluetooth: si riaprono SUBITO (prima: dopo 3 errori e 9 s,
+                        // e intanto il pad che chiamava trovava i canali chiusi)
+                        // (anche il canale 0x13 che non arriva entro 15 s: si chiude il primo e si riapre tutto)
+                        c?.let { closeQuiet(it) }
+                        break
                     }
                 }
-                // tre errori di fila: il Bluetooth si è riavviato, si riaprono i canali
+                listening = false
+                this.servers = null
                 closeQuiet(servers.first); closeQuiet(servers.second)
-                Diag.event("pad diretto: canali in ascolto chiusi, li riapro")
-                SystemClock.sleep(3_000)
+                val why = relistenWhy ?: "il Bluetooth li ha chiusi"
+                relistenWhy = null
+                // niente raffiche: al massimo 6 riaperture al minuto, poi una pausa di 30 s
+                val now = SystemClock.elapsedRealtime()
+                synchronized(reopenTimes) {
+                    reopenTimes.addLast(now)
+                    while (reopenTimes.isNotEmpty() && now - reopenTimes.first > 60_000) reopenTimes.removeFirst()
+                }
+                Diag.event("pad diretto: canali in ascolto chiusi ($why), li riapro")
+                SystemClock.sleep(if (reopenTimes.size > 6) 30_000 else 1_000)
             }
         }, "pad-diretto-ascolto").apply { isDaemon = true; start() }
     }

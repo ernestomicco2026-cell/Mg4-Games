@@ -10,6 +10,8 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
@@ -64,7 +66,46 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             .addPathHandler("/rom/", RomPathHandler(romFile))
             .build()
 
-        web = WebView(this)
+        gameId = id
+        gameVersion = game?.version ?: (emu?.name ?: "")
+        openedAt = System.currentTimeMillis()
+        Diag.event(if (romFile != null) "apre emulatore ${emu?.name}" else "apre gioco $id ${game?.version}")
+        gameUrl = if (romFile != null) "https://$HOST/" + Emulators.page(emu ?: Emulators.SYSTEMS[0]) + "?rom=" + Uri.encode("/rom/corrente." + romFile.extension.lowercase())
+            else "https://$HOST/${if (game!!.downloaded) "dl" else "assets"}/games/$id/index.html"
+        webLoader = loader
+        web = createWeb()
+        root = android.widget.FrameLayout(this)
+        root.addView(web)
+        root.addView(buildPauseOverlay())
+        crashMsg = Ui.text(this, "", 26f, 0xFFFFFFFF.toInt(), true).apply {
+            gravity = android.view.Gravity.CENTER
+            background = Ui.round(0xE6111318.toInt(), Ui.dp(this@GameActivity, 24).toFloat())
+            setPadding(Ui.dp(this@GameActivity, 40), Ui.dp(this@GameActivity, 26), Ui.dp(this@GameActivity, 40), Ui.dp(this@GameActivity, 26))
+            visibility = View.GONE
+        }
+        root.addView(crashMsg, android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER))
+        setContentView(root)
+        web.loadUrl(gameUrl)
+        web.requestFocus()
+
+        (getSystemService(INPUT_SERVICE) as InputManager).registerInputDeviceListener(this, null)
+    }
+
+    private var gameUrl = ""
+    private var gameVersion = ""
+    private lateinit var webLoader: WebViewAssetLoader
+    private lateinit var root: android.widget.FrameLayout
+    private lateinit var crashMsg: TextView
+    /** Crash del motore web di fila in questa partita (0.7.3): al primo si riapre, al secondo si torna all'elenco. */
+    private var crashes = 0
+    private var reopenedAt = 0L
+    @Volatile private var closing = false
+
+    /** WebView del gioco, con le sue impostazioni; si rifà uguale dopo un crash del processo grafico. */
+    private fun createWeb(): WebView {
+        val id = gameId
+        val loader = webLoader
+        val web = WebView(this)
         web.setBackgroundColor(Color.BLACK)
         web.isFocusable = true
         web.isFocusableInTouchMode = true
@@ -79,9 +120,6 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             useWideViewPort = true
             loadWithOverviewMode = true
         }
-        gameId = id
-        openedAt = System.currentTimeMillis()
-        Diag.event(if (romFile != null) "apre emulatore ${emu?.name}" else "apre gioco $id ${game?.version}")
         web.webChromeClient = object : android.webkit.WebChromeClient() {
             override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
                 if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR && jsErrors < 30) {
@@ -94,9 +132,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         }
         web.webViewClient = object : WebViewClient() {
             override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
-                Diag.error("webview $id", if (detail.didCrash()) "processo grafico andato in crash" else "processo grafico chiuso per memoria")
-                finish()
-                return true
+                renderGone(view, detail.didCrash())
+                return true   // l'app non si chiude mai per questo
             }
 
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
@@ -109,20 +146,47 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
                 request.url.host != HOST
         }
         web.addJavascriptInterface(Host(), "MG4Host")
-        val root = android.widget.FrameLayout(this)
-        root.addView(web)
-        root.addView(buildPauseOverlay())
-        setContentView(root)
-        if (romFile != null) {
-            web.loadUrl("https://$HOST/" + Emulators.page(emu ?: Emulators.SYSTEMS[0]) + "?rom=" + Uri.encode("/rom/corrente." + romFile.extension.lowercase()))
-        } else {
-            val base = if (game!!.downloaded) "dl" else "assets"
-            web.loadUrl("https://$HOST/$base/games/$id/index.html")
-        }
-        web.requestFocus()
-
-        (getSystemService(INPUT_SERVICE) as InputManager).registerInputDeviceListener(this, null)
+        return web
     }
+
+    /**
+     * Il processo grafico del motore web si è chiuso (crash o memoria). Mai schermo nero né app chiusa:
+     * si toglie la WebView rotta, se ne fa una nuova e si riapre il gioco UNA volta; al secondo crash di fila
+     * si torna all'elenco. Durante la chiusura del gioco è normale e non conta.
+     */
+    private fun renderGone(view: WebView, crashed: Boolean) {
+        if (closing || isFinishing || isDestroyed) { Diag.event("chiude gioco $gameId: processo grafico chiuso insieme al gioco (normale)"); return }
+        val now = System.currentTimeMillis()
+        if (crashes > 0 && now - reopenedAt > 5 * 60_000L) crashes = 0   // 5 minuti di gioco senza crash: si riparte da zero
+        crashes++
+        val sec = (now - (if (reopenedAt > 0) reopenedAt else openedAt)) / 1000
+        val mi = android.app.ActivityManager.MemoryInfo()
+        (getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager).getMemoryInfo(mi)
+        val reopen = crashes == 1
+        val line = "$gameId $gameVersion · ${sec} s di gioco · memoria libera ${mi.availMem / 1048576} MB" +
+            (if (mi.lowMemory) " (poca)" else "") + " · " + (if (crashed) "crash" else "chiuso per memoria") + " · riaperto " + (if (reopen) "sì" else "no")
+        Diag.put("gioco.crash", line)
+        Diag.event("gioco.crash: $line")
+        Diag.put("verifica.giochiWeb", if (reopen) "✓ crash del motore in $gameId dopo $sec s, gioco riaperto" else "✗ $gameId: due crash di fila, tornato all'elenco")
+        try { root.removeView(view); view.destroy() } catch (e: Throwable) {}
+        if (!reopen) {
+            showCrashMsg(getString(R.string.gp_crash_back))
+            ui.postDelayed({ if (!isFinishing) finish() }, 2500)
+            return
+        }
+        showCrashMsg(getString(R.string.gp_crash_reopen))
+        reopenedAt = now
+        ui.postDelayed({
+            if (isFinishing || isDestroyed) return@postDelayed
+            web = createWeb()
+            root.addView(web, 0)
+            web.loadUrl(gameUrl)
+            web.requestFocus()
+            ui.postDelayed({ crashMsg.visibility = View.GONE }, 1500)
+        }, 1200)
+    }
+
+    private fun showCrashMsg(t: String) { crashMsg.text = t; crashMsg.visibility = View.VISIBLE; crashMsg.bringToFront() }
 
     /** Serve solo la ROM scelta dall'utente, a un indirizzo fisso. Nient'altro della memoria. */
     private class RomPathHandler(private val rom: java.io.File?) : WebViewAssetLoader.PathHandler {
@@ -379,6 +443,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         web.requestFocus()
     }
 
+    override fun finish() { closing = true; super.finish() }
+
     override fun onDestroy() {
         if (gameId.isNotEmpty()) {
             val sec = (System.currentTimeMillis() - openedAt) / 1000
@@ -386,10 +452,18 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             LogUploader.requestNow()
         }
         (getSystemService(INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
+        closing = true
         if (::web.isInitialized) {
-            web.removeJavascriptInterface("MG4Host")
-            web.destroy()
+            try {
+                (web.parent as? ViewGroup)?.removeView(web)
+                web.stopLoading()
+                web.onPause()
+                web.removeJavascriptInterface("MG4Host")
+                web.destroy()
+            } catch (e: Throwable) { Diag.error("chiusura gioco", e.javaClass.simpleName) }
         }
+        if (gameId.isNotEmpty() && crashes == 0)
+            Diag.put("verifica.giochiWeb", "✓ nessun crash del motore web (ultimo gioco: $gameId, ${(System.currentTimeMillis() - openedAt) / 1000} s)")
         super.onDestroy()
     }
 

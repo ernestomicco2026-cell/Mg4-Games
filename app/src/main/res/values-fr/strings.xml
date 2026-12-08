@@ -289,4 +289,13 @@
     <string name="wv_space">Espace insuffisant pour le moteur web : %1$d Mo libres nécessaires.</string>
     <string name="wv_other">MG4 Browser télécharge déjà le moteur web : j\'attends qu\'il finisse</string>
     <string name="wv_done">Moteur web mis à jour</string>
+    <string name="gp_crash_reopen">Le jeu s\'est fermé, je le rouvre</string>
+    <string name="gp_crash_back">Le jeu s\'est encore fermé : retour à la liste des jeux</string>
+    <string name="bt_paired_press_home">%1$s est appairée. Appuyez maintenant sur le bouton Home (ou PS) de la manette : elle se connecte toute seule.</string>
+    <string name="bt_paired_not_connected">%1$s est appairée mais ne s\'est pas connectée. Éteignez-la puis rallumez-la avec le bouton Home (ou PS) ; sinon, appuyez sur A ici pour essayer depuis la voiture.</string>
+    <string name="bt_pair_failed_hint">Échec de l\'appairage avec %1$s. %2$s Puis réessayez.</string>
+    <string name="bt_hint_switch">Manette Switch : maintenez le petit bouton de synchronisation jusqu\'à ce que les lumières défilent.</string>
+    <string name="bt_hint_xbox">Manette Xbox : maintenez le bouton d\'appairage en haut jusqu\'à ce que le logo clignote vite.</string>
+    <string name="bt_hint_ps">Manette PS4/PS5 : maintenez Share (ou Créer) et PS jusqu\'à ce que la lumière clignote vite.</string>
+    <string name="bt_hint_generic">Mettez la manette en mode appairage : en général on maintient un bouton jusqu\'à ce que la lumière clignote vite.</string>
 </resources>

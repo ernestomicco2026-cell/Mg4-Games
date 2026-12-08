@@ -289,4 +289,13 @@
     <string name="wv_space">Nicht genug Speicher für die Web-Engine: %1$d MB frei nötig.</string>
     <string name="wv_other">MG4 Browser lädt die Web-Engine bereits: ich warte, bis er fertig ist</string>
     <string name="wv_done">Web-Engine aktualisiert</string>
+    <string name="gp_crash_reopen">Das Spiel wurde beendet, ich öffne es neu</string>
+    <string name="gp_crash_back">Das Spiel wurde erneut beendet: zurück zur Spieleliste</string>
+    <string name="bt_paired_press_home">%1$s ist gekoppelt. Drücke jetzt die Home- (oder PS-)Taste des Controllers: er verbindet sich selbst.</string>
+    <string name="bt_paired_not_connected">%1$s ist gekoppelt, hat sich aber nicht verbunden. Schalte ihn mit der Home- (oder PS-)Taste aus und wieder ein; klappt es nicht, drücke hier A, um es vom Auto aus zu versuchen.</string>
+    <string name="bt_pair_failed_hint">Kopplung mit %1$s fehlgeschlagen. %2$s Dann erneut versuchen.</string>
+    <string name="bt_hint_switch">Switch-Controller: halte die kleine Sync-Taste gedrückt, bis die Lichter laufen.</string>
+    <string name="bt_hint_xbox">Xbox-Controller: halte die Kopplungstaste oben gedrückt, bis das Logo schnell blinkt.</string>
+    <string name="bt_hint_ps">PS4/PS5-Controller: halte Share (oder Create) und PS gedrückt, bis das Licht schnell blinkt.</string>
+    <string name="bt_hint_generic">Versetze den Controller in den Kopplungsmodus: meist eine Taste halten, bis das Licht schnell blinkt.</string>
 </resources>

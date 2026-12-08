@@ -289,4 +289,13 @@
     <string name="wv_space">Espaço insuficiente para o motor web: são precisos %1$d MB livres.</string>
     <string name="wv_other">O MG4 Browser já está a descarregar o motor web: espero que termine</string>
     <string name="wv_done">Motor web atualizado</string>
+    <string name="gp_crash_reopen">O jogo fechou-se, vou reabri-lo</string>
+    <string name="gp_crash_back">O jogo fechou-se outra vez: volto à lista de jogos</string>
+    <string name="bt_paired_press_home">%1$s está emparelhado. Agora carrega no botão Home (ou PS) do comando: liga-se sozinho.</string>
+    <string name="bt_paired_not_connected">%1$s está emparelhado mas não se ligou. Desliga-o e volta a ligá-lo com o botão Home (ou PS); se continuar sem dar, carrega em A aqui para tentar a partir do carro.</string>
+    <string name="bt_pair_failed_hint">Não foi possível emparelhar %1$s. %2$s Depois tenta outra vez.</string>
+    <string name="bt_hint_switch">Comando Switch: mantém premido o botão de sincronização até as luzes correrem.</string>
+    <string name="bt_hint_xbox">Comando Xbox: mantém premido o botão de emparelhamento em cima até o logótipo piscar depressa.</string>
+    <string name="bt_hint_ps">Comando PS4/PS5: mantém premidos Share (ou Criar) e PS até a luz piscar depressa.</string>
+    <string name="bt_hint_generic">Põe o comando em modo de emparelhamento: normalmente mantém-se um botão premido até a luz piscar depressa.</string>
 </resources>

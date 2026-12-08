@@ -289,4 +289,13 @@
     <string name="wv_space">Not enough space for the web engine: %1$d MB free needed.</string>
     <string name="wv_other">MG4 Browser is already downloading the web engine: waiting for it to finish</string>
     <string name="wv_done">Web engine updated</string>
+    <string name="gp_crash_reopen">The game closed, reopening it</string>
+    <string name="gp_crash_back">The game closed again: back to the game list</string>
+    <string name="bt_paired_press_home">%1$s is paired. Now press the pad\'s Home (or PS) button: it connects by itself.</string>
+    <string name="bt_paired_not_connected">%1$s is paired but did not connect. Turn it off and on again with the Home (or PS) button; if it still fails, press A here to try from the car.</string>
+    <string name="bt_pair_failed_hint">Pairing with %1$s failed. %2$s Then try again.</string>
+    <string name="bt_hint_switch">Switch pad: hold the small sync button until the lights run.</string>
+    <string name="bt_hint_xbox">Xbox pad: hold the pair button on top until the logo flashes fast.</string>
+    <string name="bt_hint_ps">PS4/PS5 pad: hold Share (or Create) and PS until the light flashes fast.</string>
+    <string name="bt_hint_generic">Put the pad in pairing mode: usually you hold a button until the light flashes fast.</string>
 </resources>
