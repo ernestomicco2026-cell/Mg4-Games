@@ -43,6 +43,11 @@
     <uses-feature android:name="android.hardware.gamepad" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
+    <!-- 0.7.4: servizio dell'auto per marcia e velocità (solo letture, come il MG4 Launcher) -->
+    <queries>
+        <package android:name="com.saicmotor.service.vehicle" />
+    </queries>
+
     <application
         android:name=".App"
         android:allowBackup="false"

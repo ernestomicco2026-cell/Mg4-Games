@@ -54,6 +54,12 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         // 0.7.2: con il motore web vecchio i giochi web non partono (restano gli emulatori): si torna alla Home,
         // dove la scheda propone di scaricare il motore aggiornato
         if (romFile == null && WebEngine.blocks(this)) { Diag.event("gioco $id non aperto: serve il motore web aggiornato"); finish(); return }
+        // 0.7.4: si gioca solo ad auto ferma; in marcia non si apre nessun gioco nuovo
+        if (Guida.inMarciaOra()) {
+            Diag.event("guida: gioco $id non aperto, auto in marcia (${Guida.stato.fonte.log}, marcia ${Guida.stato.marciaNome()}, ${Guida.stato.kmhNome()})")
+            android.widget.Toast.makeText(this, R.string.drive_only_parked, android.widget.Toast.LENGTH_LONG).show()
+            finish(); return
+        }
 
         // Giochi inclusi:   /assets/games/<id>/   (lib in /assets/lib/)
         // Giochi scaricati: /dl/games/<id>/       (lib in /dl/lib/, stessa struttura)
@@ -77,6 +83,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         root = android.widget.FrameLayout(this)
         root.addView(web)
         root.addView(buildPauseOverlay())
+        root.addView(buildDriveOverlay())
         crashMsg = Ui.text(this, "", 26f, 0xFFFFFFFF.toInt(), true).apply {
             gravity = android.view.Gravity.CENTER
             background = Ui.round(0xE6111318.toInt(), Ui.dp(this@GameActivity, 24).toFloat())
@@ -85,8 +92,12 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         }
         root.addView(crashMsg, android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER))
         setContentView(root)
-        web.loadUrl(gameUrl)
+        // 0.7.4: il gioco si carica solo con una lettura recente che dice «auto ferma»; prima resta nero (al massimo 3 s
+        // all'avvio delle letture), in marcia resta sotto il velo finché l'auto non è ferma in P
+        if (Guida.fermaOra()) web.loadUrl(gameUrl) else { pendingLoad = true; Diag.event("gioco $id: aspetto la lettura di marcia e velocità prima di caricarlo") }
+        lastFreshAt = android.os.SystemClock.uptimeMillis()
         web.requestFocus()
+        if (romFile == null && WebEngine.oldEngineWarning(this)) showOldEngineNote()
 
         (getSystemService(INPUT_SERVICE) as InputManager).registerInputDeviceListener(this, null)
     }
@@ -139,7 +150,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 // Solo i file dell'app: niente richieste verso internet per ora.
                 if (request.url.host != HOST) return WebResourceResponse("text/plain", "utf-8", null)
-                return loader.shouldInterceptRequest(request.url)
+                val r = loader.shouldInterceptRequest(request.url) ?: return null
+                return if ((request.url.path ?: "").endsWith(".html")) withDriveScript(r) else r
             }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
@@ -180,13 +192,27 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             if (isFinishing || isDestroyed) return@postDelayed
             web = createWeb()
             root.addView(web, 0)
-            web.loadUrl(gameUrl)
+            if (drivePaused || pendingLoad) pendingLoad = true else web.loadUrl(gameUrl)
             web.requestFocus()
             ui.postDelayed({ crashMsg.visibility = View.GONE }, 1500)
         }, 1200)
     }
 
     private fun showCrashMsg(t: String) { crashMsg.text = t; crashMsg.visibility = View.VISIBLE; crashMsg.bringToFront() }
+
+    /**
+     * 0.7.4: ogni pagina di gioco carica per prima /assets/lib/mg4guida.js, che ferma e riprende l'audio del gioco
+     * (AudioContext e audio/video) quando l'auto va in marcia. Se qualcosa non va, la pagina resta quella originale.
+     */
+    private fun withDriveScript(r: WebResourceResponse): WebResourceResponse = try {
+        val html = r.data.use { it.readBytes().toString(Charsets.UTF_8) }
+        val tag = "<script src=\"/assets/lib/mg4guida.js\"></script>"
+        val m = Regex("<head[^>]*>", RegexOption.IGNORE_CASE).find(html)
+        val out = if (m != null) html.substring(0, m.range.last + 1) + tag + html.substring(m.range.last + 1) else tag + html
+        WebResourceResponse("text/html", "utf-8", java.io.ByteArrayInputStream(out.toByteArray(Charsets.UTF_8)))
+    } catch (e: Throwable) {
+        Diag.error("mg4guida", e.javaClass.simpleName); r
+    }
 
     /** Serve solo la ROM scelta dall'utente, a un indirizzo fisso. Nient'altro della memoria. */
     private class RomPathHandler(private val rom: java.io.File?) : WebViewAssetLoader.PathHandler {
@@ -273,11 +299,18 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     private var exitAsked = false
 
     override fun onWheelKey(code: Int, down: Boolean) {
+        if (drivePaused || pendingLoad) return
         pads.wheel(WheelKeys.padButton(code), down)
         if (down && seenKeys.add(code)) Diag.event("volante usato nel gioco: tasto $code")
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (drivePaused || pendingLoad) {
+            if (event.keyCode == KeyEvent.KEYCODE_BACK || event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE || event.keyCode == KeyEvent.KEYCODE_BUTTON_B) {
+                if (event.action == KeyEvent.ACTION_UP) finish()
+            }
+            return true
+        }
         if (WheelKeys.fromActivity(this, event)) return true
         // Uscita col pad, per i giochi che non hanno un'uscita propria:
         // tasto Home del pad, oppure Select e Start premuti insieme.
@@ -308,6 +341,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     }
 
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
+        if (drivePaused || pendingLoad) return true
         if (pads.onMotion(ev)) return true
         return super.dispatchGenericMotionEvent(ev)
     }
@@ -336,12 +370,15 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         ui.removeCallbacks(watch)
         callJs("window.mg4OnPause && mg4OnPause()")
         if (::web.isInitialized) web.onPause()
+        // timer di tutta l'app: con il gioco in secondo piano non restano fermi per le altre schermate
+        if (::web.isInitialized && drivePaused) web.resumeTimers()
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
-        if (::web.isInitialized && !padPaused) web.onResume()
+        if (::web.isInitialized && !padPaused && !drivePaused) web.onResume()
+        if (::web.isInitialized && drivePaused && !pendingLoad) web.pauseTimers()
         hideBars()
         watching = true
         ui.post(watch)
@@ -393,7 +430,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     private val watch = object : Runnable {
         override fun run() {
             if (!watching) return
-            checkPads()
+            checkDrive()
+            if (!drivePaused && !pendingLoad) checkPads()
             ui.postDelayed(this, 300)
         }
     }
@@ -437,10 +475,99 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         padPaused = false
         lostKey = null
         pauseBox.visibility = View.GONE
+        if (drivePaused) return
         web.onResume()
         callJs("window.mg4OnResume && mg4OnResume()")
         Diag.event("pad.giocatori: si riprende il gioco $gameId ($why)")
         web.requestFocus()
+    }
+
+    // --- 0.7.4: solo ad auto ferma. In marcia il gioco va in pausa sotto un velo; da fermi in P riprende ---
+
+    private var drivePaused = false
+    private var pendingLoad = false
+    private var lastFreshAt = 0L
+    private lateinit var driveBox: View
+
+    private fun buildDriveOverlay(): View {
+        val t = Theme.of(this)
+        val box = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER
+            setBackgroundColor(0xF0000000.toInt())
+            visibility = View.GONE
+            isClickable = true
+        }
+        val card = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
+            background = Ui.round(t.panel, Ui.dp(this@GameActivity, 24).toFloat())
+            setPadding(Ui.dp(this@GameActivity, 48), Ui.dp(this@GameActivity, 30), Ui.dp(this@GameActivity, 48), Ui.dp(this@GameActivity, 30))
+        }
+        card.addView(Ui.text(this, getString(R.string.drive_only_parked), 34f, t.text, true).apply { gravity = android.view.Gravity.CENTER })
+        card.addView(Ui.text(this, getString(R.string.drive_resume_hint), 20f, t.sub).apply {
+            gravity = android.view.Gravity.CENTER; setPadding(0, Ui.dp(this@GameActivity, 12), 0, 0)
+        })
+        box.addView(card, android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        driveBox = box
+        return box
+    }
+
+    /** Ogni 300 ms mentre il gioco è in primo piano (le letture vere sono una al secondo, in Guida). */
+    private fun checkDrive() {
+        val now = android.os.SystemClock.uptimeMillis()
+        val ferma = Guida.fermaOra()
+        val marcia = Guida.inMarciaOra()
+        if (ferma || marcia) lastFreshAt = now
+        when {
+            marcia && !drivePaused -> pauseForDrive("auto in marcia")
+            // nessuna lettura recente per più di 5 s durante il gioco: per sicurezza si considera in marcia
+            !ferma && !marcia && !drivePaused && now - lastFreshAt > 5000 -> pauseForDrive("nessuna lettura di marcia e velocità")
+            ferma && drivePaused -> resumeFromDrive()
+            ferma && pendingLoad -> { pendingLoad = false; if (::web.isInitialized) { web.loadUrl(gameUrl); web.requestFocus() } }
+        }
+    }
+
+    private fun pauseForDrive(why: String) {
+        drivePaused = true
+        driveBox.visibility = View.VISIBLE
+        driveBox.bringToFront()
+        if (!pendingLoad && ::web.isInitialized) {
+            callJs("window.mg4OnPause && mg4OnPause()")
+            web.evaluateJavascript("(window.mg4Stop ? (mg4Stop(), 'ferma') : 'assente')") { r ->
+                Diag.event("guida: audio del gioco $gameId: " + if (r?.contains("ferma") == true) "fermato" else "pausa audio non presente nella pagina")
+            }
+            web.onPause()
+            web.pauseTimers()
+        }
+        val s = Guida.stato
+        Guida.pausaInMarcia()
+        Diag.event("guida: gioco $gameId in pausa ($why; fonte ${s.fonte.log}, marcia ${s.marciaNome()}, ${s.kmhNome()})")
+    }
+
+    private fun resumeFromDrive() {
+        drivePaused = false
+        driveBox.visibility = View.GONE
+        web.resumeTimers()   // i timer del motore web sono di tutta l'app: si riaccendono sempre
+        if (pendingLoad) { pendingLoad = false; web.loadUrl(gameUrl); web.requestFocus(); Diag.event("guida: auto ferma in P, carico il gioco $gameId"); return }
+        callJs("window.mg4Go && mg4Go()")
+        if (!padPaused) {
+            web.onResume()
+            callJs("window.mg4OnResume && mg4OnResume()")
+            web.requestFocus()
+        }
+        Diag.event("guida: auto ferma in P, riprende il gioco $gameId")
+    }
+
+    /** Motore web vecchio (66): una riga in alto per 8 s, perché alcuni giochi non partono. */
+    private fun showOldEngineNote() {
+        val note = Ui.text(this, getString(R.string.gp_old_engine), 18f, 0xFFFFFFFF.toInt()).apply {
+            background = Ui.round(0xE6111318.toInt(), Ui.dp(this@GameActivity, 18).toFloat())
+            setPadding(Ui.dp(this@GameActivity, 24), Ui.dp(this@GameActivity, 10), Ui.dp(this@GameActivity, 24), Ui.dp(this@GameActivity, 10))
+        }
+        root.addView(note, android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL).apply { topMargin = Ui.dp(this@GameActivity, 20) })
+        ui.postDelayed({ root.removeView(note) }, 8000)
     }
 
     override fun finish() { closing = true; super.finish() }
@@ -452,12 +579,14 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             LogUploader.requestNow()
         }
         (getSystemService(INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
+        ui.removeCallbacksAndMessages(null)
         closing = true
         if (::web.isInitialized) {
             try {
                 (web.parent as? ViewGroup)?.removeView(web)
                 web.stopLoading()
                 web.onPause()
+                if (drivePaused) web.resumeTimers()
                 web.removeJavascriptInterface("MG4Host")
                 web.destroy()
             } catch (e: Throwable) { Diag.error("chiusura gioco", e.javaClass.simpleName) }

@@ -28,6 +28,37 @@ object Ui {
         v.clipToOutline = true
     }
 
+    /**
+     * 0.7.4: pulsante tondo del modello MG4 (X di chiusura e ingranaggio), uguale al MG4 Launcher
+     * (docs/modello-x-ingranaggio.md del launcher): cerchio pieno 64 dp col colore «chip», icona 30 dp col colore del
+     * testo, lieve scurimento al tocco. Col pad, quando è selezionato, prende il bordo caldo come le altre voci.
+     */
+    fun iconButton(c: Context, t: Theme, res: Int, description: String, click: (View) -> Unit): android.widget.FrameLayout {
+        val f = android.widget.FrameLayout(c)
+        fun paint(focused: Boolean, pressed: Boolean) {
+            val bg = if (focused) t.warmBg else if (pressed) t.track else t.chip
+            f.background = round(bg, dp(c, 32).toFloat(), t.warm, if (focused) dp(c, 3) else 0)
+        }
+        paint(false, false)
+        f.contentDescription = description
+        f.addView(android.widget.ImageView(c).apply {
+            setImageResource(res)
+            setColorFilter(t.text)
+        }, android.widget.FrameLayout.LayoutParams(dp(c, 30), dp(c, 30), android.view.Gravity.CENTER))
+        f.layoutParams = android.widget.LinearLayout.LayoutParams(dp(c, 64), dp(c, 64))
+        f.isClickable = true; f.isFocusable = true
+        f.setOnFocusChangeListener { _, fo -> paint(fo, false) }
+        f.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> paint(v.isFocused, true)
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> paint(v.isFocused, false)
+            }
+            false
+        }
+        f.setOnClickListener(click)
+        return f
+    }
+
     /** Selezione col pad: la tessera cresce un po' e prende il bordo caldo della palette. */
     fun focusable(v: View, frame: View, theme: Theme, radius: Float, base: Int, onFocus: (() -> Unit)? = null) {
         v.isFocusable = true; v.isClickable = true

@@ -298,4 +298,10 @@
     <string name="bt_hint_xbox">Mando Xbox: mantén pulsado el botón de emparejamiento de arriba hasta que el logo parpadee rápido.</string>
     <string name="bt_hint_ps">Mando PS4/PS5: mantén pulsados Share (o Crear) y PS hasta que la luz parpadee rápido.</string>
     <string name="bt_hint_generic">Pon el mando en modo emparejamiento: normalmente se mantiene pulsado un botón hasta que la luz parpadea rápido.</string>
+    <string name="drive_only_parked">Solo con el coche parado</string>
+    <string name="drive_resume_hint">El juego se reanuda solo cuando el coche está parado en P.</string>
+    <string name="drive_reboot_parked_only">Solo con el coche parado: pon la P y detente, luego inténtalo de nuevo.</string>
+    <string name="gp_old_engine">Motor web antiguo: algunos juegos podrían no arrancar. Actualízalo desde la pantalla principal.</string>
+    <string name="close">Cerrar</string>
+    <string name="settings_desc">Ajustes</string>
 </resources>

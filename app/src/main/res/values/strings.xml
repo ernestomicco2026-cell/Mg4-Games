@@ -298,4 +298,10 @@
     <string name="bt_hint_xbox">Pad Xbox: tieni premuto il tasto di accoppiamento in alto finché il logo lampeggia veloce.</string>
     <string name="bt_hint_ps">Pad PS4/PS5: tieni premuti Share (o Crea) e PS finché la luce lampeggia veloce.</string>
     <string name="bt_hint_generic">Metti il pad in modalità accoppiamento: di solito si tiene premuto un tasto finché la luce lampeggia veloce.</string>
+    <string name="drive_only_parked">Solo ad auto ferma</string>
+    <string name="drive_resume_hint">Il gioco riprende da solo quando l\'auto è ferma in P.</string>
+    <string name="drive_reboot_parked_only">Solo ad auto ferma: metti la P e fermati, poi riprova.</string>
+    <string name="gp_old_engine">Motore web vecchio: alcuni giochi potrebbero non partire. Aggiornalo dalla schermata principale.</string>
+    <string name="close">Chiudi</string>
+    <string name="settings_desc">Impostazioni</string>
 </resources>

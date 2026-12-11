@@ -298,4 +298,10 @@
     <string name="bt_hint_xbox">Xbox kolu: logo hızlı yanıp sönene kadar üstteki eşleme tuşunu basılı tut.</string>
     <string name="bt_hint_ps">PS4/PS5 kolu: ışık hızlı yanıp sönene kadar Share (veya Oluştur) ve PS tuşlarını basılı tut.</string>
     <string name="bt_hint_generic">Kolu eşleme moduna al: genelde ışık hızlı yanıp sönene kadar bir tuş basılı tutulur.</string>
+    <string name="drive_only_parked">Yalnızca araç dururken</string>
+    <string name="drive_resume_hint">Araç P\'de durduğunda oyun kendiliğinden devam eder.</string>
+    <string name="drive_reboot_parked_only">Yalnızca araç dururken: P\'ye al ve dur, sonra yeniden dene.</string>
+    <string name="gp_old_engine">Eski web motoru: bazı oyunlar açılmayabilir. Ana ekrandan güncelle.</string>
+    <string name="close">Kapat</string>
+    <string name="settings_desc">Ayarlar</string>
 </resources>

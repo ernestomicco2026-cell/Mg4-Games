@@ -585,7 +585,14 @@ class BtPadActivity : Activity() {
     private fun confirmReboot() = dialog(
         R.string.bt_reboot_q, R.string.bt_reboot_msg, R.string.bt_reboot_ok
     ) {
-        if (!SystemHid.reboot(this)) { status = getString(R.string.bt_reboot_denied); build() }
+        Thread({
+            val r = SystemHid.reboot(applicationContext)
+            if (r != SystemHid.Riavvio.FATTO) runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                status = getString(if (r == SystemHid.Riavvio.SOLO_DA_FERMI) R.string.drive_reboot_parked_only else R.string.bt_reboot_denied)
+                build()
+            }
+        }, "riavvio").start()
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {

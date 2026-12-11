@@ -179,12 +179,9 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         top.addView(tabsRow, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         padStatus = Ui.text(this, "", 16f, theme.sub).apply { setPadding(dp(12), 0, dp(18), 0); maxLines = 1; ellipsize = TextUtils.TruncateAt.END; gravity = Gravity.END }
         top.addView(padStatus, LinearLayout.LayoutParams(dp(320), ViewGroup.LayoutParams.WRAP_CONTENT))
-        gear = Ui.text(this, "⚙", 24f, theme.text).apply { gravity = Gravity.CENTER; setPadding(dp(18), dp(8), dp(18), dp(8)) }
-        paintTab(gear, false, false)
-        gear.isFocusable = true; gear.isClickable = true
-        gear.setOnFocusChangeListener { v, f -> paintTab(v, f, false) }
-        gear.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
-        top.addView(gear)
+        // 0.7.4: ingranaggio del modello MG4 (stesso disegno, misura e colori del launcher), ultimo della riga
+        gear = Ui.iconButton(this, theme, R.drawable.ic_gear, getString(R.string.settings_desc)) { startActivity(Intent(this, SettingsActivity::class.java)) }
+        top.addView(gear, LinearLayout.LayoutParams(dp(64), dp(64)).apply { marginStart = dp(12) })
         root.addView(top, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
         content = FrameLayout(this)

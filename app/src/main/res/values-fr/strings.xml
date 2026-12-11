@@ -298,4 +298,10 @@
     <string name="bt_hint_xbox">Manette Xbox : maintenez le bouton d\'appairage en haut jusqu\'à ce que le logo clignote vite.</string>
     <string name="bt_hint_ps">Manette PS4/PS5 : maintenez Share (ou Créer) et PS jusqu\'à ce que la lumière clignote vite.</string>
     <string name="bt_hint_generic">Mettez la manette en mode appairage : en général on maintient un bouton jusqu\'à ce que la lumière clignote vite.</string>
+    <string name="drive_only_parked">Uniquement à l\'arrêt</string>
+    <string name="drive_resume_hint">Le jeu reprend tout seul quand la voiture est arrêtée en P.</string>
+    <string name="drive_reboot_parked_only">Uniquement à l\'arrêt : passez en P et arrêtez-vous, puis réessayez.</string>
+    <string name="gp_old_engine">Moteur web ancien : certains jeux risquent de ne pas démarrer. Mettez-le à jour depuis l\'écran principal.</string>
+    <string name="close">Fermer</string>
+    <string name="settings_desc">Réglages</string>
 </resources>

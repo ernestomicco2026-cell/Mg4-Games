@@ -298,4 +298,10 @@
     <string name="bt_hint_xbox">Xbox-Controller: halte die Kopplungstaste oben gedrückt, bis das Logo schnell blinkt.</string>
     <string name="bt_hint_ps">PS4/PS5-Controller: halte Share (oder Create) und PS gedrückt, bis das Licht schnell blinkt.</string>
     <string name="bt_hint_generic">Versetze den Controller in den Kopplungsmodus: meist eine Taste halten, bis das Licht schnell blinkt.</string>
+    <string name="drive_only_parked">Nur bei stehendem Auto</string>
+    <string name="drive_resume_hint">Das Spiel geht von selbst weiter, wenn das Auto in P steht.</string>
+    <string name="drive_reboot_parked_only">Nur bei stehendem Auto: P einlegen und anhalten, dann erneut versuchen.</string>
+    <string name="gp_old_engine">Alte Web-Engine: Einige Spiele starten eventuell nicht. Aktualisiere sie im Hauptbildschirm.</string>
+    <string name="close">Schließen</string>
+    <string name="settings_desc">Einstellungen</string>
 </resources>

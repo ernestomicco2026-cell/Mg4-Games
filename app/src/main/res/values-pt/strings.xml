@@ -298,4 +298,10 @@
     <string name="bt_hint_xbox">Comando Xbox: mantém premido o botão de emparelhamento em cima até o logótipo piscar depressa.</string>
     <string name="bt_hint_ps">Comando PS4/PS5: mantém premidos Share (ou Criar) e PS até a luz piscar depressa.</string>
     <string name="bt_hint_generic">Põe o comando em modo de emparelhamento: normalmente mantém-se um botão premido até a luz piscar depressa.</string>
+    <string name="drive_only_parked">Só com o carro parado</string>
+    <string name="drive_resume_hint">O jogo retoma sozinho quando o carro está parado em P.</string>
+    <string name="drive_reboot_parked_only">Só com o carro parado: põe a P e pára, depois tenta outra vez.</string>
+    <string name="gp_old_engine">Motor web antigo: alguns jogos podem não arrancar. Atualiza-o no ecrã principal.</string>
+    <string name="close">Fechar</string>
+    <string name="settings_desc">Definições</string>
 </resources>

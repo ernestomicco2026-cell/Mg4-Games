@@ -84,12 +84,27 @@ object SystemHid {
         return if (notes.isEmpty()) Txt.s(R.string.bt_restore_done) else Txt.s(R.string.bt_restore_partial, notes.joinToString("; "))
     }
 
-    /** Riavvio dell'infotainment (permesso di sistema). Solo ad auto ferma e su conferma dell'utente. */
-    fun reboot(c: Context): Boolean = try {
-        Diag.event("bthid: riavvio infotainment richiesto dall'utente")
-        (c.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).reboot(null)
-        true
-    } catch (e: Throwable) {
-        Diag.error("bthid", "riavvio non permesso: $e"); false
+    enum class Riavvio { FATTO, SOLO_DA_FERMI, NON_PERMESSO }
+
+    /**
+     * Riavvio dell'infotainment (permesso di sistema), su conferma dell'utente e solo ad auto ferma: 0.7.4, prima
+     * rilegge marcia e velocità dal servizio dell'auto (solo in P e sotto 1 km/h). Da un thread di lavoro.
+     */
+    fun reboot(c: Context): Riavvio {
+        val l = Guida.leggiPerRiavvio()
+        if (!Guida.riavvioPermesso(l)) {
+            val marcia = when (l?.first) { null -> "?"; 1 -> "P"; 2 -> "R"; 3 -> "N"; 4 -> "D"; else -> l.first.toString() }
+            val vel = l?.second?.let { String.format(java.util.Locale.US, "%.1f km/h", it) } ?: "?"
+            Diag.event("bthid: riavvio rifiutato (marcia $marcia, velocità $vel)")
+            Diag.put("bthid.riavvio", "rifiutato (marcia $marcia, velocità $vel)")
+            return Riavvio.SOLO_DA_FERMI
+        }
+        return try {
+            Diag.event("bthid: riavvio infotainment richiesto dall'utente (auto ferma in P)")
+            (c.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).reboot(null)
+            Riavvio.FATTO
+        } catch (e: Throwable) {
+            Diag.error("bthid", "riavvio non permesso: $e"); Riavvio.NON_PERMESSO
+        }
     }
 }

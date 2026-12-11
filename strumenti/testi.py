@@ -651,6 +651,29 @@ T = [
  "Mettez la manette en mode appairage : en général on maintient un bouton jusqu'à ce que la lumière clignote vite.", "Włącz w padzie tryb parowania: zwykle przytrzymuje się przycisk, aż światło zacznie szybko migać.",
  "Kolu eşleme moduna al: genelde ışık hızlı yanıp sönene kadar bir tuş basılı tutulur.", "Põe o comando em modo de emparelhamento: normalmente mantém-se um botão premido até a luz piscar depressa."),
 
+
+# ---------------------------------------------------------------- 0.7.4: solo ad auto ferma, X e ingranaggio, motore vecchio
+("drive_only_parked", "Solo ad auto ferma", "Only when the car is parked", "Solo con el coche parado", "Nur bei stehendem Auto",
+ "Uniquement à l'arrêt", "Tylko na postoju", "Yalnızca araç dururken", "Só com o carro parado"),
+("drive_resume_hint", "Il gioco riprende da solo quando l'auto è ferma in P.", "The game resumes by itself when the car is stopped in P.",
+ "El juego se reanuda solo cuando el coche está parado en P.", "Das Spiel geht von selbst weiter, wenn das Auto in P steht.",
+ "Le jeu reprend tout seul quand la voiture est arrêtée en P.", "Gra wznowi się sama, gdy auto stanie na P.",
+ "Araç P'de durduğunda oyun kendiliğinden devam eder.", "O jogo retoma sozinho quando o carro está parado em P."),
+("drive_reboot_parked_only", "Solo ad auto ferma: metti la P e fermati, poi riprova.", "Only when parked: shift to P and stop, then try again.",
+ "Solo con el coche parado: pon la P y detente, luego inténtalo de nuevo.", "Nur bei stehendem Auto: P einlegen und anhalten, dann erneut versuchen.",
+ "Uniquement à l'arrêt : passez en P et arrêtez-vous, puis réessayez.", "Tylko na postoju: wrzuć P i zatrzymaj się, potem spróbuj ponownie.",
+ "Yalnızca araç dururken: P'ye al ve dur, sonra yeniden dene.", "Só com o carro parado: põe a P e pára, depois tenta outra vez."),
+("gp_old_engine", "Motore web vecchio: alcuni giochi potrebbero non partire. Aggiornalo dalla schermata principale.",
+ "Old web engine: some games may not start. Update it from the main screen.",
+ "Motor web antiguo: algunos juegos podrían no arrancar. Actualízalo desde la pantalla principal.",
+ "Alte Web-Engine: Einige Spiele starten eventuell nicht. Aktualisiere sie im Hauptbildschirm.",
+ "Moteur web ancien : certains jeux risquent de ne pas démarrer. Mettez-le à jour depuis l'écran principal.",
+ "Stary silnik WWW: niektóre gry mogą się nie uruchomić. Zaktualizuj go na ekranie głównym.",
+ "Eski web motoru: bazı oyunlar açılmayabilir. Ana ekrandan güncelle.",
+ "Motor web antigo: alguns jogos podem não arrancar. Atualiza-o no ecrã principal."),
+("close", "Chiudi", "Close", "Cerrar", "Schließen", "Fermer", "Zamknij", "Kapat", "Fechar"),
+("settings_desc", "Impostazioni", "Settings", "Ajustes", "Einstellungen", "Réglages", "Ustawienia", "Ayarlar", "Definições"),
+
 ]
 
 if __name__ == "__main__":

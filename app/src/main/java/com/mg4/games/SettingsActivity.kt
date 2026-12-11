@@ -93,7 +93,13 @@ class SettingsActivity : Activity() {
         content.removeAllViews()
         paintNav()
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(30), dp(26), dp(30), dp(30)) }
-        col.addView(Ui.text(this, getString(sections[section].first), 30f, theme.text, true).apply { setPadding(dp(4), 0, 0, dp(16)) })
+        // 0.7.4: titolo a sinistra e X del modello MG4 a destra, centrati in verticale (come il launcher)
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL; setPadding(0, 0, 0, dp(16)) }
+        head.addView(Ui.text(this, getString(sections[section].first), 30f, theme.text, true).apply { setPadding(dp(4), 0, 0, 0) },
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        head.addView(Ui.iconButton(this, theme, R.drawable.ic_close, getString(R.string.close)) { finish() },
+            LinearLayout.LayoutParams(dp(64), dp(64)).apply { marginStart = dp(12) })
+        col.addView(head)
         when (section) {
             0 -> games(col)
             1 -> pads(col)

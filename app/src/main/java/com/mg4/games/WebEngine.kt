@@ -53,6 +53,7 @@ object WebEngine {
 
     @Volatile var state = State.NOT_NEEDED
         private set
+    @Volatile private var lastFail = "errore"
     @Volatile var done = 0L
         private set
     @Volatile var total = SIZE_MB * 1048576L
@@ -134,8 +135,23 @@ object WebEngine {
             cur != null && cur.packageName != PKG && !BuildConfig.DEBUG -> "non disponibile (motore ${cur.packageName})"
             cur != null && code(cur) >= TARGET_CODE -> "✓ motore ${cur.versionName} attivo"
             !isMg4() && !BuildConfig.DEBUG -> "non disponibile (non è l'auto MG4)"
-            else -> "✗ motore ${cur?.versionName ?: "sconosciuto"}: serve il $TARGET_NAME (stato ${state.name.lowercase(Locale.US)})"
+            state == State.NOT_NEEDED -> "non disponibile (aggiornamento non previsto su questo dispositivo, motore ${major(cur)})"
+            // 0.7.4: prima dell'aggiornamento non è un errore; ✗ solo quando l'aggiornamento non riesce
+            state == State.FAILED -> "✗ motore ${major(cur)}: aggiornamento al ${TARGET_NAME.substringBefore('.')} non riuscito ($lastFail)"
+            else -> "⏳ motore ${major(cur)}: aggiornamento al ${TARGET_NAME.substringBefore('.')} da fare (lo fa anche MG4 Browser) · stato ${state.name.lowercase(Locale.US)}"
         })
+    }
+
+    /** Numero principale del motore (es. 66), "sconosciuto" se non si legge. */
+    private fun major(p: PackageInfo?) = p?.versionName?.substringBefore('.')?.takeIf { it.isNotEmpty() } ?: "sconosciuto"
+
+    /**
+     * 0.7.4: motore web più vecchio dell'80 (es. il 66 di fabbrica). Alcuni giochi non partono (il controllo della
+     * sintassi lo segnala per 3 file): la schermata del gioco lo dice in una riga.
+     */
+    fun oldEngineWarning(c: Context): Boolean {
+        val m = current(c)?.versionName?.substringBefore('.')?.toIntOrNull() ?: return false
+        return m < 80
     }
 
     // ------------------------------------------------------------------ dalla Home
@@ -229,7 +245,8 @@ object WebEngine {
             else -> Txt.s(R.string.wv_failed)
         }
         logDownload("${Rete.name(c)} · errore: ${e.javaClass.simpleName} ${(e as? Fail)?.code ?: ""} ${e.message?.take(80) ?: ""}".trim())
-        Diag.error("motore web", e.javaClass.simpleName + ((e as? Fail)?.let { " ${it.code}" } ?: ""))
+        lastFail = e.javaClass.simpleName + ((e as? Fail)?.let { " ${it.code}" } ?: "")
+        Diag.error("motore web", lastFail)
         setState(State.FAILED)
     }
 

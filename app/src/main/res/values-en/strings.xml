@@ -298,4 +298,10 @@
     <string name="bt_hint_xbox">Xbox pad: hold the pair button on top until the logo flashes fast.</string>
     <string name="bt_hint_ps">PS4/PS5 pad: hold Share (or Create) and PS until the light flashes fast.</string>
     <string name="bt_hint_generic">Put the pad in pairing mode: usually you hold a button until the light flashes fast.</string>
+    <string name="drive_only_parked">Only when the car is parked</string>
+    <string name="drive_resume_hint">The game resumes by itself when the car is stopped in P.</string>
+    <string name="drive_reboot_parked_only">Only when parked: shift to P and stop, then try again.</string>
+    <string name="gp_old_engine">Old web engine: some games may not start. Update it from the main screen.</string>
+    <string name="close">Close</string>
+    <string name="settings_desc">Settings</string>
 </resources>

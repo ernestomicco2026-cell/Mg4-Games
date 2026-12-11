@@ -41,13 +41,13 @@ object Diag {
         val v = value.take(400)
         val changed = synchronized(lock) { (values.put(key, v) != v) }
         // le verifiche e lo stato dei pad vanno anche nel logcat: le legge MG4 Collaudo (etichetta MG4Games)
-        if (changed && (key.startsWith("verifica.") || key.startsWith("pad.") || key.startsWith("aggiornamento.") || key.startsWith("webview.") || key.startsWith("gioco."))) logcat("$key = $v")
+        if (changed && (key.startsWith("verifica.") || key.startsWith("pad.") || key.startsWith("aggiornamento.") || key.startsWith("webview.") || key.startsWith("gioco.") || key.startsWith("guida.") || key.startsWith("bthid.riavvio"))) logcat("$key = $v")
     }
 
     private fun logcat(t: String) = try { android.util.Log.i("MG4Games", t) } catch (e: Throwable) { 0 }
 
     fun event(text: String) {
-        if (text.startsWith("pad.bt:") || text.startsWith("pad.giocatori:") || text.startsWith("pad:") || text.startsWith("aggiornamento.rete:") || text.startsWith("webview.") || text.startsWith("verifica.giochi:") || text.startsWith("gioco.crash:")) logcat(text)
+        if (text.startsWith("pad.bt:") || text.startsWith("pad.giocatori:") || text.startsWith("pad:") || text.startsWith("aggiornamento.rete:") || text.startsWith("webview.") || text.startsWith("verifica.giochi:") || text.startsWith("gioco.crash:") || text.startsWith("guida") || text.startsWith("bthid: riavvio")) logcat(text)
         synchronized(lock) {
             events.addLast(clock.format(Date()) + "  " + text.take(500))
             while (events.size > MAX_EVENTS) events.removeFirst()

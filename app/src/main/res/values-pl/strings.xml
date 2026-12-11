@@ -298,4 +298,10 @@
     <string name="bt_hint_xbox">Pad Xbox: przytrzymaj przycisk parowania na górze, aż logo zacznie szybko migać.</string>
     <string name="bt_hint_ps">Pad PS4/PS5: przytrzymaj Share (lub Utwórz) i PS, aż światło zacznie szybko migać.</string>
     <string name="bt_hint_generic">Włącz w padzie tryb parowania: zwykle przytrzymuje się przycisk, aż światło zacznie szybko migać.</string>
+    <string name="drive_only_parked">Tylko na postoju</string>
+    <string name="drive_resume_hint">Gra wznowi się sama, gdy auto stanie na P.</string>
+    <string name="drive_reboot_parked_only">Tylko na postoju: wrzuć P i zatrzymaj się, potem spróbuj ponownie.</string>
+    <string name="gp_old_engine">Stary silnik WWW: niektóre gry mogą się nie uruchomić. Zaktualizuj go na ekranie głównym.</string>
+    <string name="close">Zamknij</string>
+    <string name="settings_desc">Ustawienia</string>
 </resources>
