@@ -293,7 +293,11 @@
     <string name="gp_crash_back">Il gioco si è chiuso di nuovo: torno all\'elenco dei giochi</string>
     <string name="bt_paired_press_home">%1$s è accoppiato. Ora premi il tasto Home (o PS) del pad: si collega da solo.</string>
     <string name="bt_paired_not_connected">%1$s è accoppiato ma non si è collegato. Spegnilo e riaccendilo con il tasto Home (o PS); se ancora non va, premi A qui per provare dall\'auto.</string>
-    <string name="bt_pair_failed_hint">Accoppiamento non riuscito con %1$s. %2$s Poi riprova.</string>
+    <string name="bt_pair_failed_hint">Accoppiamento non riuscito con %1$s. %2$s %3$s Poi riprova.</string>
+    <string name="bt_reason_mode">Il pad non era più in modalità accoppiamento.</string>
+    <string name="bt_reason_refused">Il pad ha rifiutato l\'accoppiamento: spegnilo e riaccendilo in modalità accoppiamento.</string>
+    <string name="bt_reason_cancelled">L\'accoppiamento è stato annullato.</string>
+    <string name="bt_reason_busy">Il Bluetooth dell\'auto era occupato: aspetta qualche secondo.</string>
     <string name="bt_hint_switch">Pad Switch: tieni premuto il tastino di sincronizzazione finché le luci scorrono.</string>
     <string name="bt_hint_xbox">Pad Xbox: tieni premuto il tasto di accoppiamento in alto finché il logo lampeggia veloce.</string>
     <string name="bt_hint_ps">Pad PS4/PS5: tieni premuti Share (o Crea) e PS finché la luce lampeggia veloce.</string>

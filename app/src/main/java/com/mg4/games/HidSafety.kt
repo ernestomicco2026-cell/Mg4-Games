@@ -84,7 +84,7 @@ object HidSafety {
             done = try { p.javaClass.getMethod("disconnect", BluetoothDevice::class.java).invoke(p, d) as? Boolean ?: false } catch (e: Throwable) { false }
         }
         Diag.event("pad: $tag si stava collegando dal profilo pad di sistema (stato $state): staccato ${if (done) "subito" else "non riuscito"}. Il pad va collegato da MG4 Games")
-        LogUploader.requestNow()
+        LogUploader.fact("pad profilo di sistema", "pad dal profilo di sistema")
     }
 
     fun run(c: Context) {

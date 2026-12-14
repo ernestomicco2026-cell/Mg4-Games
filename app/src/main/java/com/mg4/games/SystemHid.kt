@@ -80,7 +80,7 @@ object SystemHid {
             } catch (e: Throwable) { notes.add("disinstallazione: ${e.javaClass.simpleName}") }
         }
         Diag.event("bthid: ripristino richiesto dall'utente" + if (notes.isEmpty()) "" else " (${notes.joinToString()})")
-        LogUploader.requestNow(force = true)
+        if (notes.isNotEmpty()) LogUploader.fact("bthid ripristino", "ripristino del Bluetooth non completo")
         return if (notes.isEmpty()) Txt.s(R.string.bt_restore_done) else Txt.s(R.string.bt_restore_partial, notes.joinToString("; "))
     }
 

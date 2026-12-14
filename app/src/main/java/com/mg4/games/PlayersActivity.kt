@@ -105,7 +105,7 @@ class PlayersActivity : Activity() {
     override fun onDestroy() {
         Diag.event("pad.giocatori: schermata chiusa")
         Players.padsChanged()
-        LogUploader.requestNow()
+        LogUploader.onScreenClosed()
         super.onDestroy()
     }
 

@@ -151,7 +151,7 @@ class KeyTestActivity : Activity() {
         WheelKeys.testListener = null
         session?.let { it.isActive = false; it.release() }
         Diag.event("prova volante: chiusa, $count eventi")
-        LogUploader.requestNow(force = true)
+        LogUploader.onScreenClosed()
         super.onDestroy()
     }
 }

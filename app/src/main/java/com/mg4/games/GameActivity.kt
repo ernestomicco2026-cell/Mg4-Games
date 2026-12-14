@@ -576,7 +576,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         if (gameId.isNotEmpty()) {
             val sec = (System.currentTimeMillis() - openedAt) / 1000
             Diag.event("chiude gioco $gameId dopo ${sec}s" + if (jsErrors > 0) ", $jsErrors errori js" else "")
-            LogUploader.requestNow()
+            LogUploader.onScreenClosed()
         }
         (getSystemService(INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
         ui.removeCallbacksAndMessages(null)

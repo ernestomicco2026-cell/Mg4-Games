@@ -1,7 +1,7 @@
 {
-  "version": "0.7.4",
-  "apk": "releases/MG4Games-0.7.4.apk",
-  "size": 6365142,
-  "sha256": "e8afb87f9bdeaef4b1290f6374e62a6348098cbef297a39a08c1446e95509983",
-  "notes": "Solo ad auto ferma: in marcia il gioco va in pausa (anche l'audio) e riprende da solo in P; riavvio dell'infotainment solo in P; ingranaggio e X come il launcher; messaggio del motore web più chiaro."
+  "version": "0.7.5",
+  "apk": "releases/MG4Games-0.7.5.apk",
+  "size": 6382432,
+  "sha256": "b1994fca31248c1028f95551c15bcfa01346b6bf17b4ed4cd5799de4f3758adf",
+  "notes": "Log: invio automatico solo in presenza di novità, al massimo uno al giorno; «Invia log ora» sempre disponibile. Pad Bluetooth: motivo dell'accoppiamento non riuscito e istruzioni per riprovare."
 }

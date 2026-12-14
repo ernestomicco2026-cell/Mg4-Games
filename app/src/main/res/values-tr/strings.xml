@@ -293,7 +293,11 @@
     <string name="gp_crash_back">Oyun yine kapandı: oyun listesine dönüyorum</string>
     <string name="bt_paired_press_home">%1$s eşleşti. Şimdi kolun Home (veya PS) tuşuna bas: kendiliğinden bağlanır.</string>
     <string name="bt_paired_not_connected">%1$s eşleşti ama bağlanmadı. Home (veya PS) tuşuyla kapatıp yeniden aç; yine olmazsa araçtan denemek için burada A\'ya bas.</string>
-    <string name="bt_pair_failed_hint">%1$s ile eşleşme başarısız. %2$s Sonra yeniden dene.</string>
+    <string name="bt_pair_failed_hint">%1$s ile eşleşme başarısız. %2$s %3$s Sonra yeniden dene.</string>
+    <string name="bt_reason_mode">Kol artık eşleme modunda değildi.</string>
+    <string name="bt_reason_refused">Kol eşlemeyi reddetti: kapatıp eşleme modunda yeniden aç.</string>
+    <string name="bt_reason_cancelled">Eşleme iptal edildi.</string>
+    <string name="bt_reason_busy">Aracın Bluetooth\'u meşguldü: birkaç saniye bekle.</string>
     <string name="bt_hint_switch">Switch kolu: ışıklar kayana kadar küçük eşleme tuşunu basılı tut.</string>
     <string name="bt_hint_xbox">Xbox kolu: logo hızlı yanıp sönene kadar üstteki eşleme tuşunu basılı tut.</string>
     <string name="bt_hint_ps">PS4/PS5 kolu: ışık hızlı yanıp sönene kadar Share (veya Oluştur) ve PS tuşlarını basılı tut.</string>

@@ -284,7 +284,7 @@ class SettingsActivity : Activity() {
                 else if (LogUploader.status.isNotEmpty()) getString(R.string.log_state_on, LogUploader.status) else getString(R.string.log_state_first)
             switchRow(l, getString(R.string.info_btn_log), state, LogUploader.enabled(this)) { LogUploader.setEnabled(this, !LogUploader.enabled(this)) }
             if (LogUploader.enabled(this)) buttonsRow(l, getString(R.string.info_btn_send), getString(R.string.info_btn_send_sub), listOf(getString(R.string.info_btn_send) to {
-                LogUploader.requestNow(force = true)
+                LogUploader.sendNow("richiesto dall'utente")
                 Diag.event("invio log richiesto dall'utente")
                 ui.postDelayed({ if (section == 4) render() }, 4000)
             }))

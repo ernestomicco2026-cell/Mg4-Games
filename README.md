@@ -11,7 +11,7 @@
 > *BETA: the app works but is still being tested. Bluetooth pads still need checking in the car; reports come from the logs and the Telegram group.*
 
 <p align="center">
-<a href="releases/MG4Games-0.7.4.apk"><img alt="Scarica / Download 0.7.4" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.4-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.7.5.apk"><img alt="Scarica / Download 0.7.5" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.5-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <img alt="BETA" src="https://img.shields.io/badge/stato%20%2F%20status-BETA-FF7A3D?style=for-the-badge">
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
@@ -177,7 +177,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.7.4.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.7.5.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -188,7 +188,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.7.4.apk
+adb install -r -f MG4Games-0.7.5.apk
 ```
 
 ### MG4 Store
@@ -205,7 +205,7 @@ Lo trovi qui: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
 
 ### Segnalare un problema
 
-Con l'invio dei log attivo i log arrivano da soli. In **Impostazioni → Sistema** trovi il **codice per le segnalazioni**: scrivilo
+Con l'invio dei log attivo i log arrivano da soli quando c'è una novità (al massimo uno al giorno se non succede niente). In **Impostazioni → Sistema** trovi il **codice per le segnalazioni**: scrivilo
 nella segnalazione così il tuo log si trova subito. Con **Invia log ora** ne parte uno subito.
 Le segnalazioni si aprono nella sezione [Issues](../../issues) del repository.
 
@@ -234,6 +234,10 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.7.5
+- **Log**: invio automatico solo in presenza di novità (errori, nuova versione), altrimenti al massimo uno al giorno; log più leggeri; «Invia log ora» sempre disponibile.
+- **Pad Bluetooth**: se l'accoppiamento non riesce, l'app indica il motivo e come rimettere il pad in accoppiamento.
 
 #### 0.7.4
 - **Solo ad auto ferma, davvero**: MG4 Games legge marcia e velocità dall'auto (come il MG4 Launcher, con il GPS solo come riserva). Se la leva non è in P o si va sopra 8 km/h, il gioco va in pausa, anche l'audio, sotto un velo «Solo ad auto ferma»; da fermi in P riprende da solo. In marcia non si aprono giochi nuovi. Se l'auto non dà nessun dato, per sicurezza si considera in marcia.
@@ -472,7 +476,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.7.4.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.7.5.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -483,7 +487,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.7.4.apk
+adb install -r -f MG4Games-0.7.5.apk
 ```
 
 ### MG4 Store
@@ -500,7 +504,7 @@ Find it here: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
 
 ### Reporting a problem
 
-With log upload on, logs arrive by themselves. In **Settings → System** you find the **report code**: add it to your report so
+With log upload on, logs arrive by themselves when something new happens (at most one a day otherwise). In **Settings → System** you find the **report code**: add it to your report so
 your log can be found straight away. **Send logs now** sends one immediately.
 Reports go in the repository's [Issues](../../issues) section.
 
@@ -529,6 +533,10 @@ Even just **€2** is a real help to keep developing and testing new versions in
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.7.5
+- **Logs**: automatic upload only when something new happens (errors, new version), otherwise at most once a day; lighter logs; "Send logs now" always available.
+- **Bluetooth pad**: when pairing fails, the app shows the reason and how to put the pad back in pairing mode.
 
 #### 0.7.4
 - **Parked only, for real**: MG4 Games reads the gear and speed from the car (like MG4 Launcher, with GPS only as a fallback). If the selector is not in P or the car goes above 8 km/h, the game pauses, sound included, under a "Only when the car is parked" veil; it resumes by itself when stopped in P. No new games can be opened while driving. If the car gives no data at all, it is treated as moving for safety.

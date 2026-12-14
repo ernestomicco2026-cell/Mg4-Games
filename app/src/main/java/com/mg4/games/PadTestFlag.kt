@@ -3,8 +3,6 @@ package com.mg4.games
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
 
 /**
@@ -30,7 +28,7 @@ object PadTestFlag {
         prefs.edit().remove(KEY).apply()
         if (bootAt - at > 15 * 60_000L) return        // prova troppo vecchia: riavvio non collegato al pad
         Diag.event("bt pad: l'infotainment si è riavviato durante la prova del pad (${(bootAt - at) / 1000} s dopo il collegamento)")
-        Handler(Looper.getMainLooper()).postDelayed({ LogUploader.requestNow(force = true) }, 60_000)
+        LogUploader.fact("riavvio prova pad", "riavvio durante la prova del pad")
     }
 }
 

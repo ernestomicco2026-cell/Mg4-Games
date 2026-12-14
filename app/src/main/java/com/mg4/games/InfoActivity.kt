@@ -78,7 +78,7 @@ class InfoActivity : Activity() {
             refresh()
         }
         button(R.string.info_btn_send, R.string.info_btn_send_sub) {
-            LogUploader.requestNow(force = true)
+            LogUploader.sendNow("richiesto dall'utente")
             Diag.event("invio log richiesto dall'utente")
             ui.postDelayed({ refresh() }, 4000)
             refresh()

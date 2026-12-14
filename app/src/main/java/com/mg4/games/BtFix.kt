@@ -117,7 +117,7 @@ object BtFix {
                 Diag.event("bt fix: $what " + if (ok) "riuscito" else "non riuscito (stato $st: $msg)")
                 message = if (ok) Txt.s(if (what == "installazione") R.string.btfix_done_install else R.string.btfix_done_restore)
                           else Txt.s(R.string.btfix_failed, if (msg.isEmpty()) "$st" else msg)
-                LogUploader.requestNow(force = true)
+                if (!ok) LogUploader.fact("bt fix $what", "fix Bluetooth: $what non riuscito")
                 refresh(ctx)
             }
         }, IntentFilter(ACTION))

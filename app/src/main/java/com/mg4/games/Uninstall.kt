@@ -49,7 +49,7 @@ object Uninstall {
             Diag.put("verifica.disinstalla", (if (check) "✓ " else "✗ ") + notes.joinToString("; "))
             Diag.event("disinstalla: " + notes.joinToString("; "))
             // il log parte prima che l'app sparisca
-            LogUploader.requestNow(force = true)
+            LogUploader.sendNow("disinstallazione")
             Thread.sleep(3000)
             ui.post { removeSelf(c, done) }
         }, "disinstalla").start()

@@ -41,6 +41,9 @@ object Diag {
         val v = value.take(400)
         val changed = synchronized(lock) { (values.put(key, v) != v) }
         // le verifiche e lo stato dei pad vanno anche nel logcat: le legge MG4 Collaudo (etichetta MG4Games)
+        // 0.7.5: una verifica che diventa ✗ (errore nostro) o un gioco che cade è un fatto nuovo per i log
+        if (changed && ((key.startsWith("verifica.") && key != "verifica.log" && v.startsWith("✗")) || key == "gioco.crash"))
+            LogUploader.fact(key, if (key == "gioco.crash") "crash di un gioco" else "$key ✗")
         if (changed && (key.startsWith("verifica.") || key.startsWith("pad.") || key.startsWith("aggiornamento.") || key.startsWith("webview.") || key.startsWith("gioco.") || key.startsWith("guida.") || key.startsWith("bthid.riavvio"))) logcat("$key = $v")
     }
 
@@ -57,7 +60,11 @@ object Diag {
     fun error(where: String, text: String) {
         event("ERRORE $where: $text")
         put("errore.ultimo", "$where: ${text.take(200)}")
+        // 0.7.5: solo gli errori di un gioco o del pad fanno partire un log (rete, catalogo, icone no)
+        if (logErrors.containsMatchIn(where)) LogUploader.fact("errore $where")
     }
+
+    private val logErrors = Regex("^(js |rom$|mg4guida$|motore web$|chiusura gioco$|bt pad$|pad$)")
 
     /** Versione del WebView: decide quali giochi HTML5 girano (es. Chrome 80+ per LittleJS). */
     fun webViewVersion(ctx: Context): String = try {
@@ -72,7 +79,11 @@ object Diag {
         }
     }
 
-    fun buildLog(ctx: Context): String {
+    /**
+     * Testo del log e segno delle voci del sistema già viste. [crashFrom]: segno dell'ultimo invio (0.7.5: della parte
+     * «crash e riavvii» del sistema restano solo le voci nuove di MG4 Games e del Bluetooth).
+     */
+    fun buildLog(ctx: Context, crashFrom: String? = null): Pair<String, String?> {
         val sb = StringBuilder()
         sb.append("MG4 Games ").append(AppInfo.versionName(ctx)).append(" (").append(AppInfo.versionCode(ctx)).append(")\n")
         sb.append(SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.US).format(Date())).append('\n')
@@ -93,13 +104,14 @@ object Diag {
         crashFile(ctx).takeIf { it.isFile }?.let {
             sb.append("\n===== ULTIMO CRASH =====\n").append(it.readText().take(20000)).append('\n')
         }
-        sb.append("\n===== CRASH E RIAVVII RECENTI =====\n").append(crashes())
+        val crash = crashes(crashFrom)
+        sb.append("\n===== CRASH E RIAVVII NUOVI (MG4 Games e Bluetooth) =====\n").append(hideNames(crash.testo))
         sb.append("\n===== MOTIVO DELL'ULTIMO RIAVVIO =====\n").append(bootReason())
         BtConfigProbe.dump().takeIf { it.isNotEmpty() }?.let { sb.append("\n===== CONFIGURAZIONE BLUETOOTH DELL'AUTO =====\n").append(it) }
         sb.append("\n===== FIX BLUETOOTH (modulo nell'app Bluetooth) =====\n").append(fixLogcat())
         sb.append("\n===== BLUETOOTH DEL SISTEMA =====\n").append(hideNames(if (BtLogCapture.isEmpty()) btLogcat() else BtLogCapture.dump()))
         sb.append("\n===== LOGCAT DELL'APP =====\n").append(logcat())
-        return hideAddresses(sb.toString())
+        return Pair(hideAddresses(sb.toString()), crash.ultima)
     }
 
     private val macRegex = Regex("(?i)\\b([0-9a-f]{2}:){4}([0-9a-f]{2}):([0-9a-f]{2})\\b")
@@ -111,10 +123,12 @@ object Diag {
     /** Nomi dei dispositivi nei messaggi del Bluetooth (telefoni vicini, pad): tolti. */
     fun hideNames(t: String): String = t.replace(nameRegex) { it.groupValues[1] + it.groupValues[2] + "…" }
 
-    /** Dopo un invio riuscito il crash è stato consegnato: non va ripetuto. */
+    /** Log pronto (inviato o in coda): il crash è consegnato e non va ripetuto. */
     fun crashDelivered(ctx: Context) {
         crashFile(ctx).delete()
     }
+
+    fun hasCrash(ctx: Context) = crashFile(ctx).isFile
 
     private fun crashFile(ctx: Context) = File(ctx.filesDir, "ultimo-crash.txt")
 
@@ -178,31 +192,14 @@ object Diag {
         return sb.toString()
     }
 
-    /** Crash e riavvii registrati da Android (restano anche dopo un riavvio dell'infotainment). Serve DUMP. */
-    private fun crashes(): String = try {
+    /** Crash registrati da Android (restano anche dopo un riavvio dell'infotainment). Serve DUMP. Filtro in LogPolicy. */
+    private fun crashes(from: String?): LogPolicy.Voci = try {
         val p = ProcessBuilder("dumpsys", "dropbox", "--print").redirectErrorStream(true).start()
         val out = p.inputStream.bufferedReader().use { it.readText() }
         p.waitFor()
-        val head = Regex("""^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d (\S+)""")
-        val blocks = out.split(Regex("""\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d \S+ \()"""))
-            .filter { head.containsMatchIn(it) }
-        // 1) elenco di tutte le voci (solo data e tipo), per vedere quando e come si è riavviato
-        val idx = blocks.joinToString("\n") { it.lineSequence().first().take(120) }.takeLast(15_000)
-        // 2) testo completo solo di riavvii, crash del sistema e del kernel (senza gli avvisi "wtf" che riempiono tutto)
-        val important = Regex("^(SYSTEM_BOOT|SYSTEM_RESTART|SYSTEM_LAST_KMSG|SYSTEM_TOMBSTONE|SYSTEM_RECOVERY_LOG|" +
-            "system_server_crash|system_server_native_crash|system_server_watchdog|system_server_anr|" +
-            "system_app_native_crash|data_app_native_crash|SYSTEM_FSCK|kernel\\S*|.*panic.*)$")
-        val full = blocks.filter { b -> head.find(b)?.groupValues?.get(1)?.let { important.matches(it) } == true }
-            .joinToString("\n") { it.take(40_000) }.takeLast(200_000)
-        // 3) gli ultimi crash dell'app Bluetooth di sistema (servono per il fix Bluetooth dei pad)
-        val bt = blocks.filter { b ->
-            head.find(b)?.groupValues?.get(1)?.let { it == "system_app_crash" || it == "system_app_native_crash" || it == "system_app_anr" } == true &&
-                b.contains("com.android.bluetooth")
-        }.takeLast(3).joinToString("\n") { it.take(8_000) }
-        "--- elenco voci ---\n$idx\n--- dettagli di riavvii e crash del sistema ---\n" + (if (full.isEmpty()) "nessuno\n" else full + "\n") +
-            "--- ultimi crash dell'app Bluetooth di sistema ---\n" + (if (bt.isEmpty()) "nessuno\n" else bt + "\n")
+        LogPolicy.crashNuovi(out, from, SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date()))
     } catch (e: Exception) {
-        "non disponibile: ${e.message}\n"
+        LogPolicy.Voci("non disponibile: ${e.message}\n", from)
     }
 
     /** Ultime righe di logcat di questo processo (le app vedono solo le proprie). */

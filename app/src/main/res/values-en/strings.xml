@@ -293,7 +293,11 @@
     <string name="gp_crash_back">The game closed again: back to the game list</string>
     <string name="bt_paired_press_home">%1$s is paired. Now press the pad\'s Home (or PS) button: it connects by itself.</string>
     <string name="bt_paired_not_connected">%1$s is paired but did not connect. Turn it off and on again with the Home (or PS) button; if it still fails, press A here to try from the car.</string>
-    <string name="bt_pair_failed_hint">Pairing with %1$s failed. %2$s Then try again.</string>
+    <string name="bt_pair_failed_hint">Pairing with %1$s failed. %2$s %3$s Then try again.</string>
+    <string name="bt_reason_mode">The pad was no longer in pairing mode.</string>
+    <string name="bt_reason_refused">The pad refused pairing: turn it off and on again in pairing mode.</string>
+    <string name="bt_reason_cancelled">Pairing was cancelled.</string>
+    <string name="bt_reason_busy">The car\'s Bluetooth was busy: wait a few seconds.</string>
     <string name="bt_hint_switch">Switch pad: hold the small sync button until the lights run.</string>
     <string name="bt_hint_xbox">Xbox pad: hold the pair button on top until the logo flashes fast.</string>
     <string name="bt_hint_ps">PS4/PS5 pad: hold Share (or Create) and PS until the light flashes fast.</string>

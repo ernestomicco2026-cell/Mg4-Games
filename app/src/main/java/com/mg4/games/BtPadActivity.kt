@@ -128,7 +128,7 @@ class BtPadActivity : Activity() {
         DirectPad.removeListener(padListener)
         ui.removeCallbacks(testLoop)
         Diag.event("bt pad: schermata chiusa")
-        LogUploader.requestNow(force = true)
+        LogUploader.onScreenClosed()
         super.onDestroy()
     }
 
@@ -292,7 +292,7 @@ class BtPadActivity : Activity() {
                     val s = i.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1)
                     val reason = i.getIntExtra("android.bluetooth.device.extra.REASON", -1)
                     Diag.event("bt pad: stato associazione ${logName(it)} = ${bondName(s)}" +
-                        if (s == BluetoothDevice.BOND_NONE && reason >= 0) " (motivo $reason: ${reasonName(reason)})" else "")
+                        if (s == BluetoothDevice.BOND_NONE && reason >= 0) " (motivo ${BtReason.inChiaro(reason)})" else "")
                     if (s == BluetoothDevice.BOND_BONDED) {
                         // 0.7.3 (log 07/12): appena accoppiato è il pad a chiamare l'auto; se lo chiamiamo noi nello
                         // stesso momento i due tentativi si rovinano a vicenda. Si aspetta lui, e niente tentativi in uscita.
@@ -317,10 +317,10 @@ class BtPadActivity : Activity() {
                             ui.postDelayed({ bond(dev) }, 2500)
                         } else {
                             // accoppiamento fallito due volte: si dimentica UNA volta e si spiega cosa fare
-                            Diag.event("pad.bt: accoppiamento con ${PadLog.tag(it.name, it.address)} non riuscito (motivo $reason: ${reasonName(reason)}), lo dimentico una volta")
-                            Diag.put("verifica.pad", "✗ accoppiamento non riuscito con ${PadLog.tag(it.name, it.address)} (motivo $reason)")
+                            Diag.event("pad.bt: accoppiamento con ${PadLog.tag(it.name, it.address)} non riuscito (motivo ${BtReason.inChiaro(reason)}), lo dimentico una volta")
+                            Diag.put("verifica.pad", "✗ accoppiamento non riuscito con ${PadLog.tag(it.name, it.address)} (motivo ${BtReason.inChiaro(reason)})")
                             if (it.address in DirectPad.remembered()) DirectPad.forget(it.address)
-                            status = getString(R.string.bt_pair_failed_hint, nameOf(it), pairHint(it))
+                            status = getString(R.string.bt_pair_failed_hint, nameOf(it), reasonHint(reason), pairHint(it))
                         }
                     }
                     build()
@@ -352,11 +352,13 @@ class BtPadActivity : Activity() {
         else -> getString(R.string.bt_hint_generic)
     }
 
-    private fun reasonName(r: Int) = when (r) {
-        0 -> "ok"; 1 -> "autenticazione fallita"; 2 -> "autenticazione rifiutata"; 3 -> "annullata"
-        4 -> "dispositivo non raggiungibile"; 5 -> "ricerca in corso"; 6 -> "tempo scaduto"
-        7 -> "troppi tentativi"; 8 -> "annullata dal pad"; 9 -> "rimossa"; else -> "sconosciuto"
-    }
+    /** 0.7.5: una frase sul perché, nelle 8 lingue, prima delle istruzioni per il pad. */
+    private fun reasonHint(r: Int): String = getString(when (BtReason.consiglio(r)) {
+        BtReason.Consiglio.RIFIUTATO -> R.string.bt_reason_refused
+        BtReason.Consiglio.ANNULLATO -> R.string.bt_reason_cancelled
+        BtReason.Consiglio.OCCUPATO -> R.string.bt_reason_busy
+        BtReason.Consiglio.MODALITA -> R.string.bt_reason_mode
+    })
 
     /** Con i permessi di sistema confermiamo noi l'associazione (pad senza schermo né PIN). */
     private fun onPairingRequest(d: BluetoothDevice, i: Intent) {

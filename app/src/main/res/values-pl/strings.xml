@@ -293,7 +293,11 @@
     <string name="gp_crash_back">Gra znów się zamknęła: wracam do listy gier</string>
     <string name="bt_paired_press_home">%1$s jest sparowany. Teraz naciśnij przycisk Home (lub PS) pada: połączy się sam.</string>
     <string name="bt_paired_not_connected">%1$s jest sparowany, ale się nie połączył. Wyłącz go i włącz przyciskiem Home (lub PS); jeśli dalej nie działa, naciśnij tu A, aby spróbować z auta.</string>
-    <string name="bt_pair_failed_hint">Parowanie z %1$s nie powiodło się. %2$s Potem spróbuj ponownie.</string>
+    <string name="bt_pair_failed_hint">Parowanie z %1$s nie powiodło się. %2$s %3$s Potem spróbuj ponownie.</string>
+    <string name="bt_reason_mode">Pad nie był już w trybie parowania.</string>
+    <string name="bt_reason_refused">Pad odrzucił parowanie: wyłącz go i włącz ponownie w trybie parowania.</string>
+    <string name="bt_reason_cancelled">Parowanie zostało anulowane.</string>
+    <string name="bt_reason_busy">Bluetooth samochodu był zajęty: poczekaj kilka sekund.</string>
     <string name="bt_hint_switch">Pad Switch: przytrzymaj mały przycisk synchronizacji, aż światła zaczną przebiegać.</string>
     <string name="bt_hint_xbox">Pad Xbox: przytrzymaj przycisk parowania na górze, aż logo zacznie szybko migać.</string>
     <string name="bt_hint_ps">Pad PS4/PS5: przytrzymaj Share (lub Utwórz) i PS, aż światło zacznie szybko migać.</string>

@@ -293,7 +293,11 @@
     <string name="gp_crash_back">Le jeu s\'est encore fermé : retour à la liste des jeux</string>
     <string name="bt_paired_press_home">%1$s est appairée. Appuyez maintenant sur le bouton Home (ou PS) de la manette : elle se connecte toute seule.</string>
     <string name="bt_paired_not_connected">%1$s est appairée mais ne s\'est pas connectée. Éteignez-la puis rallumez-la avec le bouton Home (ou PS) ; sinon, appuyez sur A ici pour essayer depuis la voiture.</string>
-    <string name="bt_pair_failed_hint">Échec de l\'appairage avec %1$s. %2$s Puis réessayez.</string>
+    <string name="bt_pair_failed_hint">Échec de l\'appairage avec %1$s. %2$s %3$s Puis réessayez.</string>
+    <string name="bt_reason_mode">La manette n\'était plus en mode appairage.</string>
+    <string name="bt_reason_refused">La manette a refusé l\'appairage : éteignez-la et rallumez-la en mode appairage.</string>
+    <string name="bt_reason_cancelled">L\'appairage a été annulé.</string>
+    <string name="bt_reason_busy">Le Bluetooth de la voiture était occupé : attendez quelques secondes.</string>
     <string name="bt_hint_switch">Manette Switch : maintenez le petit bouton de synchronisation jusqu\'à ce que les lumières défilent.</string>
     <string name="bt_hint_xbox">Manette Xbox : maintenez le bouton d\'appairage en haut jusqu\'à ce que le logo clignote vite.</string>
     <string name="bt_hint_ps">Manette PS4/PS5 : maintenez Share (ou Créer) et PS jusqu\'à ce que la lumière clignote vite.</string>

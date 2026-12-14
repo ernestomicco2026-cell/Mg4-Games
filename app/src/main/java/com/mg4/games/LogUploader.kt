@@ -13,12 +13,15 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Invio automatico dei log nel repository privato dei log, come il launcher:
  *   GAMES/<codice installazione>/<aaaa-mm-gg>/<hh-mm-ss>.txt
- * Un minuto dopo l'avvio, ogni 30 minuti mentre l'app è aperta, all'uscita da un gioco
- * e con "Invia log ora". Senza rete i log restano in coda (al massimo 20).
+ * 0.7.5: un log automatico parte solo per un fatto nuovo (vedi LogPolicy: crash di Games, errore del pad o di un gioco,
+ * prima apertura di una versione nuova), altrimenti al massimo uno «giornaliero» al giorno. Il controllo gira un minuto
+ * dopo l'avvio e poi ogni 30 minuti; all'uscita da un gioco parte solo se c'è un fatto nuovo. "Invia log ora" sempre.
+ * Senza rete i log restano in coda (al massimo 20).
  * Solo sulle auto: su telefoni ed emulatori non parte niente.
  * I log NON vanno più a api.github.com: passano dal ponte Cloudflare "mg4-log-ponte", che imita la stessa API
  * (PUT /repos/.../contents/<percorso>) e accetta solo file .txt nelle cartelle dei log.
@@ -41,6 +44,12 @@ object LogUploader {
     private var bg: Handler? = null
     private lateinit var ctx: Context
     @Volatile private var lastSent = 0L
+    @Volatile private var startedAt = 0L
+
+    /** Fatti nuovi non ancora mandati: chiave → (testo, conta sempre). Possono arrivare prima di start(). */
+    private val pending = LinkedHashMap<String, Pair<String, Boolean>>()
+    private val pendingLock = Any()
+    private val scheduled = AtomicBoolean(false)
 
     /** Esito HTTP del ponte: 401 = chiave rifiutata (stop fino al riavvio dell'app, niente tentativi a raffica). */
     private class RelayException(val code: Int) : Exception("HTTP $code")
@@ -55,7 +64,7 @@ object LogUploader {
     fun setEnabled(c: Context, on: Boolean) {
         c.getSharedPreferences("mg4games", Context.MODE_PRIVATE).edit().putBoolean("log_invio", on).apply()
         Diag.event("invio log " + if (on) "attivato" else "disattivato")
-        if (on) requestNow(force = true)
+        if (on) sendNow("invio log riattivato")
     }
 
     /** Codice anonimo di questa installazione (non è il telaio né l'ID dello Store). */
@@ -84,48 +93,127 @@ object LogUploader {
         val t = HandlerThread("mg4-log").apply { start() }
         bg = Handler(t.looper)
         when {
-            !configured() -> { status = ""; Diag.put("log.invio", "non configurato in questa versione") }
+            !configured() -> {
+                status = ""
+                Diag.put("log.invio", "non configurato in questa versione")
+                Diag.put("verifica.log", "non disponibile (log non configurati in questa versione)")
+            }
             notACar() != null -> {
                 status = ""
                 Diag.put("log.invio", "disattivato: " + notACar())
+                Diag.put("verifica.log", "non disponibile (non è l'auto MG4)")
                 queueDir().listFiles()?.forEach { it.delete() }
             }
-            else -> bg?.postDelayed(periodic, FIRST_DELAY_MS)
+            else -> {
+                startedAt = System.currentTimeMillis()
+                val vc = AppInfo.versionCode(ctx)
+                // la versione si segna come vista solo dopo che il suo log è partito (vedi check)
+                if (prefs().getInt("log_versione", -1) != vc) fact("versione", "prima apertura della versione ${AppInfo.versionName(ctx)}")
+                if (Diag.hasCrash(ctx)) fact("crash", "crash di MG4 Games", always = true)
+                Diag.put("verifica.log", if (enabled(ctx)) LogPolicy.verifica(loadDay()) else "non disponibile (invio dei log spento)")
+                bg?.postDelayed(periodic, FIRST_DELAY_MS)
+            }
         }
     }
 
-    /** Invia appena possibile. Senza force, non più di un invio ogni 2 minuti. */
-    fun requestNow(force: Boolean = false) {
+    /**
+     * Un fatto nuovo da mandare: lo stesso [key] conta una volta al giorno ([always]: sempre, per il crash di Games).
+     * Parte con il prossimo controllo, non prima di un minuto dall'avvio né di 2 minuti dall'ultimo invio.
+     */
+    fun fact(key: String, text: String = key, always: Boolean = false) {
+        synchronized(pendingLock) { if (!pending.containsKey(key)) pending[key] = Pair(text.take(80), always) }
+        schedule()
+    }
+
+    /** Uscita da un gioco o da una schermata dei pad: si manda solo se c'è un fatto nuovo. */
+    fun onScreenClosed() {
+        if (synchronized(pendingLock) { pending.isNotEmpty() }) schedule()
+    }
+
+    /** "Invia log ora" (e disinstallazione, invio riattivato): parte sempre, senza tetto né attese. */
+    fun sendNow(why: String) {
+        bg?.post { check(manual = why) }
+    }
+
+    private fun schedule() {
         val h = bg ?: return
-        if (!force && System.currentTimeMillis() - lastSent < MIN_GAP_MS) return
-        h.post { uploadOnce() }
+        if (startedAt == 0L || !scheduled.compareAndSet(false, true)) return
+        val now = System.currentTimeMillis()
+        val at = maxOf(startedAt + FIRST_DELAY_MS, lastSent + MIN_GAP_MS + 1_000, now)   // +1 s: check() non lo salta
+        h.postDelayed({ scheduled.set(false); check(manual = null) }, at - now)
     }
 
     private val periodic = object : Runnable {
         override fun run() {
-            uploadOnce()
+            check(manual = null)
+            // la coda dei log senza rete riparte anche quando non c'è niente di nuovo da mandare
+            if (!keyRefused && configured() && enabled(ctx) && !queueDir().list().isNullOrEmpty()) flushQueue()
             bg?.postDelayed(this, PERIOD_MS)
+        }
+    }
+
+    private fun today() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
+    private fun loadDay(): LogPolicy.Giorno {
+        val p = prefs()
+        val g = LogPolicy.Giorno(
+            data = p.getString("log_giorno", "") ?: "",
+            auto = p.getInt("log_auto", 0),
+            manuali = p.getInt("log_manuali", 0),
+            fatti = p.getStringSet("log_fatti", emptySet())?.toSet() ?: emptySet(),
+            motivi = (p.getString("log_motivi", "") ?: "").split('\n').filter { it.isNotEmpty() }
+        )
+        return LogPolicy.oggi(g, today())
+    }
+
+    private fun saveDay(g: LogPolicy.Giorno) {
+        prefs().edit().putString("log_giorno", g.data).putInt("log_auto", g.auto).putInt("log_manuali", g.manuali)
+            .putStringSet("log_fatti", g.fatti).putString("log_motivi", g.motivi.joinToString("\n")).apply()
+    }
+
+    /** Sul thread dei log: decide se mandare (automatico) o manda comunque ([manual] = motivo dell'invio a mano). */
+    private fun check(manual: String?) {
+        if (!configured() || !enabled(ctx) || notACar() != null || keyRefused) return
+        if (manual == null && System.currentTimeMillis() - lastSent < MIN_GAP_MS) return
+        val day = loadDay()
+        val facts = synchronized(pendingLock) {
+            pending.entries.removeAll { (k, v) -> !LogPolicy.fattoNuovo(day, k, v.second) }
+            pending.entries.map { it.key to it.value.first }
+        }
+        val why = if (manual != null) LogPolicy.MANUALE + " ($manual)"
+            else LogPolicy.motivoAutomatico(day, facts.map { it.second }) ?: return
+        if (uploadOnce()) {
+            val keys = facts.map { it.first }
+            synchronized(pendingLock) { keys.forEach { pending.remove(it) } }
+            if ("versione" in keys) prefs().edit().putInt("log_versione", AppInfo.versionCode(ctx)).apply()
+            val g = LogPolicy.registra(day, SimpleDateFormat("HH:mm", Locale.US).format(Date()), why, manual != null, keys)
+            saveDay(g)
+            if (!keyRefused) Diag.put("verifica.log", LogPolicy.verifica(g))
         }
     }
 
     private fun queueDir() = File(ctx.filesDir, "log-coda").apply { mkdirs() }
 
-    private fun uploadOnce() {
-        if (!configured() || !enabled(ctx) || notACar() != null || keyRefused) return
+    /** true = log costruito e consegnato (o messo in coda, o scartato perché troppo grande): conta come inviato. */
+    private fun uploadOnce(): Boolean {
         lastSent = System.currentTimeMillis()
         val now = Date()
         // date sempre con Locale.US: con il sistema in arabo, ROOT/ITALY/default possono scrivere cifre non latine
         val path = FOLDER + "/" + installId(ctx) + "/" +
             SimpleDateFormat("yyyy-MM-dd", Locale.US).format(now) + "/" +
             SimpleDateFormat("HH-mm-ss", Locale.US).format(now) + ".txt"
-        var data = Diag.buildLog(ctx).toByteArray(Charsets.UTF_8)
+        val crashFrom = prefs().getString("log_crash_segno", null)
+        val built = try { Diag.buildLog(ctx, crashFrom) } catch (e: Exception) { Diag.error("log", e.javaClass.simpleName); return false }
+        var data = built.first.toByteArray(Charsets.UTF_8)
+        // il log è pronto: da qui il crash e le voci del sistema sono consegnati (inviati o in coda)
+        built.second?.let { prefs().edit().putString("log_crash_segno", it).apply() }
+        Diag.crashDelivered(ctx)
         if (data.size > MAX_BYTES) data = data.copyOfRange(data.size - MAX_BYTES, data.size)
         try {
             val code = put(path, data)
             val hhmm = SimpleDateFormat("HH:mm", Locale.US).format(Date())
             status = Txt.s(R.string.log_status_ok, hhmm)
             Diag.put("log.invio", "via ponte: inviato alle $hhmm ($code) → $path")
-            Diag.crashDelivered(ctx)
             flushQueue()
         } catch (e: RelayException) {
             when (e.code) {
@@ -133,6 +221,7 @@ object LogUploader {
                     keyRefused = true
                     status = Txt.s(R.string.log_status_key)
                     Diag.put("log.invio", "via ponte: chiave rifiutata (401), nessun altro tentativo fino al prossimo avvio")
+                    Diag.put("verifica.log", "✗ chiave del ponte rifiutata (401): i log restano in coda")
                     enqueue(path, data)
                 }
                 413 -> {
@@ -150,6 +239,7 @@ object LogUploader {
             Diag.put("log.invio", "via ponte: rete non disponibile (${e.javaClass.simpleName}), in coda")
             enqueue(path, data)
         }
+        return true
     }
 
     private fun enqueue(path: String, data: ByteArray) {

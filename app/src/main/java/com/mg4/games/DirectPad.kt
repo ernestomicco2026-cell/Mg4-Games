@@ -356,7 +356,6 @@ object DirectPad {
         Diag.event("pad.bt: ${s.tag} collegato ($how), pad diretti: ${sessions.size}")
         changed(Txt.s(R.string.dp_connected, label))
         Players.padsChanged()
-        LogUploader.requestNow()
         // se dopo 5 secondi nessun pacchetto è stato riconosciuto, il formato non è supportato
         ui.postDelayed({
             if (sessions.contains(s) && s.fmt == Fmt.NONE) {
