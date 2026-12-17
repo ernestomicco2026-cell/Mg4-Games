@@ -92,3 +92,7 @@ gradle assembleDebug   --no-daemon --max-workers=1 -q    # versione di PROVA per
   la storia è stata riscritta: mai spingere da copie vecchie).
 - In `apk/games/` resta solo l'ultima versione (`MG4Games-<versione>.apk`); in `fonti.json` si aggiornano `versione` e
   `note` della voce `com.mg4.games`, sempre con `"beta": true`. `apps.json` lo rifà l'azione dello Store.
+
+## README
+- Il README resta corto: in "Versioni" e "Changelog" c'è solo l'ultima versione. A ogni nuova versione la sezione precedente
+  si sposta in cima a `CHANGELOG.md` (italiano e inglese), poi si scrive quella nuova.
