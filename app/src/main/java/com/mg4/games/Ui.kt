@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.content.Context
@@ -58,6 +60,43 @@ object Ui {
         f.setOnClickListener(click)
         return f
     }
+
+    /**
+     * 0.7.6: TASTO GRANDE del modello comune MG4 (X per chiudere e ingranaggio nella schermata principale): riquadro 72,
+     * angoli 22, fondo «chip», disegno [w]×[h] al centro colore «sub». Col pad prende lo stesso bordo arancione di sempre.
+     */
+    fun bigButton(c: Context, t: Theme, res: Int, w: Int, h: Int, description: String, click: (View) -> Unit): android.widget.FrameLayout {
+        val f = android.widget.FrameLayout(c)
+        fun paint(focused: Boolean, pressed: Boolean) {
+            val bg = if (focused) t.warmBg else if (pressed) t.track else t.chip
+            f.background = round(bg, dp(c, BIG_RADIUS).toFloat(), t.warm, if (focused) dp(c, 3) else 0)
+        }
+        paint(false, false)
+        f.contentDescription = description
+        f.tag = res   // per verifica.tasti: quale disegno porta il tasto
+        f.addView(android.widget.ImageView(c).apply {
+            setImageResource(res)
+            scaleType = android.widget.ImageView.ScaleType.FIT_XY
+            setColorFilter(t.sub)
+            tag = "icona"
+        }, android.widget.FrameLayout.LayoutParams(dp(c, w), dp(c, h), android.view.Gravity.CENTER))
+        f.isClickable = true; f.isFocusable = true
+        f.setOnFocusChangeListener { _, fo -> paint(fo, false) }
+        f.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> paint(v.isFocused, true)
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> paint(v.isFocused, false)
+            }
+            false
+        }
+        f.setOnClickListener(click)
+        return f
+    }
+
+    const val BIG = 72
+    const val BIG_RADIUS = 22
+    const val BIG_EDGE = 40
+    const val BIG_GAP = 16
 
     /** Selezione col pad: la tessera cresce un po' e prende il bordo caldo della palette. */
     fun focusable(v: View, frame: View, theme: Theme, radius: Float, base: Int, onFocus: (() -> Unit)? = null) {

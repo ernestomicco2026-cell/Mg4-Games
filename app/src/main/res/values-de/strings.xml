@@ -304,8 +304,23 @@
     <string name="bt_hint_generic">Versetze den Controller in den Kopplungsmodus: meist eine Taste halten, bis das Licht schnell blinkt.</string>
     <string name="drive_only_parked">Nur bei stehendem Auto</string>
     <string name="drive_resume_hint">Das Spiel geht von selbst weiter, wenn das Auto in P steht.</string>
+    <string name="drive_no_source_title">Spiele gesperrt</string>
+    <string name="drive_no_source">Gang und Geschwindigkeit des Autos lassen sich nicht lesen: Die Spiele bleiben aus Sicherheitsgründen gesperrt.</string>
     <string name="drive_reboot_parked_only">Nur bei stehendem Auto: P einlegen und anhalten, dann erneut versuchen.</string>
     <string name="gp_old_engine">Alte Web-Engine: Einige Spiele starten eventuell nicht. Aktualisiere sie im Hauptbildschirm.</string>
+    <string name="lic_title">Lizenz</string>
+    <string name="lic_sub">Freie Software, GNU GPL-3.0 oder später, Teile Dritter</string>
+    <string name="lic_open">Öffnen</string>
+    <string name="lic_copyright">%1$s © 2026 ernestomicco2026-cell und die Autoren der Beiträge</string>
+    <string name="lic_free">Es ist freie Software unter der GNU GPL-3.0 oder später: Sie darf unter derselben Lizenz genutzt, untersucht, verändert und weitergegeben werden.</string>
+    <string name="lic_warranty">Sie wird ohne jede Gewährleistung bereitgestellt.</string>
+    <string name="lic_source">Quellcode: %1$s</string>
+    <string name="lic_read_full">Vollständigen Lizenztext lesen (auf Englisch)</string>
+    <string name="lic_full_title">GNU GPL-3.0</string>
+    <string name="lic_missing">Der Lizenztext ist nicht in der App.</string>
+    <string name="lic_third_title">Teile Dritter</string>
+    <string name="lic_btfix">System-Bluetooth-App der R69 (com.android.bluetooth) mit dem Modul libmg4btfix.so: nicht Teil des GPL-Codes von MG4 Games, gehört den jeweiligen Eigentümern.</string>
+    <string name="lic_trademarks">Marken und Logos von MG und SAIC gehören ihren Eigentümern. Jedes heruntergeladene Spiel enthält seine eigene Lizenzdatei.</string>
     <string name="close">Schließen</string>
     <string name="settings_desc">Einstellungen</string>
 </resources>

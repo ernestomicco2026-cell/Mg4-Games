@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 # Traduzioni dei giochi LittleJS (Frank Force, MIT) in 7 lingue (il testo originale è in inglese).
 # Scrive catalogo/strumenti/mg4-testi.js, usato da mg4-i18n.js, e lo copia nei 7 giochi:
 #   python3 strumenti/littlejs-testi.py

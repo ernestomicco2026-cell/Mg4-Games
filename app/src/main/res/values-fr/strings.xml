@@ -304,8 +304,23 @@
     <string name="bt_hint_generic">Mettez la manette en mode appairage : en général on maintient un bouton jusqu\'à ce que la lumière clignote vite.</string>
     <string name="drive_only_parked">Uniquement à l\'arrêt</string>
     <string name="drive_resume_hint">Le jeu reprend tout seul quand la voiture est arrêtée en P.</string>
+    <string name="drive_no_source_title">Jeux bloqués</string>
+    <string name="drive_no_source">Impossible de lire le rapport et la vitesse de la voiture : les jeux restent bloqués par sécurité.</string>
     <string name="drive_reboot_parked_only">Uniquement à l\'arrêt : passez en P et arrêtez-vous, puis réessayez.</string>
     <string name="gp_old_engine">Moteur web ancien : certains jeux risquent de ne pas démarrer. Mettez-le à jour depuis l\'écran principal.</string>
+    <string name="lic_title">Licence</string>
+    <string name="lic_sub">Logiciel libre GNU GPL-3.0 ou ultérieure, éléments tiers</string>
+    <string name="lic_open">Ouvrir</string>
+    <string name="lic_copyright">%1$s © 2026 ernestomicco2026-cell et les auteurs des contributions</string>
+    <string name="lic_free">C\'est un logiciel libre sous licence GNU GPL-3.0 ou ultérieure : on peut l\'utiliser, l\'étudier, le modifier et le redistribuer sous la même licence.</string>
+    <string name="lic_warranty">Il est fourni sans aucune garantie.</string>
+    <string name="lic_source">Code source : %1$s</string>
+    <string name="lic_read_full">Lire le texte complet de la licence (en anglais)</string>
+    <string name="lic_full_title">GNU GPL-3.0</string>
+    <string name="lic_missing">Le texte de la licence n\'est pas dans l\'app.</string>
+    <string name="lic_third_title">Éléments tiers</string>
+    <string name="lic_btfix">App Bluetooth système de la R69 (com.android.bluetooth) avec le module libmg4btfix.so : ne fait pas partie du code GPL de MG4 Games, reste à ses propriétaires respectifs.</string>
+    <string name="lic_trademarks">Les marques et logos de MG et SAIC appartiennent à leurs propriétaires. Chaque jeu téléchargé contient son propre fichier de licence.</string>
     <string name="close">Fermer</string>
     <string name="settings_desc">Réglages</string>
 </resources>

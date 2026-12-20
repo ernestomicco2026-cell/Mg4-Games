@@ -304,8 +304,23 @@
     <string name="bt_hint_generic">Põe o comando em modo de emparelhamento: normalmente mantém-se um botão premido até a luz piscar depressa.</string>
     <string name="drive_only_parked">Só com o carro parado</string>
     <string name="drive_resume_hint">O jogo retoma sozinho quando o carro está parado em P.</string>
+    <string name="drive_no_source_title">Jogos bloqueados</string>
+    <string name="drive_no_source">Não consigo ler a mudança e a velocidade do carro: os jogos ficam bloqueados por segurança.</string>
     <string name="drive_reboot_parked_only">Só com o carro parado: põe a P e pára, depois tenta outra vez.</string>
     <string name="gp_old_engine">Motor web antigo: alguns jogos podem não arrancar. Atualiza-o no ecrã principal.</string>
+    <string name="lic_title">Licença</string>
+    <string name="lic_sub">Software livre GNU GPL-3.0 ou posterior, partes de terceiros</string>
+    <string name="lic_open">Abrir</string>
+    <string name="lic_copyright">%1$s © 2026 ernestomicco2026-cell e os autores das contribuições</string>
+    <string name="lic_free">É software livre com licença GNU GPL-3.0 ou posterior: pode ser usado, estudado, modificado e redistribuído com a mesma licença.</string>
+    <string name="lic_warranty">É fornecida sem qualquer garantia.</string>
+    <string name="lic_source">Código-fonte: %1$s</string>
+    <string name="lic_read_full">Ler o texto completo da licença (em inglês)</string>
+    <string name="lic_full_title">GNU GPL-3.0</string>
+    <string name="lic_missing">O texto da licença não está na app.</string>
+    <string name="lic_third_title">Partes de terceiros</string>
+    <string name="lic_btfix">App Bluetooth de sistema da R69 (com.android.bluetooth) com o módulo libmg4btfix.so: não faz parte do código GPL do MG4 Games, pertence aos respetivos proprietários.</string>
+    <string name="lic_trademarks">As marcas e logótipos da MG e da SAIC pertencem aos seus proprietários. Cada jogo descarregado inclui o seu próprio ficheiro de licença.</string>
     <string name="close">Fechar</string>
     <string name="settings_desc">Definições</string>
 </resources>

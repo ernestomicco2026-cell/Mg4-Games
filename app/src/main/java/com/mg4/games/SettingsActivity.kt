@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.app.Activity
@@ -293,6 +295,9 @@ class SettingsActivity : Activity() {
         infoRow(a, getString(R.string.info_version, AppInfo.versionName(this)), getString(R.string.info_webview, Diag.webViewVersion(this)))
         if (logOk) infoRow(a, getString(R.string.info_code, LogUploader.installId(this)), getString(R.string.info_privacy))
         infoRow(a, getString(R.string.info_reg, Registration.lastResult), getString(R.string.info_parked))
+        // 0.7.6: licenza GPL-3.0 o successive (regola comune delle app MG4), sopra Disinstalla
+        val lic = box(col)
+        buttonsRow(lic, getString(R.string.lic_title), getString(R.string.lic_sub), listOf(getString(R.string.lic_open) to { LicenzaActivity.apri(this) }))
         val u = box(col)
         buttonsRow(u, getString(R.string.set_uninstall), getString(R.string.set_uninstall_sub), listOf(getString(R.string.set_uninstall_btn) to { askUninstall() }), danger = true)
         Diag.put("verifica.disinstalla.pulsante", if (col.getChildAt(col.childCount - 1) === u) "✓ in fondo a Sistema, rosso E5484D, con domanda" else "✗ non è in fondo a Sistema")

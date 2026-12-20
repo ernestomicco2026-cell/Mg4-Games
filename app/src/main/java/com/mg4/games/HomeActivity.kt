@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.animation.ValueAnimator
@@ -47,6 +49,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     private lateinit var tabsRow: LinearLayout
     private val tabViews = LinkedHashMap<String, View>()
     private lateinit var gear: View
+    private lateinit var closeX: View
     private lateinit var content: FrameLayout
     private lateinit var padStatus: TextView
     private var strip: HorizontalScrollView? = null
@@ -173,15 +176,18 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         theme = Theme.of(this)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(theme.bg) }
 
-        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(40), dp(22), dp(32), dp(6)) }
+        // 0.7.6: X e ingranaggio del modello comune (tasti grandi da 72): X a 40 dal bordo in alto e da destra
+        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(40), dp(Ui.BIG_EDGE), dp(Ui.BIG_EDGE), 0) }
         top.addView(Ui.text(this, getString(R.string.app_name), 28f, theme.text, true).apply { setPadding(0, 0, dp(28), 0) })
         tabsRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         top.addView(tabsRow, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         padStatus = Ui.text(this, "", 16f, theme.sub).apply { setPadding(dp(12), 0, dp(18), 0); maxLines = 1; ellipsize = TextUtils.TruncateAt.END; gravity = Gravity.END }
         top.addView(padStatus, LinearLayout.LayoutParams(dp(320), ViewGroup.LayoutParams.WRAP_CONTENT))
-        // 0.7.4: ingranaggio del modello MG4 (stesso disegno, misura e colori del launcher), ultimo della riga
-        gear = Ui.iconButton(this, theme, R.drawable.ic_gear, getString(R.string.settings_desc)) { startActivity(Intent(this, SettingsActivity::class.java)) }
-        top.addView(gear, LinearLayout.LayoutParams(dp(64), dp(64)).apply { marginStart = dp(12) })
+        // 0.7.6: ingranaggio (ic_gear del launcher, 40×40) e X (disegno grande di MG4 Clima, 54×40), colore «sub»
+        gear = Ui.bigButton(this, theme, R.drawable.ic_gear, 40, 40, getString(R.string.settings_desc)) { startActivity(Intent(this, SettingsActivity::class.java)) }
+        top.addView(gear, LinearLayout.LayoutParams(dp(Ui.BIG), dp(Ui.BIG)).apply { marginStart = dp(12) })
+        closeX = Ui.bigButton(this, theme, R.drawable.ic_close_big, 54, 40, getString(R.string.close)) { chiudi() }
+        top.addView(closeX, LinearLayout.LayoutParams(dp(Ui.BIG), dp(Ui.BIG)).apply { marginStart = dp(Ui.BIG_GAP) })
         root.addView(top, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
         content = FrameLayout(this)
@@ -195,6 +201,37 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         buildTabs()
         render()
         updatePadStatus()
+        closeX.post { verificaTasti() }
+    }
+
+    /** 0.7.6: la X chiude MG4 Games e torna all'app di prima, come la X delle altre app MG4. */
+    private fun chiudi() {
+        Diag.event("home: chiusa con la X")
+        moveTaskToBack(true)
+        finish()
+    }
+
+    /** 0.7.6: riga `verifica.tasti` con misura, posizione, disegno e colore di X e ingranaggio (dopo il disegno). */
+    private fun verificaTasti() {
+        fun controlla(v: View, nome: String, w: Int, h: Int, res: Int): String? {
+            if (v.width != dp(Ui.BIG) || v.height != dp(Ui.BIG)) return "$nome ${v.width}×${v.height} invece di ${dp(Ui.BIG)}"
+            val img = v.findViewWithTag<android.widget.ImageView>("icona") ?: return "$nome senza disegno"
+            if (img.width != dp(w) || img.height != dp(h)) return "$nome: disegno ${img.width}×${img.height} invece di ${dp(w)}×${dp(h)}"
+            val bg = (v.background as? android.graphics.drawable.GradientDrawable)?.color?.defaultColor
+            if (!v.isFocused && bg != theme.chip) return "$nome: fondo diverso da «chip»"
+            if (img.drawable == null || v.tag != res) return "$nome: disegno sbagliato"
+            if (img.colorFilter != android.graphics.PorterDuffColorFilter(theme.sub, android.graphics.PorterDuff.Mode.SRC_ATOP)) return "$nome: colore diverso da «sub»"
+            return null
+        }
+        val loc = IntArray(2); closeX.getLocationOnScreen(loc)
+        val schermo = window.decorView.width
+        val destra = schermo - (loc[0] + closeX.width)
+        val gLoc = IntArray(2); gear.getLocationOnScreen(gLoc)
+        val spazio = loc[0] - (gLoc[0] + gear.width)
+        val errore = controlla(closeX, "X", 54, 40, R.drawable.ic_close_big) ?: controlla(gear, "ingranaggio", 40, 40, R.drawable.ic_gear)
+            ?: if (loc[1] != dp(Ui.BIG_EDGE) || destra != dp(Ui.BIG_EDGE)) "X a ${loc[1]} dall'alto e $destra da destra invece di ${dp(Ui.BIG_EDGE)}"
+            else if (spazio != dp(Ui.BIG_GAP)) "spazio tra ingranaggio e X $spazio invece di ${dp(Ui.BIG_GAP)}" else null
+        Diag.put("verifica.tasti", if (errore == null) "✓ X e ingranaggio: riquadro ${dp(Ui.BIG)}, angoli ${dp(Ui.BIG_RADIUS)}, fondo chip, disegno sub, X a ${dp(Ui.BIG_EDGE)} dal bordo, spazio ${dp(Ui.BIG_GAP)}" else "✗ $errore")
     }
 
     private fun buildTabs() {
@@ -506,7 +543,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     override fun navFallback(cur: View, next: View?, dir: Int): Boolean {
         val inContent = isInside(cur, content)
         if (dir == View.FOCUS_UP && inContent && (next == null || !isInside(next, content))) { tabViews[tab]?.requestFocus(); return true }
-        if (dir == View.FOCUS_DOWN && !inContent && (cur in tabViews.values || cur === gear)) { firstCard()?.requestFocus(); return true }
+        if (dir == View.FOCUS_DOWN && !inContent && (cur in tabViews.values || cur === gear || cur === closeX)) { firstCard()?.requestFocus(); return true }
         return false
     }
 

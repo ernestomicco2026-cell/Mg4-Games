@@ -11,7 +11,7 @@
 > *BETA: the app works but is still being tested. Bluetooth pads still need checking in the car; reports come from the logs and the Telegram group.*
 
 <p align="center">
-<a href="releases/MG4Games-0.7.5.apk"><img alt="Scarica / Download 0.7.5" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.5-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4Games-0.7.6.apk"><img alt="Scarica / Download 0.7.6" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.6-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <img alt="BETA" src="https://img.shields.io/badge/stato%20%2F%20status-BETA-FF7A3D?style=for-the-badge">
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
@@ -177,7 +177,7 @@ Scarica l'APK dalla cartella [`releases/`](releases/).
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.7.5.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Copia `MG4Games-0.7.6.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -188,7 +188,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.7.5.apk
+adb install -r -f MG4Games-0.7.6.apk
 ```
 
 ### MG4 Store
@@ -235,9 +235,11 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.7.5
-- **Log**: invio automatico solo in presenza di novità (errori, nuova versione), altrimenti al massimo uno al giorno; log più leggeri; «Invia log ora» sempre disponibile.
-- **Pad Bluetooth**: se l'accoppiamento non riesce, l'app indica il motivo e come rimettere il pad in accoppiamento.
+#### 0.7.6
+- **Solo ad auto ferma**: su SWI69 e SWI132 marcia e velocità arrivano dal CarService dell'auto, così da fermi in P i giochi si sbloccano. Se l'auto non dà nessun dato, la schermata lo dice e i giochi restano bloccati per sicurezza.
+- **Schermata principale**: X per chiudere l'app e ingranaggio nel formato comune delle app MG4, raggiungibili anche con il pad.
+- **Licenza**: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, il codice sorgente e le parti di terzi.
+- **Icona**: versione chiara per il tema giorno.
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -345,7 +347,7 @@ Download the APK from the [`releases/`](releases/) folder.
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.7.5.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Copy `MG4Games-0.7.6.apk` to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -356,7 +358,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.7.5.apk
+adb install -r -f MG4Games-0.7.6.apk
 ```
 
 ### MG4 Store
@@ -403,9 +405,11 @@ Even just **€2** is a real help to keep developing and testing new versions in
 
 ### Changelog
 
-#### 0.7.5
-- **Logs**: automatic upload only when something new happens (errors, new version), otherwise at most once a day; lighter logs; "Send logs now" always available.
-- **Bluetooth pad**: when pairing fails, the app shows the reason and how to put the pad back in pairing mode.
+#### 0.7.6
+- **Parked only**: on SWI69 and SWI132 gear and speed come from the car's CarService, so games unlock when parked in P. If the car gives no data, the screen says so and games stay locked for safety.
+- **Main screen**: X to close the app and gear in the common MG4 app format, also reachable with the pad.
+- **Licence**: new item in Settings → System with the GNU GPL-3.0 or later licence, the source code and the third-party parts.
+- **Icon**: light version for the day theme.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -413,6 +417,6 @@ Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Licenza / License
 
-**IT:** MG4 Games è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 Ernesto Micco e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. I giochi e gli emulatori che hanno una licenza propria, indicata nella loro cartella, mantengono quella.
+**IT:** MG4 Games è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. I giochi e gli emulatori che hanno una licenza propria, indicata nella loro cartella, mantengono quella.
 
-**EN:** MG4 Games is free software: the code in this repository is released under the [GNU GPL-3.0](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 Ernesto Micco and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. Games and emulators with their own license, stated in their folder, keep that one.
+**EN:** MG4 Games is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 ernestomicco2026-cell and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. Games and emulators with their own license, stated in their folder, keep that one.

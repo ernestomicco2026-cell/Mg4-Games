@@ -304,8 +304,23 @@
     <string name="bt_hint_generic">Kolu eşleme moduna al: genelde ışık hızlı yanıp sönene kadar bir tuş basılı tutulur.</string>
     <string name="drive_only_parked">Yalnızca araç dururken</string>
     <string name="drive_resume_hint">Araç P\'de durduğunda oyun kendiliğinden devam eder.</string>
+    <string name="drive_no_source_title">Oyunlar kilitli</string>
+    <string name="drive_no_source">Aracın vitesi ve hızı okunamıyor: oyunlar güvenlik için kilitli kalıyor.</string>
     <string name="drive_reboot_parked_only">Yalnızca araç dururken: P\'ye al ve dur, sonra yeniden dene.</string>
     <string name="gp_old_engine">Eski web motoru: bazı oyunlar açılmayabilir. Ana ekrandan güncelle.</string>
+    <string name="lic_title">Lisans</string>
+    <string name="lic_sub">Özgür yazılım GNU GPL-3.0 veya sonrası, üçüncü taraf parçalar</string>
+    <string name="lic_open">Aç</string>
+    <string name="lic_copyright">%1$s © 2026 ernestomicco2026-cell ve katkı sağlayanlar</string>
+    <string name="lic_free">GNU GPL-3.0 veya sonrası lisanslı özgür yazılımdır: aynı lisansla kullanılabilir, incelenebilir, değiştirilebilir ve yeniden dağıtılabilir.</string>
+    <string name="lic_warranty">Hiçbir garanti olmadan sunulur.</string>
+    <string name="lic_source">Kaynak kod: %1$s</string>
+    <string name="lic_read_full">Lisansın tam metnini oku (İngilizce)</string>
+    <string name="lic_full_title">GNU GPL-3.0</string>
+    <string name="lic_missing">Lisans metni uygulamada yok.</string>
+    <string name="lic_third_title">Üçüncü taraf parçalar</string>
+    <string name="lic_btfix">R69 sistem Bluetooth uygulaması (com.android.bluetooth) ve libmg4btfix.so modülü: MG4 Games\'in GPL kodunun parçası değildir, ilgili sahiplerine aittir.</string>
+    <string name="lic_trademarks">MG ve SAIC markaları ve logoları sahiplerine aittir. İndirilen her oyun kendi lisans dosyasını içerir.</string>
     <string name="close">Kapat</string>
     <string name="settings_desc">Ayarlar</string>
 </resources>

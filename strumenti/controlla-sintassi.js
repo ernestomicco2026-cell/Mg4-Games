@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 // Avviso (non blocca la build): segnala nei giochi web la sintassi JavaScript che la WebView 66 (Chrome 66) non
 // capisce, cioè oltre ES2018: ?. ?? ??= ||= &&= campi di classe e #privati, catch senza parametro, numeri con _ ecc.
 // Dalla 0.7.2 i giochi web girano con il motore web aggiornato (WebView 138): questo controllo serve solo a sapere

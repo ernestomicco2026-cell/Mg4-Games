@@ -38,6 +38,11 @@
     <uses-permission android:name="android.permission.DUMP" tools:ignore="ProtectedPermissions" />
     <!-- serve per leggere i crash salvati da Android (dumpsys dropbox) -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <!-- 0.7.6: marcia e velocità dal CarService (SWI69, SWI132), solo letture. CAR_POWERTRAIN è di firma (chiave platform);
+         CAR_SPEED è «a richiesta» e l'app se lo concede da sola con GRANT_RUNTIME_PERMISSIONS, come MG4 Energia -->
+    <uses-permission android:name="android.car.permission.CAR_SPEED" />
+    <uses-permission android:name="android.car.permission.CAR_POWERTRAIN" />
+    <uses-permission android:name="android.permission.GRANT_RUNTIME_PERMISSIONS" tools:ignore="ProtectedPermissions" />
 
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <uses-feature android:name="android.hardware.gamepad" android:required="false" />
@@ -54,6 +59,13 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
+
+        <!-- 0.7.6: icona chiara per il tema giorno (regola MG4 del 14/12): la leggono launcher, Store e Task Manager;
+             la scura resta android:icon -->
+        <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_launcher_giorno" />
+
+        <!-- 0.7.6: CarService di Android (c'è solo sull'auto; senza, l'app parte lo stesso) -->
+        <uses-library android:name="android.car" android:required="false" />
 
         <activity
             android:name=".HomeActivity"
@@ -81,6 +93,12 @@
         <activity
             android:name=".BtPadActivity"
             android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+
+        <activity
+            android:name=".LicenzaActivity"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="false"
             android:screenOrientation="sensorLandscape" />

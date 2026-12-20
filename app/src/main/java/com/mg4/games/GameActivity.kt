@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.annotation.SuppressLint
@@ -57,7 +59,9 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         // 0.7.4: si gioca solo ad auto ferma; in marcia non si apre nessun gioco nuovo
         if (Guida.inMarciaOra()) {
             Diag.event("guida: gioco $id non aperto, auto in marcia (${Guida.stato.fonte.log}, marcia ${Guida.stato.marciaNome()}, ${Guida.stato.kmhNome()})")
-            android.widget.Toast.makeText(this, R.string.drive_only_parked, android.widget.Toast.LENGTH_LONG).show()
+            // 0.7.6: senza nessuna fonte il blocco non dipende dalla marcia: lo si dice chiaramente
+            android.widget.Toast.makeText(this, if (Guida.stato.fonte == Fonte.NESSUNA) R.string.drive_no_source else R.string.drive_only_parked,
+                android.widget.Toast.LENGTH_LONG).show()
             finish(); return
         }
 
@@ -488,6 +492,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     private var pendingLoad = false
     private var lastFreshAt = 0L
     private lateinit var driveBox: View
+    private lateinit var driveTitle: android.widget.TextView
+    private lateinit var driveHint: android.widget.TextView
 
     private fun buildDriveOverlay(): View {
         val t = Theme.of(this)
@@ -504,10 +510,12 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             background = Ui.round(t.panel, Ui.dp(this@GameActivity, 24).toFloat())
             setPadding(Ui.dp(this@GameActivity, 48), Ui.dp(this@GameActivity, 30), Ui.dp(this@GameActivity, 48), Ui.dp(this@GameActivity, 30))
         }
-        card.addView(Ui.text(this, getString(R.string.drive_only_parked), 34f, t.text, true).apply { gravity = android.view.Gravity.CENTER })
-        card.addView(Ui.text(this, getString(R.string.drive_resume_hint), 20f, t.sub).apply {
+        driveTitle = Ui.text(this, getString(R.string.drive_only_parked), 34f, t.text, true).apply { gravity = android.view.Gravity.CENTER }
+        driveHint = Ui.text(this, getString(R.string.drive_resume_hint), 20f, t.sub).apply {
             gravity = android.view.Gravity.CENTER; setPadding(0, Ui.dp(this@GameActivity, 12), 0, 0)
-        })
+        }
+        card.addView(driveTitle)
+        card.addView(driveHint)
         box.addView(card, android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         driveBox = box
         return box
@@ -515,10 +523,12 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
 
     /** Ogni 300 ms mentre il gioco è in primo piano (le letture vere sono una al secondo, in Guida). */
     private fun checkDrive() {
+        if (!::driveBox.isInitialized) return   // 0.7.6: schermata chiusa in onCreate prima di costruire il velo
         val now = android.os.SystemClock.uptimeMillis()
         val ferma = Guida.fermaOra()
         val marcia = Guida.inMarciaOra()
         if (ferma || marcia) lastFreshAt = now
+        if (drivePaused) driveTexts()
         when {
             marcia && !drivePaused -> pauseForDrive("auto in marcia")
             // nessuna lettura recente per più di 5 s durante il gioco: per sicurezza si considera in marcia
@@ -528,8 +538,18 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         }
     }
 
+    /** 0.7.6: con nessuna fonte valida il velo spiega che i giochi restano bloccati per sicurezza. */
+    private fun driveTexts() {
+        val nessuna = Guida.stato.fonte == Fonte.NESSUNA
+        val titolo = getString(if (nessuna) R.string.drive_no_source_title else R.string.drive_only_parked)
+        val testo = getString(if (nessuna) R.string.drive_no_source else R.string.drive_resume_hint)
+        if (driveTitle.text.toString() != titolo) driveTitle.text = titolo
+        if (driveHint.text.toString() != testo) driveHint.text = testo
+    }
+
     private fun pauseForDrive(why: String) {
         drivePaused = true
+        driveTexts()
         driveBox.visibility = View.VISIBLE
         driveBox.bringToFront()
         if (!pendingLoad && ::web.isInitialized) {

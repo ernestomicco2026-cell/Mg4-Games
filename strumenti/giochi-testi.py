@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 # Nomi e descrizioni dei giochi in 8 lingue (it, en, es, de, fr, pl, tr, pt).
 # Scrive i campi "nomi" e "descrizioni" in ogni game.json (catalogo e giochi inclusi nell'app):
 #   python3 strumenti/giochi-testi.py

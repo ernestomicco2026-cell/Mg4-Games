@@ -304,8 +304,23 @@
     <string name="bt_hint_generic">Włącz w padzie tryb parowania: zwykle przytrzymuje się przycisk, aż światło zacznie szybko migać.</string>
     <string name="drive_only_parked">Tylko na postoju</string>
     <string name="drive_resume_hint">Gra wznowi się sama, gdy auto stanie na P.</string>
+    <string name="drive_no_source_title">Gry zablokowane</string>
+    <string name="drive_no_source">Nie mogę odczytać biegu i prędkości samochodu: gry pozostają zablokowane dla bezpieczeństwa.</string>
     <string name="drive_reboot_parked_only">Tylko na postoju: wrzuć P i zatrzymaj się, potem spróbuj ponownie.</string>
     <string name="gp_old_engine">Stary silnik WWW: niektóre gry mogą się nie uruchomić. Zaktualizuj go na ekranie głównym.</string>
+    <string name="lic_title">Licencja</string>
+    <string name="lic_sub">Wolne oprogramowanie GNU GPL-3.0 lub nowsza, elementy zewnętrzne</string>
+    <string name="lic_open">Otwórz</string>
+    <string name="lic_copyright">%1$s © 2026 ernestomicco2026-cell i autorzy wkładów</string>
+    <string name="lic_free">To wolne oprogramowanie na licencji GNU GPL-3.0 lub nowszej: można je używać, badać, zmieniać i rozpowszechniać na tej samej licencji.</string>
+    <string name="lic_warranty">Jest dostarczane bez żadnej gwarancji.</string>
+    <string name="lic_source">Kod źródłowy: %1$s</string>
+    <string name="lic_read_full">Przeczytaj pełny tekst licencji (po angielsku)</string>
+    <string name="lic_full_title">GNU GPL-3.0</string>
+    <string name="lic_missing">Tekstu licencji nie ma w aplikacji.</string>
+    <string name="lic_third_title">Elementy zewnętrzne</string>
+    <string name="lic_btfix">Systemowa aplikacja Bluetooth R69 (com.android.bluetooth) z modułem libmg4btfix.so: nie jest częścią kodu GPL MG4 Games, należy do odpowiednich właścicieli.</string>
+    <string name="lic_trademarks">Znaki towarowe i logo MG oraz SAIC należą do ich właścicieli. Każda pobrana gra zawiera własny plik licencji.</string>
     <string name="close">Zamknij</string>
     <string name="settings_desc">Ustawienia</string>
 </resources>

@@ -4,6 +4,12 @@
 
 ## Italiano
 
+#### 0.7.6
+- **Solo ad auto ferma**: su SWI69 e SWI132 marcia e velocità arrivano dal CarService dell'auto, così da fermi in P i giochi si sbloccano. Se l'auto non dà nessun dato, la schermata lo dice e i giochi restano bloccati per sicurezza.
+- **Schermata principale**: X per chiudere l'app e ingranaggio nel formato comune delle app MG4, raggiungibili anche con il pad.
+- **Licenza**: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, il codice sorgente e le parti di terzi.
+- **Icona**: versione chiara per il tema giorno.
+
 #### 0.7.5
 - **Log**: invio automatico solo in presenza di novità (errori, nuova versione), altrimenti al massimo uno al giorno; log più leggeri; «Invia log ora» sempre disponibile.
 - **Pad Bluetooth**: se l'accoppiamento non riesce, l'app indica il motivo e come rimettere il pad in accoppiamento.
@@ -142,6 +148,12 @@
 - Prima versione: home a tessere navigabile con il pad.
 
 ## English
+
+#### 0.7.6
+- **Parked only**: on SWI69 and SWI132 gear and speed come from the car's CarService, so games unlock when parked in P. If the car gives no data, the screen says so and games stay locked for safety.
+- **Main screen**: X to close the app and gear in the common MG4 app format, also reachable with the pad.
+- **Licence**: new item in Settings → System with the GNU GPL-3.0 or later licence, the source code and the third-party parts.
+- **Icon**: light version for the day theme.
 
 #### 0.7.5
 - **Logs**: automatic upload only when something new happens (errors, new version), otherwise at most once a day; lighter logs; "Send logs now" always available.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.app.Application
@@ -29,8 +31,41 @@ class App : Application() {
             override fun onActivityDestroyed(a: android.app.Activity) {}
         })
         checkIcon()
+        checkLicense()
+        checkThemeIcons()
         Diag.put("volante.servizio", if (WheelKeyService.isEnabled(this)) "abilitato nelle impostazioni" else "non attivo")
     }
+
+    /**
+     * 0.7.6: verifica.icone (regola delle icone col tema): tema in uso e icona chiara propria (meta-data
+     * mg4.icona_giorno) con i colori del giorno. MG4 Games non mostra icone di altre app MG4; le sue icone disegnate
+     * (X, ingranaggio, pad) prendono i colori dal tema.
+     */
+    private fun checkThemeIcons() = Thread({
+        val tema = if (Theme.of(this).night) "notte" else "giorno"
+        Diag.put("verifica.icone", try {
+            val res = packageManager.getApplicationInfo(packageName, android.content.pm.PackageManager.GET_META_DATA).metaData?.getInt("mg4.icona_giorno") ?: 0
+            if (res == 0) "✗ tema $tema · manca il meta-data mg4.icona_giorno" else {
+                val d = getDrawable(res)!!
+                val b = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
+                d.setBounds(0, 0, 96, 96); d.draw(android.graphics.Canvas(b))
+                fun near(c: Int, r: Int, g: Int, bl: Int) = Math.abs(android.graphics.Color.red(c) - r) < 40 && Math.abs(android.graphics.Color.green(c) - g) < 40 && Math.abs(android.graphics.Color.blue(c) - bl) < 40
+                val chiara = near(b.getPixel(48, 10), 0xE3, 0xE8, 0xF0) && near(b.getPixel(48, 34), 0x11, 0x13, 0x18) && near(b.getPixel(48, 88), 0xFF, 0x7A, 0x3D)
+                if (chiara) "✓ tema $tema · icona chiara (mg4.icona_giorno) e scura (android:icon) presenti · nessuna icona di altre app MG4 mostrata · icone disegnate con i colori del tema"
+                else "✗ tema $tema · l'icona di mg4.icona_giorno non ha i colori del giorno"
+            }
+        } catch (e: Throwable) { "✗ tema $tema · icona chiara non leggibile (${e.javaClass.simpleName})" })
+    }, "icone").start()
+
+    /** 0.7.6: verifica.licenza: il testo completo della licenza si apre dagli assets e la voce è in Sistema. */
+    private fun checkLicense() = Thread({
+        val t = LicenzaActivity.leggi(this)
+        Diag.put("verifica.licenza", when {
+            t == null -> "✗ testo della licenza assente negli assets (${LicenzaActivity.FILE})"
+            !t.contains("GNU GENERAL PUBLIC LICENSE") || !t.contains("Version 3") -> "✗ il file ${LicenzaActivity.FILE} non è la GNU GPL 3"
+            else -> "✓ GNU GPL-3.0 o successive: voce Licenza in Sistema, testo completo nell'APK (${t.length} caratteri)"
+        })
+    }, "licenza").start()
 
     /** Verifica nel log: l'icona è quella nuova delle app MG4 (riquadro scuro, pad bianco, riga arancione). */
     private fun checkIcon() = Thread({

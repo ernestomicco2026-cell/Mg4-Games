@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 // Crea le icone dei giochi (cover.png 512x512) disegnandole con icone.html in un browser senza finestra (Playwright).
 // Uso: node strumenti/icone/crea-icone.js [cartella_anteprime]
 const { chromium } = require('playwright');

@@ -304,8 +304,23 @@
     <string name="bt_hint_generic">Put the pad in pairing mode: usually you hold a button until the light flashes fast.</string>
     <string name="drive_only_parked">Only when the car is parked</string>
     <string name="drive_resume_hint">The game resumes by itself when the car is stopped in P.</string>
+    <string name="drive_no_source_title">Games locked</string>
+    <string name="drive_no_source">I can\'t read the car\'s gear and speed: games stay locked for safety.</string>
     <string name="drive_reboot_parked_only">Only when parked: shift to P and stop, then try again.</string>
     <string name="gp_old_engine">Old web engine: some games may not start. Update it from the main screen.</string>
+    <string name="lic_title">Licence</string>
+    <string name="lic_sub">Free software, GNU GPL-3.0 or later, third-party parts</string>
+    <string name="lic_open">Open</string>
+    <string name="lic_copyright">%1$s © 2026 ernestomicco2026-cell and the authors of the contributions</string>
+    <string name="lic_free">It is free software under the GNU GPL-3.0 or later: you may use, study, modify and redistribute it under the same licence.</string>
+    <string name="lic_warranty">It comes with no warranty.</string>
+    <string name="lic_source">Source code: %1$s</string>
+    <string name="lic_read_full">Read the full licence text</string>
+    <string name="lic_full_title">GNU GPL-3.0</string>
+    <string name="lic_missing">The licence text is not in the app.</string>
+    <string name="lic_third_title">Third-party parts</string>
+    <string name="lic_btfix">R69 system Bluetooth app (com.android.bluetooth) with the libmg4btfix.so module: not part of the GPL code of MG4 Games, it belongs to its respective owners.</string>
+    <string name="lic_trademarks">MG and SAIC trademarks and logos belong to their owners. Every downloaded game includes its own licence file.</string>
     <string name="close">Close</string>
     <string name="settings_desc">Settings</string>
 </resources>

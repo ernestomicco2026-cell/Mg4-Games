@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.annotation.SuppressLint
@@ -21,21 +23,18 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * 0.7.4: si gioca solo ad auto ferma. Marcia e velocità si leggono dal servizio dell'auto come nel MG4 Launcher
- * (IHubService.getService("vehiclecondition"), IVehicleConditionService: 3 getCarSpeed, 5 getCarGear), una volta al
- * secondo su un thread di lavoro, solo mentre una schermata di MG4 Games è aperta. Il GPS serve solo come riserva.
+ * 0.7.4: si gioca solo ad auto ferma. Marcia e velocità si leggono una volta al secondo su un thread di lavoro, solo
+ * mentre una schermata di MG4 Games è aperta.
+ * 0.7.6: la fonte dipende dal modello (Modello): SWI68 e SWI133 il servizio veicolo SAIC (IHubService
+ * "vehiclecondition", IVehicleConditionService: 3 getCarSpeed, 5 getCarGear), SWI69 e SWI132 il CarService di Android
+ * (CarGuida). Se la fonte del modello non risponde si prova l'altra, poi il GPS (solo velocità).
  *
- * In marcia = velocità sopra 8 km/h oppure leva non in P. Senza dati validi (servizio assente, GPS muto) l'auto si
- * considera in marcia. Nessun comando all'auto: solo letture.
+ * In marcia = velocità sopra 8 km/h oppure leva non in P. Senza dati validi l'auto si considera in marcia (GuidaRegole).
+ * Nessun comando all'auto: solo letture.
  */
 object Guida {
 
-    enum class Fonte(val log: String) { AUTO("auto"), GPS("GPS"), NESSUNA("nessuna"), PROVA("prova") }
-
-    /** Marcia di getCarGear: 1 P, 2 R, 3 N, 4 D (come nel launcher). */
-    const val GEAR_P = 1
-    const val MAX_KMH = 8f
-    private const val PARK_KMH_REBOOT = 1f
+    const val MAX_KMH = GuidaRegole.MAX_KMH
     private const val POLL_MS = 1000L
     private const val GPS_MAX_AGE_MS = 3000L
 
@@ -46,18 +45,6 @@ object Guida {
     private const val COND = "com.saicmotor.sdk.vehiclesettings.IVehicleConditionService"
     private const val COND_SPEED = 3
     private const val COND_GEAR = 5
-
-    class Stato(val fonte: Fonte, val marcia: Int, val kmh: Float, val ora: Long) {
-        /** Leva in P (solo con la fonte auto o prova: il GPS non conosce la marcia). */
-        val inP get() = marcia == GEAR_P
-        val inMarcia: Boolean get() = when (fonte) {
-            Fonte.NESSUNA -> true
-            Fonte.GPS -> kmh.isNaN() || kmh > MAX_KMH
-            else -> kmh.isNaN() || kmh > MAX_KMH || marcia != GEAR_P
-        }
-        fun marciaNome() = when (marcia) { 1 -> "P"; 2 -> "R"; 3 -> "N"; 4 -> "D"; Int.MIN_VALUE -> "?"; else -> marcia.toString() }
-        fun kmhNome() = if (kmh.isNaN()) "?" else String.format(Locale.US, "%.1f km/h", kmh)
-    }
 
     @Volatile var stato = Stato(Fonte.NESSUNA, Int.MIN_VALUE, Float.NaN, 0L)
         private set
@@ -129,6 +116,7 @@ object Guida {
             app.bindService(Intent(ACTION).setPackage(PKG), conn, Context.BIND_AUTO_CREATE)
         } catch (e: Exception) { false }
         if (!legato) Diag.put("guida.servizio", "servizio dell'auto non raggiungibile")
+        CarGuida.avvia(app)
     }
 
     private val giro = object : Runnable {
@@ -143,18 +131,24 @@ object Guida {
         }
     }
 
-    /** Una lettura completa: prova (solo versione di prova), poi auto, poi GPS; altrimenti nessuna fonte. */
+    /** Una lettura completa: prova (solo versione di prova), poi le fonti dell'auto nell'ordine del modello, poi GPS. */
     private fun leggi(): Stato? {
         val ora = SystemClock.uptimeMillis()
         prova()?.let { return Stato(Fonte.PROVA, it.first, it.second, ora) }
-        val auto = leggiAuto()
-        if (auto != null) { spegniGps(); return Stato(Fonte.AUTO, auto.first, auto.second, ora) }
-        // nei primi 3 s dopo l'avvio delle letture il servizio può non essere ancora collegato: si aspetta
+        val s = GuidaRegole.scegli(GuidaRegole.ordine(Modello.get(app)), ::leggiFonte, null, ora)
+        if (s.fonte != Fonte.NESSUNA) { spegniGps(); return s }
+        // nei primi 3 s dopo l'avvio delle letture i servizi possono non essere ancora collegati: si aspetta
         if (ora - avvio < 3000) return null
         accendiGps()
         val g = gps
-        if (g != null && ora - gpsOra < GPS_MAX_AGE_MS && g.hasSpeed()) return Stato(Fonte.GPS, Int.MIN_VALUE, g.speed * 3.6f, ora)
-        return Stato(Fonte.NESSUNA, Int.MIN_VALUE, Float.NaN, ora)
+        val gpsKmh = if (g != null && ora - gpsOra < GPS_MAX_AGE_MS && g.hasSpeed()) g.speed * 3.6f else null
+        return GuidaRegole.scegli(emptyList(), ::leggiFonte, gpsKmh, ora)
+    }
+
+    private fun leggiFonte(f: Fonte): Pair<Int, Float>? = when (f) {
+        Fonte.SAIC -> leggiAuto()
+        Fonte.CARSERVICE -> CarGuida.leggi()
+        else -> null
     }
 
     /** Marcia e velocità dal servizio dell'auto (null se non leggibili). Da un thread di lavoro. */
@@ -221,7 +215,8 @@ object Guida {
 
     /** Log solo quando cambia fonte o stato. */
     private fun registra(s: Stato) {
-        val riga = "fonte ${s.fonte.log} · in marcia ${if (s.inMarcia) "sì" else "no"}"
+        val riga = "fonte ${s.fonte.log} · in marcia ${if (s.inMarcia) "sì" else "no"}" +
+            if (s.fonte == Fonte.NESSUNA) " (nessuna fonte valida)" else ""
         if (riga == ultimoLog) return
         ultimoLog = riga
         Diag.put("guida.stato", riga)
@@ -232,27 +227,31 @@ object Guida {
     private fun aggiornaVerifica() {
         val s = stato
         val pausa = " · ultima pausa in marcia " + (ultimaPausa ?: "nessuna")
+        val modello = if (::app.isInitialized) "modello ${Modello.get(app)} · " else ""
+        val letti = " · marcia ${s.marciaNome()} · velocità ${s.kmhNome()}"
         Diag.put("verifica.guida", when {
-            s.ora == 0L -> "non disponibile (nessuna lettura ancora)"
+            s.ora == 0L -> "non disponibile (${modello}nessuna lettura ancora)"
             s.fonte == Fonte.NESSUNA && LogUploader.notACar() != null -> "non disponibile (non è l'auto MG4)"
-            s.fonte == Fonte.NESSUNA -> "✗ fonte velocità/marcia: nessuna (si considera in marcia)$pausa"
-            s.fonte == Fonte.GPS -> "✓ fonte velocità/marcia: GPS (servizio dell'auto non raggiungibile)$pausa"
-            else -> "✓ fonte velocità/marcia: ${s.fonte.log}$pausa"
+            s.fonte == Fonte.NESSUNA -> "✗ ${modello}fonte velocità/marcia: nessuna (si considera in marcia) · " +
+                "CarService ${CarGuida.stato}$pausa"
+            s.fonte == Fonte.GPS -> "✓ ${modello}fonte velocità/marcia: GPS (servizio SAIC e CarService non rispondono)$letti$pausa"
+            else -> "✓ ${modello}fonte velocità/marcia: ${s.fonte.log}$letti$pausa"
         })
     }
 
     /**
-     * Lettura sul momento per il riavvio dell'infotainment: solo dal servizio dell'auto (serve la marcia).
-     * Da un thread di lavoro; aspetta fino a 3 s il collegamento. Ritorna (marcia, velocità) o null.
+     * Lettura sul momento per il riavvio dell'infotainment: solo dalle fonti dell'auto (serve la marcia).
+     * Da un thread di lavoro; aspetta fino a 3 s il collegamento. Ritorna lo stato letto o null.
      */
-    fun leggiPerRiavvio(): Pair<Int, Float>? {
+    fun leggiPerRiavvio(): Stato? {
         if (Looper.myLooper() == Looper.getMainLooper()) throw IllegalStateException("non dal thread principale")
-        prova()?.let { return it }
+        prova()?.let { return Stato(Fonte.PROVA, it.first, it.second, SystemClock.uptimeMillis()) }
         main.post { schermataAperta() }
         try {
             val fine = SystemClock.uptimeMillis() + 3000
             while (SystemClock.uptimeMillis() < fine) {
-                leggiAuto()?.let { return it }
+                val s = GuidaRegole.scegli(GuidaRegole.ordine(Modello.get(app)), ::leggiFonte, null, SystemClock.uptimeMillis())
+                if (s.fonte != Fonte.NESSUNA) return s
                 SystemClock.sleep(200)
             }
             return null
@@ -260,5 +259,5 @@ object Guida {
     }
 
     /** Riavvio permesso solo in P e sotto 1 km/h. */
-    fun riavvioPermesso(l: Pair<Int, Float>?) = l != null && l.first == GEAR_P && l.second < PARK_KMH_REBOOT
+    fun riavvioPermesso(s: Stato?) = GuidaRegole.riavvioPermesso(s)
 }

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.app.PendingIntent
@@ -88,13 +90,13 @@ object SystemHid {
 
     /**
      * Riavvio dell'infotainment (permesso di sistema), su conferma dell'utente e solo ad auto ferma: 0.7.4, prima
-     * rilegge marcia e velocità dal servizio dell'auto (solo in P e sotto 1 km/h). Da un thread di lavoro.
+     * rilegge marcia e velocità dall'auto, servizio SAIC o CarService (solo in P e sotto 1 km/h). Da un thread di lavoro.
      */
     fun reboot(c: Context): Riavvio {
         val l = Guida.leggiPerRiavvio()
         if (!Guida.riavvioPermesso(l)) {
-            val marcia = when (l?.first) { null -> "?"; 1 -> "P"; 2 -> "R"; 3 -> "N"; 4 -> "D"; else -> l.first.toString() }
-            val vel = l?.second?.let { String.format(java.util.Locale.US, "%.1f km/h", it) } ?: "?"
+            val marcia = l?.marciaNome() ?: "?"
+            val vel = l?.kmhNome() ?: "?"
             Diag.event("bthid: riavvio rifiutato (marcia $marcia, velocità $vel)")
             Diag.put("bthid.riavvio", "rifiutato (marcia $marcia, velocità $vel)")
             return Riavvio.SOLO_DA_FERMI

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.content.Context
@@ -136,11 +138,11 @@ object Arcade {
             .map { (sp.getLong("prossimo_${it.id}", 0L) - now).coerceAtLeast(COVER_WAITS[0]) }.minOrNull()
     }
 
-    /** verifica.icone: quante icone ci sono e quante sono ancora quella di riserva (non è un errore: arrivano da sole). */
+    /** verifica.icone.giochi (0.7.6, prima verifica.icone): quante icone ci sono e quante sono ancora quella di riserva (non è un errore: arrivano da sole). */
     private fun verifyCovers(ctx: Context, wanted: List<CatalogEntry>) {
         if (wanted.isEmpty()) return
         val missing = wanted.filter { cover(ctx, it.id) == null }.map { it.id }
-        Diag.put("verifica.icone", if (missing.isEmpty()) "✓ ${wanted.size} icone presenti"
+        Diag.put("verifica.icone.giochi", if (missing.isEmpty()) "✓ ${wanted.size} icone presenti"
             else "✓ ${wanted.size - missing.size} icone presenti, ${missing.size} di riserva in attesa di rete (${missing.take(5).joinToString(", ")})")
     }
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.games
 
 import android.content.Context
@@ -32,7 +34,10 @@ object Diag {
         put("webview", webViewVersion(ctx))
         put("dispositivo", "${Build.MANUFACTURER} ${Build.MODEL} · ${Build.DISPLAY}")
         put("pad.collegati", PadManager.allPads().joinToString(", ") { it.logName }.ifEmpty { "nessuno" })
-        event("avvio app")
+        // 0.7.6: il modello dell'auto nei VALORI ATTUALI e nel primo evento di ogni avvio
+        val modello = try { Modello.riga(ctx) } catch (e: Throwable) { "non riconosciuto (${e.javaClass.simpleName})" }
+        put("app.modello", modello)
+        event("avvio app · modello $modello")
     }
 
     fun get(key: String): String? = synchronized(lock) { values[key] }

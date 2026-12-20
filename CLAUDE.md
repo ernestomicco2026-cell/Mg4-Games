@@ -54,14 +54,20 @@ gradle assembleDebug   --no-daemon --max-workers=1 -q    # versione di PROVA per
 - Testi in 8 lingue (it, en, es, de, fr, pl, tr, pt), mai scritti nel codice: si aggiungono in `strumenti/testi.py` e
   poi si lancia `python3 strumenti/testi.py`. Controllo dei testi dei giochi: `python3 strumenti/controlla-testi.py`.
 - Palette MG4 e tema giorno/notte del launcher (`Theme.kt`, non aggiungere colori senza chiedere), schermo 1920×720.
-- X di chiusura e ingranaggio uguali al MG4 Launcher (`ic_close.xml`, `ic_gear.xml`, `Ui.iconButton`;
-  modello in `docs/modello-x-ingranaggio.md` del launcher SWI68).
+- X e ingranaggio con la regola comune MG4 del 19/12: nella Home TASTO GRANDE (`Ui.bigButton`: riquadro 72, angoli 22,
+  fondo chip, X `ic_close_big` 54×40 di MG4 Clima e `ic_gear` 40×40 colore sub, X a 40 dal bordo, 16 di spazio);
+  nelle Impostazioni e nei pannelli TASTO PICCOLO (`Ui.iconButton`: cerchio 64, `ic_close` del launcher 30, colore text).
+  Verifica `verifica.tasti`.
+- Icone col tema: icone disegnate con la palette del tema; icona chiara propria nel meta-data `mg4.icona_giorno`
+  (`ic_launcher_giorno.xml`, generata da `python3 strumenti/icona_giorno.py`). Verifica `verifica.icone`.
 - Impostazioni sul modello comune: Giochi, Pad e comandi, Retro, Aspetto e lingua, Sistema; versione in fondo al menu;
   Disinstalla rosso in fondo a Sistema. Icona sul modello di MG4 Energia.
 
 ## Sicurezza (non si discute)
-- Si gioca solo ad auto ferma: `Guida.kt` legge marcia e velocità dal servizio dell'auto (come il launcher), il GPS
-  solo come riserva; senza dati validi l'auto è considerata in marcia. In marcia il gioco va in pausa sotto il velo.
+- Si gioca solo ad auto ferma: `Guida.kt` legge marcia e velocità per modello (`Modello.kt`): servizio SAIC su SWI68 e
+  SWI133, CarService di Android (`CarGuida.kt`) su SWI69 e SWI132; se una non risponde si prova l'altra, il GPS solo
+  come riserva; senza dati validi l'auto è considerata in marcia (`GuidaRegole.kt`, provato in `GuidaRegoleTest`).
+  In marcia il gioco va in pausa sotto il velo.
 - Nessun comando all'auto, solo letture. Il riavvio dell'infotainment solo in P e sotto 1 km/h.
 - Pad Bluetooth: è l'app a leggere direttamente il pad (solo dentro MG4 Games); mai uhid; il Bluetooth di sistema
   non si tocca; il telefono collegato non deve mai cadere.
@@ -98,4 +104,6 @@ gradle assembleDebug   --no-daemon --max-workers=1 -q    # versione di PROVA per
   si sposta in cima a `CHANGELOG.md` (italiano e inglese), poi si scrive quella nuova.
 
 ## Licenza
-- Il codice è con licenza GNU GPL-3.0 (file `LICENSE`, paragrafo nel README): non toglierli. Il codice sorgente resta pubblico.
+- Licenza: GNU GPL-3.0 o successive (file `LICENSE`, paragrafo nel README, voce Licenza in Sistema, riga SPDX in cima
+  ai file di codice): non toglierli. Il codice sorgente resta pubblico.
+- Prova: `python3 strumenti/controlla-licenza.py` (righe SPDX, `app/src/main/assets/LICENSE` uguale a `LICENSE`).

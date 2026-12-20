@@ -1,7 +1,7 @@
 {
-  "version": "0.7.5",
-  "apk": "releases/MG4Games-0.7.5.apk",
-  "size": 6382432,
-  "sha256": "b1994fca31248c1028f95551c15bcfa01346b6bf17b4ed4cd5799de4f3758adf",
-  "notes": "Log: invio automatico solo in presenza di novità, al massimo uno al giorno; «Invia log ora» sempre disponibile. Pad Bluetooth: motivo dell'accoppiamento non riuscito e istruzioni per riprovare."
+  "version": "0.7.6",
+  "apk": "releases/MG4Games-0.7.6.apk",
+  "size": 6438360,
+  "sha256": "e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f",
+  "notes": "Solo ad auto ferma: su SWI69 e SWI132 marcia e velocità dal CarService dell'auto; senza dati i giochi restano bloccati con un avviso chiaro. Schermata principale: X e ingranaggio nel formato comune MG4. Licenza: nuova voce in Sistema. Icona chiara per il tema giorno."
 }

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 # Controllo automatico dei testi DENTRO i giochi (8 lingue: it, en, es, de, fr, pl, tr, pt).
 #   python3 strumenti/controlla-testi.py          -> resoconto, esce con 1 se manca qualcosa
 #   python3 strumenti/controlla-testi.py --breve  -> solo l'esito per gioco
