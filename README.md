@@ -1,4 +1,4 @@
-# MG4 Games · BETA
+# MG4 Games
 
 <p align="center"><img src="screenshots/hero.png" alt="MG4 Games per l'infotainment MG4, tema notte e giorno · MG4 Games for the MG4 infotainment, night and day theme" width="100%"></p>
 
@@ -6,9 +6,6 @@
 <b>Giochi con il pad per l'infotainment MG4, anche in due, ad auto ferma</b><br>
 <i>Gamepad games for the MG4 infotainment, two players too, while parked</i>
 </p>
-
-> **BETA**: l'app funziona, ma è ancora in prova. I pad Bluetooth vanno verificati in auto; le segnalazioni arrivano dai log e dal gruppo Telegram.
-> *BETA: the app works but is still being tested. Bluetooth pads still need checking in the car; reports come from the logs and the Telegram group.*
 
 <p align="center">
 <a href="releases/MG4Games-0.7.6.apk"><img alt="Scarica / Download 0.7.6" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.6-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
@@ -21,13 +18,20 @@
 <a href="#versioni">Novità</a> / <a href="#changelog">What's new</a>
 </p>
 
-> ⚠️ **Solo ad auto ferma · Parked only.** MG4 Games è pensata per le soste, per esempio durante la ricarica.
-> Non usarla mai mentre guidi · MG4 Games is meant for stops, for example while charging. Never use it while driving.
+> ⚠️ **Compatibilità / Compatibility:** un'unica app per tutti i software dell'infotainment MG4: **SWI68**, **SWI69**,
+> **SWI132**, **SWI133**. Marcia e velocità si leggono dal servizio dell'auto (SWI68, SWI133) o dal CarService di Android
+> (SWI69, SWI132). Provata su **MG4 SWI68 R69**.
+> <br>One app for every MG4 infotainment software: **SWI68**, **SWI69**, **SWI132**, **SWI133**. Gear and speed are read
+> from the car service (SWI68, SWI133) or from the Android CarService (SWI69, SWI132). Tested on **MG4 SWI68 R69**.
 
-> **Compatibilità / Compatibility:** un'unica app per tutti i software dell'infotainment MG4
-> (**SWI68**, **SWI69**, **SWI132**, **SWI133**), perché usa solo funzioni standard di Android 9.
-> Provata su **MG4 SWI68 R69** · One app for every MG4 infotainment software (**SWI68**, **SWI69**, **SWI132**,
-> **SWI133**), since it only uses standard Android 9 features. Tested on **MG4 SWI68 R69**.
+> [!CAUTION]
+> **Progetto amatoriale e non ufficiale**, non affiliato a MG Motor o SAIC Motor. Si usa **solo ad auto ferma**, per
+> esempio durante la ricarica: in marcia i giochi vanno in pausa. Installala e usala **a tuo rischio**. È ancora **BETA**:
+> i pad Bluetooth si stanno provando in auto.
+>
+> **Hobby project, not official**, not affiliated with MG Motor or SAIC Motor. Use it **only while parked**, for example
+> while charging: games pause while driving. Install and use it **at your own risk**. It is still **BETA**: Bluetooth
+> pads are still being tested in the car.
 
 ---
 
@@ -35,42 +39,32 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="screenshots/giochi.png" alt="Elenco giochi" width="100%"><br>
-<sub>Elenco giochi (simulazione) · <i>Game list (mock-up)</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/arena.png" alt="Arena a due giocatori" width="100%"><br>
-<sub>Arena, 1 contro 1 · <i>Arena, one versus one</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/home-0.7.6-giochi-notte.png" alt="Home con i giochi" width="100%"><br>
+<sub><b>Home: giochi a carosello, X e ingranaggio</b> · <i>Home: game carousel, X and gear</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/home-0.7.6-3d-giorno.png" alt="Scheda In 3D" width="100%"><br>
+<sub><b>Scheda In 3D, tema giorno</b> · <i>3D tab, day theme</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="screenshots/tank-combat.png" alt="Tank Combat" width="100%"><br>
-<sub>Tank Combat (LittleJS Arcade)</sub></td>
-<td width="50%" valign="top"><img src="screenshots/gem-fighter.png" alt="Gem Fighter" width="100%"><br>
-<sub>Gem Fighter, anche in due · <i>two players too</i> (LittleJS Arcade)</sub></td>
+<td width="50%" valign="top"><img src="screenshots/gioco-0.7.6-kart-elettrico.png" alt="Kart elettrico" width="100%"><br>
+<sub><b>Kart elettrico, fino a 4 giocatori</b> · <i>Electric kart, up to 4 players</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/gioco-0.7.6-calcio-due-giocatori.png" alt="Calcio elettrico in due" width="100%"><br>
+<sub><b>Calcio elettrico in due</b> · <i>Electric football for two</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="screenshots/kart-elettrico.png" alt="Kart elettrico" width="100%"><br>
-<sub>Kart elettrico, schermo diviso · <i>Electric kart, split screen</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/arena-laser.png" alt="Arena laser" width="100%"><br>
-<sub>Arena laser · <i>Laser arena</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/retro-0.7.6-emulatori-giorno.png" alt="Emulatori" width="100%"><br>
+<sub><b>Emulatori: NES, Game Boy, Master System</b> · <i>Emulators: NES, Game Boy, Master System</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/velo-0.7.6-giochi-bloccati-notte.png" alt="Giochi bloccati" width="100%"><br>
+<sub><b>Giochi bloccati se l'auto non dà marcia e velocità</b> · <i>Games locked when the car gives no gear and speed</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="screenshots/quiz-ai.png" alt="Quiz AI" width="100%"><br>
-<sub>Quiz AI (domande dell'intelligenza artificiale) · <i>AI-written questions</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/avventura-ai.png" alt="Avventura illustrata" width="100%"><br>
-<sub>Avventura illustrata (testo e disegni dell'AI) · <i>Illustrated adventure</i></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="screenshots/scia-luminosa.png" alt="Scia luminosa" width="100%"><br>
-<sub>Scia luminosa in due a schermo diviso · <i>Light trail, two players</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/calcio-elettrico.png" alt="Calcio elettrico" width="100%"><br>
-<sub>Calcio elettrico · <i>Electric football</i></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="screenshots/giocatori.png" alt="Schermata Giocatori" width="100%"><br>
-<sub>Giocatori: chi è il giocatore 1 e chi il 2 · <i>Players screen</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/hextris-tedesco.png" alt="Hextris in tedesco" width="100%"><br>
-<sub>Hextris con l'auto in tedesco · <i>Hextris with the car set to German</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/impostazioni-0.7.6-sistema-giorno.png" alt="Impostazioni, Sistema" width="100%"><br>
+<sub><b>Impostazioni → Sistema: Licenza e Disinstalla</b> · <i>Settings → System: Licence and Uninstall</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/licenza-0.7.6-notte.png" alt="Licenza" width="100%"><br>
+<sub><b>Licenza GPL-3.0 e parti di terzi</b> · <i>GPL-3.0 licence and third-party parts</i></sub></td>
 </tr>
 </table>
+
+<sub>Simulazioni della grafica, valori di esempio · Design mock-ups, example values.</sub>
 
 ---
 
@@ -81,8 +75,8 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
 **A** per aprire, **B** per tornare indietro. Funziona anche il tocco.
 
 **Indice:** [Cosa c'è](#cosa-cè) · [Giochi](#giochi) · [Retro](#retro) · [Comandi al volante](#comandi-al-volante) ·
-[Installazione](#installazione) · [MG4 Store](#mg4-store) · [Aggiornamenti](#aggiornamenti) · [Segnalare un problema](#segnalare-un-problema) ·
-[Crediti e licenze](#crediti-e-licenze) · [Sostieni il progetto](#sostieni-il-progetto) · [Versioni](#versioni)
+[Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Togliere l'app](#togliere-lapp) ·
+[Segnalare un problema](#segnalare-un-problema) · [Sostieni il progetto](#sostieni-il-progetto) · [Versioni](#versioni)
 
 ### Cosa c'è
 
@@ -93,7 +87,10 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
   Quelli da scaricare hanno il segno ↓ e con **A** si scaricano e si aprono.
 - **Emulatori**: **NES** e **Game Boy / Color** inclusi; **Master System / Game Gear** si scarica a parte dal catalogo.
   Le ROM sono le tue, dalla memoria interna o da una chiavetta USB.
-- **Impostazioni** (⚙ in alto a destra): giochi scaricati e crediti, pad e comandi, emulatori, aspetto e lingua, sistema.
+- **Impostazioni** (ingranaggio in alto a destra, accanto alla **X** che chiude l'app): giochi scaricati e crediti,
+  pad e comandi, emulatori, aspetto e lingua, sistema (con la voce **Licenza** e **Disinstalla**).
+- **Solo ad auto ferma**: l'app legge marcia e velocità dall'auto. In marcia il gioco va in pausa sotto un velo e
+  riparte da solo in P; se l'auto non dà nessun dato, i giochi restano bloccati per sicurezza e la schermata lo dice.
 - **Pad**: l'app legge i pad da Android e li passa ai giochi, così funzionano anche i pad generici.
   I pad **USB** (anche senza fili con ricevitore USB) funzionano subito; i pad **Bluetooth** si collegano da
   **Impostazioni → Pad e comandi → Collega pad Bluetooth**, perché le impostazioni dell'auto mostrano solo i telefoni.
@@ -147,8 +144,8 @@ Emulatori: [JSNES](https://github.com/bfirsh/jsnes) di Ben Firshman (Apache-2.0)
 |---|---|---|---|
 | Pad USB (tutti quelli provati) | cavo USB | — | funzionano |
 | Pad generico (compatibile Switch/Xbox) | Bluetooth, dall'app | **Switch** | funziona |
-| Compatibile "Xbox Wireless Controller" | Bluetooth, dall'app | Xbox | si collega e legge i tasti; ricollegamento automatico da provare (0.7.0) |
-| Compatibile PS4 ("Wireless Controller") | Bluetooth, dall'app | PS4 | formato aggiunto nella 0.7.0, da provare |
+| Compatibile "Xbox Wireless Controller" | Bluetooth, dall'app | Xbox | si collega e legge i tasti; ricollegamento automatico da provare |
+| Compatibile PS4 ("Wireless Controller") | Bluetooth, dall'app | PS4 | da provare |
 
 I pad Bluetooth si collegano da **Impostazioni → Pad e comandi → Collega pad Bluetooth** (servono il firmware SWI68 R69 e il fix Bluetooth).
 L'app si ricorda i pad già collegati e li ricollega da sola quando li accendi con MG4 Games aperta. Se un pad manda un formato che l'app
@@ -171,19 +168,22 @@ Codici dei tasti e metodo ricavati da [MG4Control](https://github.com/SliDeeN/MG
 
 ### Installazione
 
-Scarica l'APK dalla cartella [`releases/`](releases/).
+#### Metodo 1 — Da MG4 Store
 
-#### Metodo 1 — Da chiavetta USB (senza computer)
+[MG4 Store](https://github.com/ernestomicco2026-cell/store) scarica e aggiorna tutte le app MG4, compresa MG4 Games.
+Si apre anche dal **launcher MG4**, con l'icona **Store**: cerca **MG4 Games** e tocca **Installa**.
+
+#### Metodo 2 — Da chiavetta USB (senza computer)
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Copia `MG4Games-0.7.6.apk` su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Scarica [`MG4Games-0.7.6.apk`](releases/MG4Games-0.7.6.apk) e copialo su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
 4. Tocca **Installa**. L'app compare tra le app con il nome **MG4 Games**.
 
-#### Metodo 2 — Con adb da computer
+#### Metodo 3 — Con adb da computer
 
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
@@ -191,37 +191,22 @@ Serve un computer con [adb](https://developer.android.com/tools/releases/platfor
 adb install -r -f MG4Games-0.7.6.apk
 ```
 
-### MG4 Store
-
-**MG4 Store** scarica e aggiorna tutte le app MG4, compresa MG4 Games.
-Si apre anche dal **launcher MG4**, con l'icona **Store**.
-Lo trovi qui: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
-
 ### Aggiornamenti
 
 - **Giochi**: si scaricano e si aggiornano dal catalogo, dalla scheda del gioco nella Home (serve internet).
 - **Wi-Fi o dati**: in Wi-Fi giochi ed emulatori si scaricano da soli. Con la connessione dati dell'auto, che ha pochi MB, l'app chiede prima e dice quanto pesa il gioco ("Più tardi" è la scelta di serie). Se a metà il Wi-Fi passa ai dati, lo scaricamento si ferma e l'app chiede; quando torna il Wi-Fi riparte da solo. La domanda si può spegnere in **Impostazioni → Sistema → Con la connessione dati: chiedi prima**. I giochi già scaricati si aprono sempre, anche senza rete.
 - **App**: si aggiorna da **MG4 Store**. Senza lo Store, si installa la nuova versione sopra quella vecchia, come la prima volta; i giochi scaricati restano.
 
+### Togliere l'app
+
+MG4 Games non sostituisce niente dell'auto: è un'app in più. Per toglierla: **Impostazioni → Sistema → Disinstalla
+MG4 Games** (toglie anche i giochi scaricati e i salvataggi), oppure con adb: `adb uninstall com.mg4.games`.
+
 ### Segnalare un problema
 
 Con l'invio dei log attivo i log arrivano da soli quando c'è una novità (al massimo uno al giorno se non succede niente). In **Impostazioni → Sistema** trovi il **codice per le segnalazioni**: scrivilo
 nella segnalazione così il tuo log si trova subito. Con **Invia log ora** ne parte uno subito.
 Le segnalazioni si aprono nella sezione [Issues](../../issues) del repository.
-
-### Crediti e licenze
-
-- Giochi di **Frank Force** da [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) e motore
-  [LittleJS](https://github.com/KilledByAPixel/LittleJS) — licenza MIT. Emoji **Twemoji** © Twitter, Inc e
-  collaboratori — CC-BY 4.0.
-- Grafica 3D con [three.js](https://github.com/mrdoob/three.js) degli **autori di three.js** — licenza MIT.
-- Giochi AI con **Cloudflare Workers AI** (modelli Llama 3.3 di Meta e FLUX.1 schnell di Black Forest Labs), gratis
-  entro la quota giornaliera: ogni auto ha un limite di richieste al giorno.
-- Emulatore [JSNES](https://github.com/bfirsh/jsnes) di **Ben Firshman** e collaboratori — Apache-2.0.
-- Emulatore [GameBoy-Online](https://github.com/taisel/GameBoy-Online) di **Grant Galitz** — MIT.
-- Emulatore [jsSMS](https://github.com/gmarty/jsSMS) di **Guillaume Marty** (da JavaGear di Chris White) — GPL-3, pacchetto a parte nel catalogo.
-- Codici dei comandi al volante da [MG4Control](https://github.com/SliDeeN/MG4Control) di **Slice Denkins**.
-- Ogni gioco scaricato contiene il proprio file di licenza.
 
 ### Sostieni il progetto
 
@@ -252,8 +237,8 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
 **A** to open, **B** to go back. Touch works as well.
 
 **Contents:** [Features](#features) · [Games](#games) · [Retro](#retro-1) · [Steering wheel controls](#steering-wheel-controls) ·
-[Installation](#installation) · [MG4 Store](#mg4-store-1) · [Updates](#updates) · [Reporting a problem](#reporting-a-problem) ·
-[Credits and licences](#credits-and-licences) · [Support the project](#support-the-project) · [Changelog](#changelog)
+[Installation](#installation) · [Updates](#updates) · [Removing the app](#removing-the-app) ·
+[Reporting a problem](#reporting-a-problem) · [Support the project](#support-the-project) · [Changelog](#changelog)
 
 ### Features
 
@@ -264,7 +249,10 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
   Games still to download show ↓ and **A** downloads and opens them.
 - **Emulators**: **NES** and **Game Boy / Color** built in; **Master System / Game Gear** is a separate download from the catalog.
   You bring the ROMs, from internal storage or a USB stick.
-- **Settings** (⚙ top right): downloaded games and credits, pads and controls, emulators, look and language, system.
+- **Settings** (gear top right, next to the **X** that closes the app): downloaded games and credits, pads and
+  controls, emulators, look and language, system (with the **Licence** item and **Uninstall**).
+- **Parked only**: the app reads gear and speed from the car. While driving the game pauses under a veil and resumes
+  by itself in P; if the car gives no data, games stay locked for safety and the screen says so.
 - **Gamepads**: the app reads pads through Android and hands them to the games, so generic pads work too.
   **USB** pads (including wireless ones with a USB receiver) work straight away; **Bluetooth** pads are paired from
   **Settings → Pads and controls → Connect Bluetooth pad**, since the car's settings only show phones.
@@ -318,8 +306,8 @@ Emulators: [JSNES](https://github.com/bfirsh/jsnes) by Ben Firshman (Apache-2.0)
 |---|---|---|---|
 | USB pads (all tested so far) | USB cable | — | working |
 | Generic pad (Switch/Xbox compatible) | Bluetooth, from the app | **Switch** | working |
-| "Xbox Wireless Controller" compatible | Bluetooth, from the app | Xbox | connects and reads the buttons; automatic reconnection to be tested (0.7.0) |
-| PS4 compatible ("Wireless Controller") | Bluetooth, from the app | PS4 | format added in 0.7.0, to be tested |
+| "Xbox Wireless Controller" compatible | Bluetooth, from the app | Xbox | connects and reads the buttons; automatic reconnection to be tested |
+| PS4 compatible ("Wireless Controller") | Bluetooth, from the app | PS4 | to be tested |
 
 Bluetooth pads are connected from **Settings → Pads and controls → Connect Bluetooth pad** (SWI68 R69 firmware and the Bluetooth fix are needed).
 The app remembers the pads already connected and reconnects them by itself when you switch them on with MG4 Games open. If a pad sends a format
@@ -341,19 +329,22 @@ Key codes and method taken from [MG4Control](https://github.com/SliDeeN/MG4Contr
 
 ### Installation
 
-Download the APK from the [`releases/`](releases/) folder.
+#### Method 1 — From MG4 Store
 
-#### Method 1 — From a USB stick (no computer)
+[MG4 Store](https://github.com/ernestomicco2026-cell/store) downloads and updates all MG4 apps, MG4 Games included.
+You can also open it from the **MG4 launcher**, with the **Store** icon: look for **MG4 Games** and tap **Install**.
+
+#### Method 2 — From a USB stick (no computer)
 
 You need to be able to open a file manager on the infotainment.
 
-1. Copy `MG4Games-0.7.6.apk` to a USB stick formatted as **FAT32** or **exFAT**.
+1. Download [`MG4Games-0.7.6.apk`](releases/MG4Games-0.7.6.apk) and copy it to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
 4. Tap **Install**. The app appears among the apps as **MG4 Games**.
 
-#### Method 2 — With adb from a computer
+#### Method 3 — With adb from a computer
 
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
@@ -361,37 +352,22 @@ You need a computer with [adb](https://developer.android.com/tools/releases/plat
 adb install -r -f MG4Games-0.7.6.apk
 ```
 
-### MG4 Store
-
-**MG4 Store** downloads and updates all MG4 apps, MG4 Games included.
-You can also open it from the **MG4 launcher**, with the **Store** icon.
-Find it here: [MG4 Store](https://github.com/ernestomicco2026-cell/store).
-
 ### Updates
 
 - **Games**: they are downloaded and updated from the catalogue, from the game's card on the Home screen (internet needed).
 - **Wi-Fi or data**: on Wi-Fi games and emulators download by themselves. On the car's data connection, which has only a few MB, the app asks first and shows the size ("Later" is the default). If Wi-Fi drops to data halfway through, the download stops and the app asks; when Wi-Fi is back it resumes by itself. The question can be turned off in **Settings → System → On the data connection: ask first**. Games already downloaded always open, even offline.
 - **App**: it updates from **MG4 Store**. Without the Store, install the new version over the old one, as the first time; downloaded games are kept.
 
+### Removing the app
+
+MG4 Games doesn't replace anything in the car: it is an extra app. To remove it: **Settings → System → Uninstall
+MG4 Games** (it also removes downloaded games and saves), or with adb: `adb uninstall com.mg4.games`.
+
 ### Reporting a problem
 
 With log upload on, logs arrive by themselves when something new happens (at most one a day otherwise). In **Settings → System** you find the **report code**: add it to your report so
 your log can be found straight away. **Send logs now** sends one immediately.
 Reports go in the repository's [Issues](../../issues) section.
-
-### Credits and licences
-
-- Games by **Frank Force** from [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) and the
-  [LittleJS](https://github.com/KilledByAPixel/LittleJS) engine — MIT licence. **Twemoji** emoji © Twitter, Inc and
-  contributors — CC-BY 4.0.
-- 3D graphics with [three.js](https://github.com/mrdoob/three.js) by the **three.js authors** — MIT licence.
-- AI games with **Cloudflare Workers AI** (Meta Llama 3.3 and Black Forest Labs FLUX.1 schnell models), free within
-  the daily quota: every car has a daily request limit.
-- [JSNES](https://github.com/bfirsh/jsnes) emulator by **Ben Firshman** and contributors — Apache-2.0.
-- [GameBoy-Online](https://github.com/taisel/GameBoy-Online) emulator by **Grant Galitz** — MIT.
-- [jsSMS](https://github.com/gmarty/jsSMS) emulator by **Guillaume Marty** (from JavaGear by Chris White) — GPL-3, separate catalog package.
-- Steering wheel key codes from [MG4Control](https://github.com/SliDeeN/MG4Control) by **Slice Denkins**.
-- Every downloaded game includes its own licence file.
 
 ### Support the project
 
@@ -420,3 +396,31 @@ Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 **IT:** MG4 Games è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. I giochi e gli emulatori che hanno una licenza propria, indicata nella loro cartella, mantengono quella.
 
 **EN:** MG4 Games is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 ernestomicco2026-cell and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. Games and emulators with their own license, stated in their folder, keep that one.
+
+### Parti di terzi
+
+- Giochi di **Frank Force** da [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) e motore
+  [LittleJS](https://github.com/KilledByAPixel/LittleJS) — licenza MIT. Emoji **Twemoji** © Twitter, Inc e
+  collaboratori — CC-BY 4.0.
+- Grafica 3D con [three.js](https://github.com/mrdoob/three.js) degli **autori di three.js** — licenza MIT.
+- Giochi AI con **Cloudflare Workers AI** (modelli Llama 3.3 di Meta e FLUX.1 schnell di Black Forest Labs), gratis
+  entro la quota giornaliera: ogni auto ha un limite di richieste al giorno.
+- Emulatore [JSNES](https://github.com/bfirsh/jsnes) di **Ben Firshman** e collaboratori — Apache-2.0.
+- Emulatore [GameBoy-Online](https://github.com/taisel/GameBoy-Online) di **Grant Galitz** — MIT.
+- Emulatore [jsSMS](https://github.com/gmarty/jsSMS) di **Guillaume Marty** (da JavaGear di Chris White) — GPL-3, pacchetto a parte nel catalogo.
+- Codici dei comandi al volante da [MG4Control](https://github.com/SliDeeN/MG4Control) di **Slice Denkins**.
+- Ogni gioco scaricato contiene il proprio file di licenza.
+
+### Third-party parts
+
+- Games by **Frank Force** from [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) and the
+  [LittleJS](https://github.com/KilledByAPixel/LittleJS) engine — MIT licence. **Twemoji** emoji © Twitter, Inc and
+  contributors — CC-BY 4.0.
+- 3D graphics with [three.js](https://github.com/mrdoob/three.js) by the **three.js authors** — MIT licence.
+- AI games with **Cloudflare Workers AI** (Meta Llama 3.3 and Black Forest Labs FLUX.1 schnell models), free within
+  the daily quota: every car has a daily request limit.
+- [JSNES](https://github.com/bfirsh/jsnes) emulator by **Ben Firshman** and contributors — Apache-2.0.
+- [GameBoy-Online](https://github.com/taisel/GameBoy-Online) emulator by **Grant Galitz** — MIT.
+- [jsSMS](https://github.com/gmarty/jsSMS) emulator by **Guillaume Marty** (from JavaGear by Chris White) — GPL-3, separate catalog package.
+- Steering wheel key codes from [MG4Control](https://github.com/SliDeeN/MG4Control) by **Slice Denkins**.
+- Every downloaded game includes its own licence file.
