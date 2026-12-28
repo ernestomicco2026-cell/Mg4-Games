@@ -647,6 +647,8 @@ function endMatch() {
   r.forEach((a, i) => { h += '<div class="r"><span style="color:#' + a.color.toString(16).padStart(6, '0') + '">' + (i + 1) + '. ' + esc(a.name) + '</span><b>★ ' + a.score + '</b></div>'; });
   const res = document.getElementById('res'); res.innerHTML = h + '<div class="hint">' + T.again + '</div>'; res.style.display = 'flex';
   try { if (host && host.log) host.log('partita finita, vince ' + r[0].name + ' con ' + r[0].score); } catch (e) {}
+  const best = actors.filter(a => a.human).map(a => a.score).sort((a, b) => b - a)[0];
+  if (best) mg4Record(best, '');
 }
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -753,3 +755,14 @@ P.poll();
 { const q = +new URLSearchParams(location.search).get('mappa'); if (q > 0 && q < MAPS.length) opt.map = q; } // per le prove
 showMenu();
 requestAnimationFrame(frame);
+
+// 1.0.0: record nell'app (MG4Host.punteggio / punteggioTempo), si salva solo se migliore
+function mg4Record(v, mode, tempo) {
+  var h = window.MG4Host;
+  try { if (!h) return; if (tempo) { if (h.punteggioTempo) h.punteggioTempo('arena-laser', v, mode || ''); } else if (h.punteggio) h.punteggio('arena-laser', v, mode || ''); } catch (e) {}
+}
+function mg4Serie(vinto) {
+  var k = 'mg4-serie-arena-laser', n = 0;
+  try { n = vinto ? (parseInt(localStorage.getItem(k), 10) || 0) + 1 : 0; localStorage.setItem(k, String(n)); } catch (e) {}
+  if (vinto) mg4Record(n, '');
+}

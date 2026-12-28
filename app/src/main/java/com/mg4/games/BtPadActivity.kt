@@ -36,7 +36,10 @@ import android.widget.TextView
  * Pad: su/giù scegli · A associa e collega · X cerca di nuovo · Y dimentica · B indietro.
  */
 @SuppressLint("MissingPermission")
-class BtPadActivity : Activity() {
+class BtPadActivity : Activity(), Tema.Ridisegna {
+    /** 1.0.0: cambio di tema dal launcher: si ridisegna sul posto. */
+    override fun ridisegna() { build() }
+
 
     companion object {
         private const val HID_HOST = 4 // BluetoothProfile.HID_HOST (nascosto in Android 9)

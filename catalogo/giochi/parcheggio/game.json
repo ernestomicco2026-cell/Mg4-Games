@@ -1,7 +1,7 @@
 {
   "id": "parcheggio",
   "nome": "Parcheggio",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Sei manovre a tempo vista dall'alto: a pettine, in parallelo e a spina di pesce",
   "giocatori": "1",
   "input": [

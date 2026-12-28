@@ -1,7 +1,7 @@
 {
-  "version": "0.7.6",
-  "apk": "releases/MG4Games-0.7.6.apk",
-  "size": 6438360,
-  "sha256": "e5dafdeaa7b3612ffb9a93d1da64ecca5236ef4807761734cd80faf2d5689f7f",
-  "notes": "Solo ad auto ferma: su SWI69 e SWI132 marcia e velocità dal CarService dell'auto; senza dati i giochi restano bloccati con un avviso chiaro. Schermata principale: X e ingranaggio nel formato comune MG4. Licenza: nuova voce in Sistema. Icona chiara per il tema giorno."
+  "version": "1.0.0",
+  "apk": "releases/MG4Games-1.0.0.apk",
+  "size": 6600937,
+  "sha256": "3a35ebf7be2ed77a31b550791793aea9d9a989a0d4bd8097d59a9fd7f5f3aee4",
+  "notes": "MG4 Games esce dalla beta. Impostazioni nuove in cinque sezioni (l'invio dei log ora è in Sistema). Record dei giochi e fila «Continua a giocare» nella Home. Salvataggi negli emulatori: 3 slot per gioco e salvataggio automatico. Nuovi giochi nel catalogo: Sokoban e Reversi. Pad USB e comandi al volante rifiniti. Modalità officina comune a tutte le app MG4 e tema dal launcher."
 }

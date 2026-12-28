@@ -1,7 +1,7 @@
 {
   "id": "mattoncini",
   "nome": "Mattoncini",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Abbatti i mattoni con la pallina: livelli, bonus e record",
   "giocatori": "1",
   "input": [

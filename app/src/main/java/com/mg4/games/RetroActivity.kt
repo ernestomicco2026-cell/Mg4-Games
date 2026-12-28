@@ -22,7 +22,10 @@ import android.widget.TextView
  * Retro: elenco delle ROM trovate in memoria o su chiavetta USB.
  * Croce/stick su e giù per scegliere · A gioca · X cerca di nuovo · B indietro.
  */
-class RetroActivity : Activity() {
+class RetroActivity : Activity(), Tema.Ridisegna {
+    /** 1.0.0: cambio di tema dal launcher: si ridisegna sul posto. */
+    override fun ridisegna() { build() }
+
 
     companion object { const val EXTRA_SYSTEM = "system" }
     private val sys by lazy { Emulators.SYSTEMS.firstOrNull { it.id == intent.getStringExtra(EXTRA_SYSTEM) } }

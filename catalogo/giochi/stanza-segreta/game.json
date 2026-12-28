@@ -1,7 +1,7 @@
 {
   "id": "stanza-segreta",
   "nome": "La stanza segreta",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Piccola avventura a enigmi: osserva, combina gli indizi e apri la porta",
   "giocatori": "1",
   "input": [

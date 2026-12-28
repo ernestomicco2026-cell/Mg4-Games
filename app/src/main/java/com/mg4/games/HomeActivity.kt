@@ -30,7 +30,7 @@ import android.widget.TextView
  * I giochi da scaricare stanno nella stessa fila con il segno ↓: A li scarica e li apre.
  * Colori solo dalla palette MG4 (giorno/notte dal launcher).
  */
-class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
+class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback, Tema.Ridisegna {
 
     private lateinit var theme: Theme
     private val ui = Handler(Looper.getMainLooper())
@@ -109,7 +109,9 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         WebEngine.onHome(this)
         updateEngine()
         // verifica.giochi: una volta per versione, con la Home ferma da 20 s e il motore web aggiornato
-        ui.postDelayed({ if (WheelKeys.current === this) GameCheck.maybeRun(this) }, 20_000)
+        ui.postDelayed({ if (Volante.schermata === this) GameCheck.maybeRun(this) }, 20_000)
+        // 1.0.0: finestra Novità una volta per versione, con l'auto ferma (dopo le prime letture di marcia e velocità)
+        ui.postDelayed({ if (Volante.schermata === this && !isFinishing) Novita.mostraSeServe(this) }, 2500)
     }
 
     private val padListener: () -> Unit = { ui.post { updatePadStatus() } }
@@ -125,6 +127,8 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) { super.onConfigurationChanged(newConfig); build() }
+    /** 1.0.0: cambio di tema dal launcher: si ridisegna sul posto (nessuna riapertura). */
+    override fun ridisegna() { build() }
 
     private fun dp(v: Int) = Ui.dp(this, v)
 
@@ -270,7 +274,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     private fun render() {
         if (!::content.isInitialized) return
         val keep = currentFocus
-        content.removeAllViews(); cards.clear(); strip = null
+        content.removeAllViews(); cards.clear(); strip = null; recentiViste = ArrayList(); compatto = false
         paintTabs()
         if (tab == "emu") renderEmu() else renderGames()
         if (keep == null || !keep.isAttachedToWindow) (firstCard() ?: tabViews[tab])?.requestFocus()
@@ -278,16 +282,24 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
     private fun firstCard(): View? {
         if (tab == "emu") return emuFirst
+        recentiViste.firstOrNull()?.let { if (it.isAttachedToWindow || it.parent != null) return it }
         val id = focusedByTab[tab]?.takeIf { cards.containsKey(it) } ?: visible().firstOrNull()?.id
         return id?.let { cards[it]?.box }
     }
 
     // ------------------------------------------------------------------ carosello
-    private val small get() = dp(230)
-    private val big get() = dp(330)
+    /** 1.0.0: con la fila «Continua a giocare» le icone sono un po' più piccole, così tutto sta nei 720 px. */
+    private var compatto = false
+    private val small get() = dp(if (compatto) 190 else 230)
+    private val big get() = dp(if (compatto) 270 else 330)
+    private var recentiViste = ArrayList<View>()
 
     private fun renderGames() {
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        recentiViste = ArrayList()
+        val recenti = if (tab == "all" && Recenti.mostra(this)) Recenti.leggi(this) else emptyList()
+        compatto = recenti.isNotEmpty()
+        if (compatto) col.addView(recentiRow(recenti))
         val hs = Strip().apply { isHorizontalScrollBarEnabled = false; clipChildren = false; clipToPadding = false; isFocusable = false }
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; setPadding(dp(110), 0, dp(900), 0) }
         val list = visible()
@@ -295,7 +307,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         for (it in list) row.addView(card(it))
         hs.addView(row)
         strip = hs
-        col.addView(hs, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, big + dp(40)).apply { topMargin = dp(26) })
+        col.addView(hs, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, big + dp(40)).apply { topMargin = dp(if (compatto) 8 else 26) })
 
         val info = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(110), dp(14), dp(60), 0) }
         val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -339,6 +351,12 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
             FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         val badge = Ui.text(this, "", 17f, 0xFFFFFFFF.toInt(), true).apply { gravity = Gravity.CENTER; minWidth = dp(38); setPadding(dp(8), dp(4), dp(8), dp(4)) }
         box.addView(badge, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(12), dp(12), 0) })
+        // 1.0.0: record del gioco sotto l'icona
+        Record.principale(it.id)?.let { r ->
+            box.addView(Ui.text(this, "🏆 " + r.testo, 15f, 0xFFFFFFFF.toInt(), true).apply {
+                background = Ui.round(0xB3000000.toInt(), dp(14).toFloat()); setPadding(dp(10), dp(3), dp(10), dp(3)); maxLines = 1
+            }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.START).apply { setMargins(dp(12), 0, 0, dp(12)) })
+        }
         val c = Card(box, img, badge)
         cards[it.id] = c
         paintBadge(it)
@@ -421,7 +439,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
 
     /** Verifica nel log: i giochi nuovi della 0.7.0 sono nel catalogo scaricato? */
     private fun checkNewGames(list: List<CatalogEntry>) {
-        val want = listOf("2048", "hextris", "radius-raid", "scia-luminosa", "calcio-elettrico")
+        val want = listOf("sokoban", "reversi", "2048", "mattoncini", "sudoku", "solitario")
         val have = list.map { it.id }.toSet()
         val missing = want.filter { it !in have }
         Diag.put("verifica.giochi.nuovi", if (missing.isEmpty()) "✓ ${want.size}/${want.size} nel catalogo" else "✗ mancano nel catalogo: ${missing.joinToString()}")
@@ -433,6 +451,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         val meta = mutableListOf(groupName(it.group), getString(R.string.arcade_players, it.players))
         if (it.twoPlayers) meta.add(getString(R.string.two_players))
         if (it.author.isNotEmpty()) meta.add(it.author)
+        Record.principale(it.id)?.let { r -> meta.add(getString(R.string.rec_short, r.testo)) }
         infoMeta?.text = meta.joinToString("  ·  ")
         infoDesc?.text = it.description
         val pct = pctOf(it.id)
@@ -465,7 +484,10 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
             return
         }
         val e = it.entry
-        if ((!it.installed || it.update) && e != null) { download(it, e); return }
+        // 1.0.0: in officina niente aggiornamenti: si apre la versione già installata
+        val rimanda = it.installed && it.update && Officina.attiva(this)
+        if (rimanda) Diag.event("gioco ${it.id}: aggiornamento rimandato (officina accesa), apro la versione installata")
+        if ((!it.installed || it.update) && e != null && !rimanda) { download(it, e); return }
         if (!it.installed) return
         Diag.event("apre il gioco ${it.id}")
         startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, it.id))
@@ -477,7 +499,7 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
             if (isFinishing) return@request
             if (r != null) AlertDialog.Builder(this).setMessage(Net.friendly(r)).setPositiveButton(android.R.string.ok, null).show()
             reloadItems()
-            if (r == null && WheelKeys.current === this) startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, it.id))
+            if (r == null && Volante.schermata === this) startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, it.id))
         }
         progress(it)
     }
@@ -489,6 +511,39 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
         AlertDialog.Builder(this).setMessage(getString(R.string.arcade_remove_q, it.name))
             .setPositiveButton(R.string.arcade_remove) { _, _ -> Installer.uninstall(this, it.id); Diag.event("rimosso ${it.id}"); reloadItems() }
             .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    // ------------------------------------------------------------------ 1.0.0: continua a giocare
+    private fun recentiRow(lista: List<Recenti.Voce>): View {
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(110), dp(14), dp(40), 0) }
+        row.addView(Ui.text(this, getString(R.string.rc_title), 17f, theme.sub, true).apply { setPadding(0, 0, dp(18), 0) })
+        for (v in lista) {
+            val manca = if (v.rom) !java.io.File(v.id).let { f -> f.isFile && RomScanner.isAllowed(f) } else GameLibrary.find(this, v.id) == null
+            val chip = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), dp(8), dp(16), dp(8)) }
+            val img = ImageView(this).apply { scaleType = ImageView.ScaleType.CENTER_CROP; background = Ui.round(theme.chip, dp(12).toFloat()) }
+            val bmp = if (v.rom) Emulators.SYSTEMS.firstOrNull { it.id == v.sistema }?.let { Arcade.emuIcon(this, it.icon) } else Arcade.cover(this, v.id)
+            if (bmp != null) img.setImageBitmap(bmp)
+            Ui.clip(img, dp(12).toFloat())
+            chip.addView(img, LinearLayout.LayoutParams(dp(56), dp(56)))
+            val testi = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, 0, 0) }
+            testi.addView(Ui.text(this, v.nome, 17f, theme.text, true).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(190) })
+            val sub = if (manca) getString(R.string.rc_missing) else if (v.rom) Emulators.SYSTEMS.firstOrNull { it.id == v.sistema }?.name ?: "" else (Record.principale(v.id)?.let { getString(R.string.rec_short, it.testo) } ?: "")
+            if (sub.isNotEmpty()) testi.addView(Ui.text(this, sub, 14f, theme.sub).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(190) })
+            chip.addView(testi)
+            chip.alpha = if (manca) 0.45f else 1f
+            Ui.focusable(chip, chip, theme, dp(18).toFloat(), theme.panel)
+            chip.setOnClickListener { apriRecente(v, manca) }
+            row.addView(chip, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(12) })
+            recentiViste.add(chip)
+        }
+        Diag.put("verifica.recenti", "✓ fila Continua a giocare con ${lista.size} voci (al massimo ${Recenti.MAX}), prima col pad")
+        return row
+    }
+
+    private fun apriRecente(v: Recenti.Voce, manca: Boolean) {
+        if (manca) { android.widget.Toast.makeText(this, R.string.rc_missing_long, android.widget.Toast.LENGTH_SHORT).show(); return }
+        if (v.rom) { startActivity(Intent(this, GameActivity::class.java).putExtra(GameActivity.EXTRA_ROM, v.id)); return }
+        items.firstOrNull { it.id == v.id }?.let { open(it) }
     }
 
     // ------------------------------------------------------------------ emulatori
@@ -542,6 +597,13 @@ class HomeActivity : Activity(), InputManager.InputDeviceListener, NavFallback {
     /** Su dalla fila torna alla scheda in uso; giù dalle schede entra nella fila. */
     override fun navFallback(cur: View, next: View?, dir: Int): Boolean {
         val inContent = isInside(cur, content)
+        // 1.0.0: fila «Continua a giocare» tra le schede e il carosello
+        val inRecenti = cur in recentiViste
+        if (recentiViste.isNotEmpty()) {
+            if (dir == View.FOCUS_DOWN && inRecenti) { val id = focusedByTab[tab]?.takeIf { cards.containsKey(it) } ?: visible().firstOrNull()?.id; id?.let { cards[it]?.box?.requestFocus() }; return true }
+            if (dir == View.FOCUS_UP && inRecenti) { tabViews[tab]?.requestFocus(); return true }
+            if (dir == View.FOCUS_UP && inContent && cards.values.any { it.box === cur }) { recentiViste.first().requestFocus(); return true }
+        }
         if (dir == View.FOCUS_UP && inContent && (next == null || !isInside(next, content))) { tabViews[tab]?.requestFocus(); return true }
         if (dir == View.FOCUS_DOWN && !inContent && (cur in tabViews.values || cur === gear || cur === closeX)) { firstCard()?.requestFocus(); return true }
         return false

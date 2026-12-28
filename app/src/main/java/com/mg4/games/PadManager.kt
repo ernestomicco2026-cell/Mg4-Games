@@ -18,7 +18,7 @@ import kotlin.math.abs
  */
 class PadManager {
 
-    private class Pad(val deviceId: Int, val name: String, val rightOnZ: Boolean, val key: String) {
+    private class Pad(val deviceId: Int, val name: String, val rightOnZ: Boolean, val key: String, val triggerOnR: Boolean = false, val rNeg: Boolean = false) {
         val keys = FloatArray(17)      // tasti premuti come eventi tasto
         var hatX = 0f                  // croce come asse (molti pad generici)
         var hatY = 0f
@@ -33,7 +33,9 @@ class PadManager {
     /** Restituisce true se l'evento arriva da un pad ed è stato usato. */
     fun onKey(ev: KeyEvent): Boolean {
         if (!isPadDevice(ev.device)) return false
-        val idx = buttonIndex(ev.keyCode)
+        val base = buttonIndex(ev.keyCode)
+        val faccia = ev.keyCode == KeyEvent.KEYCODE_BUTTON_A || ev.keyCode == KeyEvent.KEYCODE_BUTTON_B || ev.keyCode == KeyEvent.KEYCODE_BUTTON_X || ev.keyCode == KeyEvent.KEYCODE_BUTTON_Y
+        val idx = if (faccia) PadModo.indice(base, ev.device) else base
         if (idx < 0) return false
         val down = ev.action == KeyEvent.ACTION_DOWN
         synchronized(lock) {
@@ -65,6 +67,12 @@ class PadManager {
             p.hatY = ev.getAxisValue(MotionEvent.AXIS_HAT_Y)
             p.lt = maxOf(ev.getAxisValue(MotionEvent.AXIS_LTRIGGER), ev.getAxisValue(MotionEvent.AXIS_BRAKE))
             p.rt = maxOf(ev.getAxisValue(MotionEvent.AXIS_RTRIGGER), ev.getAxisValue(MotionEvent.AXIS_GAS))
+            // 1.0.0: pad generici con levetta destra su Z/RZ e grilletti su RX/RY (senza LTRIGGER): grilletti da 0 a 1
+            if (p.triggerOnR) {
+                fun norm(v: Float) = if (p.rNeg) ((v + 1f) / 2f).coerceIn(0f, 1f) else v.coerceIn(0f, 1f)
+                p.lt = maxOf(p.lt, norm(ev.getAxisValue(MotionEvent.AXIS_RX)))
+                p.rt = maxOf(p.rt, norm(ev.getAxisValue(MotionEvent.AXIS_RY)))
+            }
         }
         return true
     }
@@ -144,7 +152,11 @@ class PadManager {
         if (dev == null) return null
         pads[dev.id]?.let { return it }
         val rightOnZ = dev.getMotionRange(MotionEvent.AXIS_Z) != null && dev.getMotionRange(MotionEvent.AXIS_RZ) != null
-        val p = Pad(dev.id, dev.name ?: Txt.s(R.string.pad_generic), rightOnZ, usbKey(dev))
+        val rx = dev.getMotionRange(MotionEvent.AXIS_RX)
+        val triggerOnR = rightOnZ && rx != null && dev.getMotionRange(MotionEvent.AXIS_RY) != null && dev.getMotionRange(MotionEvent.AXIS_LTRIGGER) == null
+        val p = Pad(dev.id, dev.name ?: Txt.s(R.string.pad_generic), rightOnZ, usbKey(dev), triggerOnR, (rx?.min ?: 0f) < -0.5f)
+        Diag.put("pad.usb.mappa", "${PadLog.family(dev.name)}: levetta destra su " + (if (rightOnZ) "Z/RZ" else "RX/RY") +
+            (if (triggerOnR) ", grilletti su RX/RY" else "") + " · disposizione " + (if (PadModo.switch(dev)) "S (Switch: A/B e X/Y scambiati come stampati)" else "X (Xbox)"))
         pads[dev.id] = p
         return p
     }
@@ -199,4 +211,43 @@ class PadManager {
             else -> -1
         }
     }
+}
+
+/**
+ * 1.0.0: modalità X/S dei pad USB (selettore sul pad). In X (Xbox) i tasti arrivano già come sono stampati; in S
+ * (Switch) A e B, X e Y arrivano scambiati rispetto alle scritte, perché il pad si presenta come pad Nintendo.
+ * «Automatica»: S per i pad che si presentano come Nintendo (vendor 057E o nome «Pro Controller» / «Switch»).
+ */
+object PadModo {
+    const val AUTO = "auto"; const val X = "x"; const val S = "s"
+    @Volatile var modo = AUTO; private set
+
+    fun init(c: android.content.Context) {
+        modo = c.getSharedPreferences("mg4games", android.content.Context.MODE_PRIVATE).getString("pad_modo", AUTO) ?: AUTO
+        verifica()
+    }
+
+    fun imposta(c: android.content.Context, m: String) {
+        modo = m
+        c.getSharedPreferences("mg4games", android.content.Context.MODE_PRIVATE).edit().putString("pad_modo", m).apply()
+        Diag.event("pad USB: modalità $m scelta dall'utente")
+        verifica()
+    }
+
+    /** Regola pura (PadModoTest): disposizione Switch per questo pad? */
+    fun switch(modo: String, vendor: Int, nome: String?): Boolean = when (modo) {
+        S -> true
+        X -> false
+        else -> vendor == 0x057E || (nome ?: "").lowercase(java.util.Locale.ROOT).let { it.contains("pro controller") || it.contains("switch") }
+    }
+
+    fun switch(dev: InputDevice?): Boolean = dev != null && switch(modo, dev.vendorId, dev.name)
+
+    /** Tasto standard (0 A, 1 B, 2 X, 3 Y) come stampato sul pad: in S si scambiano A/B e X/Y. */
+    fun indice(idx: Int, dev: InputDevice?): Int = if (!switch(dev)) idx else scambia(idx)
+
+    fun scambia(idx: Int): Int = when (idx) { 0 -> 1; 1 -> 0; 2 -> 3; 3 -> 2; else -> idx }
+
+    private fun verifica() = Diag.put("verifica.pad.usb", "✓ 17 tasti e 2 levette sulla disposizione standard · modalità $modo (" +
+        when (modo) { S -> "sempre S"; X -> "sempre X"; else -> "S per i pad Nintendo, X per gli altri" } + ")")
 }

@@ -15,7 +15,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /** Elenco dei giochi HTML5 inclusi nell'app. */
-class GamesActivity : Activity() {
+class GamesActivity : Activity(), Tema.Ridisegna {
+    /** 1.0.0: cambio di tema dal launcher: si ridisegna sul posto. */
+    override fun ridisegna() { build() }
+
 
     private val tiles = mutableListOf<View>()
 

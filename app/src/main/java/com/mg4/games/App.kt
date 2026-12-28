@@ -9,8 +9,31 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         Txt.init(this)
+        // 1.0.0: officina comune e tema dal launcher leggono solo Settings.Global, che c'è anche prima dello sblocco
+        Officina.avvia(this)
+        Tema.avvia(this)
+        // 1.0.0: nessuna lettura della memoria normale (preferenze, file) prima dello sblocco dell'utente: se Android
+        // facesse partire l'app prima (servizio di accessibilità, avvio), il resto aspetta ACTION_USER_UNLOCKED
+        val um = getSystemService(android.os.UserManager::class.java)
+        if (um != null && !um.isUserUnlocked) {
+            registerReceiver(object : android.content.BroadcastReceiver() {
+                override fun onReceive(c: android.content.Context, i: android.content.Intent) {
+                    try { unregisterReceiver(this) } catch (e: Exception) {}
+                    avvioCompleto(sbloccoAtteso = true)
+                }
+            }, android.content.IntentFilter(android.content.Intent.ACTION_USER_UNLOCKED))
+            return
+        }
+        avvioCompleto(sbloccoAtteso = false)
+    }
+
+    private fun avvioCompleto(sbloccoAtteso: Boolean) {
         Players.init(this)
         Diag.init(this)
+        Diag.put("verifica.avvio", "✓ preferenze e file letti solo dopo lo sblocco" + if (sbloccoAtteso) " (app partita prima dello sblocco: atteso ACTION_USER_UNLOCKED)" else "")
+        Volante.init()
+        Record.init(this)
+        PadModo.init(this)
         LogUploader.start(this)
         Rete.start(this)
         Downloader.start(this)
@@ -22,8 +45,17 @@ class App : Application() {
         Guida.init(this)
         // tutto schermo in ogni schermata; i comandi al volante vanno alla schermata di MG4 Games in primo piano, e a nessun'altra
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
-            override fun onActivityResumed(a: android.app.Activity) { WheelKeys.current = a; Immersive.apply(a.window); Guida.schermataAperta() }
-            override fun onActivityPaused(a: android.app.Activity) { if (WheelKeys.current === a) WheelKeys.current = null; Guida.schermataChiusa() }
+            override fun onActivityResumed(a: android.app.Activity) {
+                Volante.schermata = a; Immersive.apply(a.window); Guida.schermataAperta()
+                Volante.ascoltaAvviso(a, true)
+                Officina.controlla("schermata aperta")
+            }
+            override fun onActivityPaused(a: android.app.Activity) {
+                if (Volante.schermata === a) Volante.schermata = null
+                Guida.schermataChiusa()
+                // l'avviso SAIC si ascolta solo con MG4 Games davanti (si spegne se nessuna schermata riprende subito)
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ if (Volante.schermata == null) Volante.ascoltaAvviso(a, false) }, 1500)
+            }
             override fun onActivityCreated(a: android.app.Activity, b: android.os.Bundle?) { Immersive.attach(a) }
             override fun onActivityStarted(a: android.app.Activity) {}
             override fun onActivityStopped(a: android.app.Activity) {}

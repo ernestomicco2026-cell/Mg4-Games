@@ -391,6 +391,7 @@ function frame(now) {
           const res = score[0] === score[1] ? T.draw : fmt(T.win, { t: teamName[score[0] > score[1] ? 0 : 1] });
           show(T.end + ' · ' + score[0] + ' - ' + score[1], res + '<br>' + T.again, 1e9);
           log('fine partita ' + score[0] + '-' + score[1]);
+          if (cars.some(c => !c.human) && score[0] > score[1]) mg4Record(score[0] - score[1], [2, 4][opt.time] + ' min');
         }
       }
       for (const c of humans) if (P.hit(c.pad, P.START)) { showMenu(); requestAnimationFrame(frame); return; }
@@ -433,3 +434,14 @@ window.addEventListener('resize', () => renderer.setSize(window.innerWidth, wind
 window.addEventListener('error', e => log('errore: ' + e.message + ' (' + (e.filename || '').split('/').pop() + ':' + e.lineno + ')'));
 showMenu();
 requestAnimationFrame(frame);
+
+// 1.0.0: record nell'app (MG4Host.punteggio / punteggioTempo), si salva solo se migliore
+function mg4Record(v, mode, tempo) {
+  var h = window.MG4Host;
+  try { if (!h) return; if (tempo) { if (h.punteggioTempo) h.punteggioTempo('calcio-elettrico', v, mode || ''); } else if (h.punteggio) h.punteggio('calcio-elettrico', v, mode || ''); } catch (e) {}
+}
+function mg4Serie(vinto) {
+  var k = 'mg4-serie-calcio-elettrico', n = 0;
+  try { n = vinto ? (parseInt(localStorage.getItem(k), 10) || 0) + 1 : 0; localStorage.setItem(k, String(n)); } catch (e) {}
+  if (vinto) mg4Record(n, '');
+}

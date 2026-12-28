@@ -1,7 +1,7 @@
 {
   "id": "stazione",
   "nome": "Stazione di ricarica",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Gestionale: costruisci colonnine, scegli il prezzo e fai crescere la stazione in 7 giorni",
   "giocatori": "1",
   "input": [

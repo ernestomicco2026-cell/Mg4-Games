@@ -75,4 +75,25 @@ object LogPolicy {
                 nuovi.joinToString("\n") { it.second.take(8_000) } + "\n"
         return Voci(testo, segno)
     }
+
+    /**
+     * 1.0.0: righe «Rejecting re-init on previously-failed class WV.* (NoClassDefFoundError)». Le scrive la WebView di
+     * sistema (classi interne WV.* della WebView 138 che cercano parti di Android 11+, es. android.webkit.PacProcessor,
+     * assenti su Android 9) mentre si avvia dentro il processo dell'app: non le provoca il codice di MG4 Games.
+     * Nel log ne resta al massimo una al giorno, con il conto delle righe tolte. Ritorna (testo filtrato, righe tolte).
+     */
+    fun filtraWebView(testo: String, giaScrittaOggi: Boolean): Pair<String, Int> {
+        var tolte = 0
+        var tenuta = giaScrittaOggi
+        val out = StringBuilder(testo.length)
+        for (riga in testo.split('\n')) {
+            if (riga.contains("Rejecting re-init on previously-failed class") && riga.contains("WV.")) {
+                if (!tenuta) { out.append(riga).append('\n'); tenuta = true } else tolte++
+                continue
+            }
+            out.append(riga).append('\n')
+        }
+        if (tolte > 0) out.append("(altre $tolte righe uguali della WebView di sistema tolte: classi WV.* non presenti su Android 9, non è un errore di MG4 Games)\n")
+        return Pair(out.toString().trimEnd('\n') + "\n", tolte)
+    }
 }

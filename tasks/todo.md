@@ -54,7 +54,7 @@ Pubblicazione di ogni versione: APK in `releases/`, `latest.json`, changelog del
 **File:** `DirectPad.kt`
 **Dimensione:** S
 
-### T4: Pad USB rifiniti (solo se T2 va bene)
+### T4: Pad USB rifiniti (solo se T2 va bene) — 1.0.0: fatto nel codice (modalità X/S, grilletti), da provare in auto
 **Descrizione:** la Home mostra il pad USB col suo nome. La mappa dei tasti è corretta per Xbox (X) e Switch (S), con A/B e X/Y nella posizione giusta. Le istruzioni in Info spiegano come collegarlo.
 **Criteri di accettazione:**
 - [ ] In "Prova pad" tutti i 17 tasti e le due levette corrispondono a quelli stampati sul pad, in modalità X
@@ -128,7 +128,7 @@ Pubblicazione di ogni versione: APK in `releases/`, `latest.json`, changelog del
 **File:** `GameActivity.kt`, `catalogo/strumenti/mg4-bridge.js`, `assets/games/arena/game.js`, testi dei giochi
 **Dimensione:** M
 
-### T9: Catalogo, gruppo 2a: Brickout, 2048, Sokoban
+### T9: Catalogo, gruppo 2a: Brickout, 2048, Sokoban — 1.0.0: Sokoban portato; Brickout e 2048 c'erano già (Mattoncini, 2048)
 **Descrizione:** portare tre giochi di LittleJS Arcade (Frank Force, MIT) con `porta-littlejs.js`, testi in IT/EN, `game.json` con autore, licenza, sorgente e adattamento, e `LICENSE.txt`.
 **Criteri di accettazione:**
 - [ ] I tre giochi compaiono in Scarica giochi, si scaricano e si giocano con il pad
@@ -139,7 +139,7 @@ Pubblicazione di ogni versione: APK in `releases/`, `latest.json`, changelog del
 **File:** `catalogo/giochi/{brickout,2048,sokoban}/*`
 **Dimensione:** M
 
-### T10: Catalogo, gruppo 2b: Reversi, Sudoku, Klondike
+### T10: Catalogo, gruppo 2b: Reversi, Sudoku, Klondike — 1.0.0: Reversi portato (cursore col pad); Sudoku e Klondike c'erano già (Sudoku, Solitario)
 **Descrizione:** come T9, per altri tre giochi (o quelli scelti da Ernesto).
 **Criteri di accettazione:** come T9
 **Verifica:** come T9

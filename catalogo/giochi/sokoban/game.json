@@ -1,0 +1,39 @@
+{
+  "id": "sokoban",
+  "nome": "Sokoban",
+  "versione": "1.0.0",
+  "descrizione": "Spingi le casse sui segni, livello dopo livello · record del livello più alto",
+  "giocatori": "1",
+  "input": [
+    "pad",
+    "tocco"
+  ],
+  "colore": "#D8963A",
+  "ordine": 30,
+  "autore": "Frank Force (LittleJS Arcade)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/sokoban.html",
+  "rete": false,
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, pad dell'app, testi in 8 lingue, record nell'app, FPS nei log",
+  "nomi": {
+    "it": "Sokoban",
+    "en": "Sokoban",
+    "es": "Sokoban",
+    "de": "Sokoban",
+    "fr": "Sokoban",
+    "pl": "Sokoban",
+    "tr": "Sokoban",
+    "pt": "Sokoban"
+  },
+  "descrizioni": {
+    "it": "Spingi le casse sui segni, livello dopo livello · record del livello più alto",
+    "en": "Push the crates onto the marks, level after level · best level as high score",
+    "es": "Empuja las cajas a las marcas, nivel tras nivel · récord del nivel más alto",
+    "de": "Schiebe die Kisten auf die Markierungen, Level für Level · höchstes Level als Rekord",
+    "fr": "Poussez les caisses sur les repères, niveau après niveau · record du plus haut niveau",
+    "pl": "Pchaj skrzynie na znaczniki, poziom po poziomie · rekord najwyższego poziomu",
+    "tr": "Kasaları işaretlere it, seviye seviye · en yüksek seviye rekoru",
+    "pt": "Empurra as caixas para as marcas, nível após nível · recorde do nível mais alto"
+  },
+  "gruppo": "strategia"
+}

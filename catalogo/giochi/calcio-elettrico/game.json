@@ -1,7 +1,7 @@
 {
   "id": "calcio-elettrico",
   "nome": "Calcio elettrico",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Auto elettriche e una palla gigante: 1 contro 1 o 2 contro 2, in due o contro il computer",
   "giocatori": "1-2",
   "input": [

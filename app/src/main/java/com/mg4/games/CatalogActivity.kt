@@ -21,7 +21,10 @@ import android.widget.TextView
  * "Scarica giochi": legge il catalogo online e installa/aggiorna i giochi.
  * A = installa, aggiorna o gioca · Y = rimuovi · X = ricarica · B = indietro.
  */
-class CatalogActivity : Activity() {
+class CatalogActivity : Activity(), Tema.Ridisegna {
+    /** 1.0.0: cambio di tema dal launcher: si ridisegna sul posto. */
+    override fun ridisegna() { build() }
+
 
     private val ui = Handler(Looper.getMainLooper())
     private var entries: List<CatalogEntry> = emptyList()

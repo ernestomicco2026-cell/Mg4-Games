@@ -115,16 +115,48 @@
     try {
       if (!sms.readRomDirectly(s, gg ? 'rom.gg' : 'rom.sms')) throw new Error('lettura');
       sms.reset();
+      caricaBatteria();
       sms.vdp.forceFullRedraw();
       sms.start();
     } catch (e) { show(T.err); log('Master System: ROM non supportata: ' + e.message); return; }
     show('');
     log((gg ? 'Game Gear' : 'Master System') + ' avviato, ROM ' + (b.length - skip) + ' byte');
     setInterval(poll, 8);
+    setInterval(salvaBatteria, 15000);
     setTimeout(function () { aiuto.className = 'via'; }, 8000);
   };
   x.onerror = function () { show(T.missing.replace('%s', 'rete')); };
   x.send();
-  window.mg4OnPause = function () { paused = true; try { sms.stop(); } catch (e) {} };
+  // 1.0.0 (MG4 Games, modifica a jsSMS segnata come chiede la GPL-3.0): jsSMS non ha i salvataggi di stato, quindi si
+  // salva la memoria della cartuccia (SRAM, «batteria») nella memoria dell'app tramite MG4Host, ogni 15 s e all'uscita.
+  var ultimaBatteria = '';
+  function leggiByte(i) { var r = sms.cpu.sram; return r.getUint8 ? r.getUint8(i) : (r[i] | 0); }
+  function scriviByte(i, v) { var r = sms.cpu.sram; if (r.setUint8) r.setUint8(i, v); else r[i] = v; }
+  function salvaBatteria() {
+    try {
+      if (!host || !host.salvaBatteria || !sms.cpu || !sms.cpu.useSRAM) return 'no';
+      var s = '';
+      for (var i = 0; i < 32768; i++) s += String.fromCharCode(leggiByte(i));
+      var b = btoa(s);
+      if (b === ultimaBatteria) return 'ok';
+      ultimaBatteria = b;
+      return host.salvaBatteria(b) ? 'ok' : 'errore';
+    } catch (e) { return 'errore'; }
+  }
+  function caricaBatteria() {
+    try {
+      var b = host && host.caricaBatteria ? host.caricaBatteria() : '';
+      if (!b) return;
+      var s = atob(b);
+      for (var i = 0; i < s.length && i < 32768; i++) scriviByte(i, s.charCodeAt(i));
+      sms.cpu.useSRAM = true;
+      ultimaBatteria = b;
+      log('Master System: memoria della cartuccia ripresa');
+    } catch (e) { log('Master System: memoria della cartuccia non leggibile'); }
+  }
+  // gli slot di stato non ci sono: «Salva» salva solo la cartuccia, l'app lo dice nel menu
+  window.mg4Salva = function (slot) { return salvaBatteria() === 'errore' ? 'errore' : 'batteria'; };
+  window.mg4Carica = function () { return 'non supportato'; };
+  window.mg4OnPause = function () { paused = true; salvaBatteria(); try { sms.stop(); } catch (e) {} };
   window.mg4OnResume = function () { paused = false; try { sms.start(); } catch (e) {} };
 })();

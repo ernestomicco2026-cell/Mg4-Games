@@ -1,7 +1,7 @@
 {
   "id": "solitario",
   "nome": "Solitario",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Il solitario classico con il pad, pescando una o tre carte",
   "giocatori": "1",
   "input": [

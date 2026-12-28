@@ -1,7 +1,7 @@
 {
   "id": "emu-sms",
   "nome": "Master System / Game Gear",
-  "versione": "1.0.0",
+  "versione": "1.1.0",
   "descrizione": "Emulatore per la sezione Emulatori: gioca le tue ROM .sms e .gg",
   "giocatori": "1-2",
   "input": [

@@ -171,7 +171,7 @@ object DirectPad {
 
     /** Solo con MG4 Games in primo piano: un pad ricordato, associato e non collegato, uno alla volta. */
     private fun reconnectRound() {
-        if (WheelKeys.current == null || sessions.size >= MAX || connecting.isNotEmpty()) return
+        if (Volante.schermata == null || sessions.size >= MAX || connecting.isNotEmpty()) return
         if (SystemClock.elapsedRealtime() < pairingUntil) return
         // con i canali in ascolto è il pad a chiamare l'auto quando si accende: chiamarlo noi rovina l'ascolto
         if (listening) {
@@ -569,8 +569,8 @@ object DirectPad {
      * Select, Start e Home (per uscire), perché tasti e levette il gioco li legge già dallo stato.
      */
     private fun menuKeys() {
-        val act = WheelKeys.current ?: return
-        val inGame = act is GameActivity
+        val act = Volante.schermata ?: return
+        val inGame = act is GameActivity && !act.menuAperto()   // 1.0.0: menu di pausa retro come un menu
         val now = BooleanArray(17)
         synchronized(lock) {
             for (s in sessions) {
@@ -597,10 +597,10 @@ object DirectPad {
     }
 
     private fun releaseMenuKeys() {
-        val act = WheelKeys.current
+        val act = Volante.schermata
         for (k in 0 until 17) if (menuDown[k]) {
             menuDown[k] = false
-            if (act != null) { val c = menuCode(k, act is GameActivity); if (c != KeyEvent.KEYCODE_UNKNOWN) send(act, c, false) }
+            if (act != null) { val c = menuCode(k, act is GameActivity && !act.menuAperto()); if (c != KeyEvent.KEYCODE_UNKNOWN) send(act, c, false) }
         }
     }
 
@@ -625,7 +625,7 @@ object DirectPad {
 
     private fun send(act: Activity, code: Int, down: Boolean) {
         ui.post {
-            if (act.isFinishing || WheelKeys.current !== act) return@post   // solo dentro MG4 Games in primo piano
+            if (act.isFinishing || Volante.schermata !== act) return@post   // solo dentro MG4 Games in primo piano
             Nav.key(act, code, down)
         }
     }

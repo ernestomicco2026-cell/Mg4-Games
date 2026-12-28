@@ -776,6 +776,8 @@ function endRace() {
   r.forEach((k, i) => { h += '<div class="r"><span style="color:#' + k.color.toString(16).padStart(6, '0') + '">' + (i + 1) + '. ' + esc(k.name) + '</span><b>' + (k.done ? k.time.toFixed(1) + ' s' : '—') + '</b></div>'; });
   const res = document.getElementById('res'); res.innerHTML = h + '<div class="hint">' + T.again + '</div>'; res.style.display = 'flex';
   log('gara finita, pista ' + opt.track + ', vince ' + r[0].name);
+  const best = humans.filter(k => k.done).map(k => k.time).sort((a, b) => a - b)[0];
+  if (best !== undefined) mg4Record(Math.round(best * 10) / 10, 'pista ' + (opt.track + 1) + ' · ' + laps() + ' giri', true);
 }
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -890,3 +892,14 @@ P.poll();
 { const q = +new URLSearchParams(location.search).get('pista'); if (q > 0 && q < TRACKS.length) opt.track = q; } // per le prove
 showMenu();
 requestAnimationFrame(frame);
+
+// 1.0.0: record nell'app (MG4Host.punteggio / punteggioTempo), si salva solo se migliore
+function mg4Record(v, mode, tempo) {
+  var h = window.MG4Host;
+  try { if (!h) return; if (tempo) { if (h.punteggioTempo) h.punteggioTempo('kart-elettrico', v, mode || ''); } else if (h.punteggio) h.punteggio('kart-elettrico', v, mode || ''); } catch (e) {}
+}
+function mg4Serie(vinto) {
+  var k = 'mg4-serie-kart-elettrico', n = 0;
+  try { n = vinto ? (parseInt(localStorage.getItem(k), 10) || 0) + 1 : 0; localStorage.setItem(k, String(n)); } catch (e) {}
+  if (vinto) mg4Record(n, '');
+}

@@ -8,8 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4Games-0.7.6.apk"><img alt="Scarica / Download 0.7.6" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.7.6-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
-<img alt="BETA" src="https://img.shields.io/badge/stato%20%2F%20status-BETA-FF7A3D?style=for-the-badge">
+<a href="releases/MG4Games-1.0.0.apk"><img alt="Scarica / Download 1.0.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-1.0.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -20,18 +19,17 @@
 
 > ⚠️ **Compatibilità / Compatibility:** un'unica app per tutti i software dell'infotainment MG4: **SWI68**, **SWI69**,
 > **SWI132**, **SWI133**. Marcia e velocità si leggono dal servizio dell'auto (SWI68, SWI133) o dal CarService di Android
-> (SWI69, SWI132). Provata su **MG4 SWI68 R69**.
+> (SWI69, SWI132), con il servizio stato auto SAIC come riserva. Provata su **MG4 SWI68 R69**.
 > <br>One app for every MG4 infotainment software: **SWI68**, **SWI69**, **SWI132**, **SWI133**. Gear and speed are read
-> from the car service (SWI68, SWI133) or from the Android CarService (SWI69, SWI132). Tested on **MG4 SWI68 R69**.
+> from the car service (SWI68, SWI133) or from the Android CarService (SWI69, SWI132), with the SAIC car state service
+> as a fallback. Tested on **MG4 SWI68 R69**.
 
 > [!CAUTION]
 > **Progetto amatoriale e non ufficiale**, non affiliato a MG Motor o SAIC Motor. Si usa **solo ad auto ferma**, per
-> esempio durante la ricarica: in marcia i giochi vanno in pausa. Installala e usala **a tuo rischio**. È ancora **BETA**:
-> i pad Bluetooth si stanno provando in auto.
+> esempio durante la ricarica: in marcia i giochi vanno in pausa. Installala e usala **a tuo rischio**.
 >
 > **Hobby project, not official**, not affiliated with MG Motor or SAIC Motor. Use it **only while parked**, for example
-> while charging: games pause while driving. Install and use it **at your own risk**. It is still **BETA**: Bluetooth
-> pads are still being tested in the car.
+> while charging: games pause while driving. Install and use it **at your own risk**.
 
 ---
 
@@ -39,28 +37,34 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="screenshots/home-0.7.6-giochi-notte.png" alt="Home con i giochi" width="100%"><br>
-<sub><b>Home: giochi a carosello, X e ingranaggio</b> · <i>Home: game carousel, X and gear</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/home-0.7.6-3d-giorno.png" alt="Scheda In 3D" width="100%"><br>
-<sub><b>Scheda In 3D, tema giorno</b> · <i>3D tab, day theme</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/home-1.0.0-continua-notte.png" alt="Home con Continua a giocare" width="100%"><br>
+<sub><b>Home: «Continua a giocare» e record sotto le icone</b> · <i>Home: «Continue playing» and high scores under the icons</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/impostazioni-1.0.0-giochi-giorno.png" alt="Impostazioni, Giochi" width="100%"><br>
+<sub><b>Impostazioni → Giochi: scaricati, record, autori</b> · <i>Settings → Games: downloaded, high scores, authors</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="screenshots/gioco-0.7.6-kart-elettrico.png" alt="Kart elettrico" width="100%"><br>
-<sub><b>Kart elettrico, fino a 4 giocatori</b> · <i>Electric kart, up to 4 players</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/gioco-0.7.6-calcio-due-giocatori.png" alt="Calcio elettrico in due" width="100%"><br>
-<sub><b>Calcio elettrico in due</b> · <i>Electric football for two</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/impostazioni-1.0.0-pad-notte.png" alt="Impostazioni, Pad e comandi" width="100%"><br>
+<sub><b>Impostazioni → Pad e comandi: modalità X/S, volante</b> · <i>Settings → Pads and controls: X/S mode, wheel</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/impostazioni-1.0.0-retro-giorno.png" alt="Impostazioni, Retro" width="100%"><br>
+<sub><b>Impostazioni → Retro: console e salvataggi</b> · <i>Settings → Retro: consoles and saves</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="screenshots/retro-0.7.6-emulatori-giorno.png" alt="Emulatori" width="100%"><br>
-<sub><b>Emulatori: NES, Game Boy, Master System</b> · <i>Emulators: NES, Game Boy, Master System</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/velo-0.7.6-giochi-bloccati-notte.png" alt="Giochi bloccati" width="100%"><br>
-<sub><b>Giochi bloccati se l'auto non dà marcia e velocità</b> · <i>Games locked when the car gives no gear and speed</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/impostazioni-1.0.0-aspetto-notte.png" alt="Impostazioni, Aspetto e lingua" width="100%"><br>
+<sub><b>Aspetto e lingua: il tema segue MG4 Launcher</b> · <i>Look and language: the theme follows MG4 Launcher</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/impostazioni-1.0.0-sistema-giorno.png" alt="Impostazioni, Sistema" width="100%"><br>
+<sub><b>Impostazioni → Sistema: officina comune e invio dei log</b> · <i>Settings → System: shared workshop mode and log upload</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="screenshots/impostazioni-0.7.6-sistema-giorno.png" alt="Impostazioni, Sistema" width="100%"><br>
-<sub><b>Impostazioni → Sistema: Licenza e Disinstalla</b> · <i>Settings → System: Licence and Uninstall</i></sub></td>
-<td width="50%" valign="top"><img src="screenshots/licenza-0.7.6-notte.png" alt="Licenza" width="100%"><br>
-<sub><b>Licenza GPL-3.0 e parti di terzi</b> · <i>GPL-3.0 licence and third-party parts</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/retro-1.0.0-carica-notte.png" alt="Menu di pausa retro" width="100%"><br>
+<sub><b>Retro: menu di pausa con 3 slot e salvataggio automatico</b> · <i>Retro: pause menu with 3 slots and automatic save</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/novita-1.0.0-giorno.png" alt="Novità" width="100%"><br>
+<sub><b>Finestra Novità dopo l'aggiornamento</b> · <i>What's new window after the update</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="screenshots/gioco-1.0.0-sokoban.png" alt="Sokoban" width="100%"><br>
+<sub><b>Sokoban, nuovo nel catalogo</b> · <i>Sokoban, new in the catalogue</i></sub></td>
+<td width="50%" valign="top"><img src="screenshots/gioco-1.0.0-reversi.png" alt="Reversi" width="100%"><br>
+<sub><b>Reversi col cursore del pad, anche in due</b> · <i>Reversi with the pad cursor, two players too</i></sub></td>
 </tr>
 </table>
 
@@ -85,19 +89,30 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
   Ogni download viene controllato (dimensione e impronta SHA-256) prima di essere installato.
 - **Home a carosello**: in alto le schede per gruppo (3D, Arcade, Da tavolo, In compagnia, Strategia), al centro le icone dei giochi.
   Quelli da scaricare hanno il segno ↓ e con **A** si scaricano e si aprono.
+- **Continua a giocare**: in cima alla Home gli ultimi 5 giochi o ROM aperti, i primi che si raggiungono col pad.
+  Una ROM su una chiavetta tolta resta grigia con «Non trovata». Si nasconde da **Impostazioni → Giochi**.
+- **Record**: il miglior punteggio di ogni gioco (e di ogni modalità) compare sotto l'icona e in **Impostazioni → Giochi**,
+  con «Nuovo record!» a fine partita. Resta solo nella memoria dell'app, non viene inviato. Si azzera da **Impostazioni → Giochi**.
 - **Emulatori**: **NES** e **Game Boy / Color** inclusi; **Master System / Game Gear** si scarica a parte dal catalogo.
-  Le ROM sono le tue, dalla memoria interna o da una chiavetta USB.
-- **Impostazioni** (ingranaggio in alto a destra, accanto alla **X** che chiude l'app): giochi scaricati e crediti,
-  pad e comandi, emulatori, aspetto e lingua, sistema (con la voce **Licenza** e **Disinstalla**).
+  Le ROM sono le tue, dalla memoria interna o da una chiavetta USB. **Salvataggi**: 3 slot per ROM e salvataggio automatico
+  (vedi [Retro](#retro)).
+- **Impostazioni** (ingranaggio in alto a destra, accanto alla **X** che chiude l'app), in cinque sezioni: **Giochi**
+  (scaricati, record, autori), **Pad e comandi** (pad, Bluetooth, modalità X/S, volante), **Retro** (console, ROM,
+  salvataggi), **Aspetto e lingua**, **Sistema** (aggiornamenti, modalità officina, invio dei log, controllo funzioni,
+  **Licenza**, **Disinstalla**).
+- **Modalità officina comune**: da **Impostazioni → Sistema** si accende per 1, 3 o 7 giorni per tutte le app MG4 insieme.
+  MG4 Games intanto non scarica aggiornamenti e non mostra finestre; i giochi si usano come sempre.
 - **Solo ad auto ferma**: l'app legge marcia e velocità dall'auto. In marcia il gioco va in pausa sotto un velo e
   riparte da solo in P; se l'auto non dà nessun dato, i giochi restano bloccati per sicurezza e la schermata lo dice.
 - **Pad**: l'app legge i pad da Android e li passa ai giochi, così funzionano anche i pad generici.
   I pad **USB** (anche senza fili con ricevitore USB) funzionano subito; i pad **Bluetooth** si collegano da
   **Impostazioni → Pad e comandi → Collega pad Bluetooth**, perché le impostazioni dell'auto mostrano solo i telefoni.
-  Con un solo pad, nei giochi a due l'avversario è il computer.
+  Con un solo pad, nei giochi a due l'avversario è il computer. Per i pad USB col selettore X/S, in
+  **Impostazioni → Pad e comandi → Modalità X/S** la scelta «Automatica» tiene A/B e X/Y come sono stampati anche in S.
 - **Uscita da un gioco**: tasto **Home** del pad, oppure **Select + Start** insieme, oppure il tasto indietro dell'auto.
-- **Tema giorno/notte** con la stessa palette di [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
-- **Invio dei log** (attivo di serie, si spegne in Info): solo versione, eventi dell'app ed errori dei giochi,
+- **Tema giorno/notte** con la stessa palette di [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68):
+  se c'è il launcher, MG4 Games passa da giorno a notte nello stesso momento.
+- **Invio dei log** (attivo di serie, si spegne in **Impostazioni → Sistema**): solo versione, eventi dell'app ed errori dei giochi,
   senza posizione, telaio o dati personali. Parte solo sull'auto.
 
 ### Giochi
@@ -121,6 +136,9 @@ o con i **comandi al volante**, anche in **due giocatori**. Tutto si comanda dal
 | **Scacchi** | 1–2 | tocco | Frank Force – LittleJS Arcade | MIT |
 | **Dama** | 1–2 | tocco | Frank Force – LittleJS Arcade | MIT |
 | **Forza quattro** | 1–2 | tocco | Frank Force – LittleJS Arcade | MIT |
+| **Sokoban** (nuovo) | 1 | pad | Frank Force – LittleJS Arcade | MIT |
+| **Reversi** (nuovo) | 1–2 | pad | Frank Force – LittleJS Arcade | MIT |
+| **Mattoncini**, **Sudoku**, **Solitario** | 1 | pad | MG4 Games | MIT |
 | **Prova pad** | 1–4 | pad | MG4 Games | MIT |
 
 I giochi di altri autori sono scelti solo se hanno una licenza che permette di ridistribuirli, e sono adattati
@@ -134,6 +152,13 @@ compaiono nell'app. Se sei l'autore di un gioco e vuoi che venga tolto o citato 
 3. Scegli il gioco con il pad e premi **A**. **X** cerca di nuovo le ROM.
 
 Comandi: A = A (tasto 1 sul Master System), B o X = B (tasto 2), Select e Start come sulla console; con due pad si gioca in due (NES e Master System).
+
+**Salvataggi**: **Select + Start** insieme (o il tasto **Home** del pad) aprono il menu di pausa con **Riprendi · Salva ·
+Carica · Esci**. Ogni ROM ha 3 slot, con anteprima e data, più un salvataggio automatico quando esci e quando il gioco va
+in pausa perché l'auto si muove. NES e Game Boy salvano la partita intera; il Master System salva la memoria della
+cartuccia (come la pila della cartuccia vera). I salvataggi restano nella memoria dell'app, non sulla chiavetta, e si
+cancellano da **Impostazioni → Retro**.
+
 **L'app non contiene ROM e non dice dove trovarle**: usa solo giochi che possiedi o giochi homebrew liberi.
 Emulatori: [JSNES](https://github.com/bfirsh/jsnes) di Ben Firshman (Apache-2.0), [GameBoy-Online](https://github.com/taisel/GameBoy-Online) di Grant Galitz (MIT),
 [jsSMS](https://github.com/gmarty/jsSMS) di Guillaume Marty (GPL-3, scaricabile a parte).
@@ -164,7 +189,7 @@ Si attiva da **Impostazioni → Pad e comandi → Comandi al volante**. Usa un s
 **solo mentre MG4 Games è aperta**: nelle altre app volume e brani funzionano come sempre. Non legge lo schermo né
 le altre app. Con **Impostazioni → Pad e comandi → Prova volante** vedi quali tasti arrivano all'app.
 
-Codici dei tasti e metodo ricavati da [MG4Control](https://github.com/SliDeeN/MG4Control) di Slice Denkins.
+I codici dei tasti vengono dai log della **Prova volante** di MG4 Games e dall'avviso dei tasti del sistema SAIC.
 
 ### Installazione
 
@@ -177,7 +202,7 @@ Si apre anche dal **launcher MG4**, con l'icona **Store**: cerca **MG4 Games** e
 
 Serve poter aprire un file manager sull'infotainment.
 
-1. Scarica [`MG4Games-0.7.6.apk`](releases/MG4Games-0.7.6.apk) e copialo su una chiavetta USB formattata **FAT32** o **exFAT**.
+1. Scarica [`MG4Games-1.0.0.apk`](releases/MG4Games-1.0.0.apk) e copialo su una chiavetta USB formattata **FAT32** o **exFAT**.
 2. Inserisci la chiavetta nell'auto, apri il file manager e tocca l'APK.
 3. Se Android avvisa che non può installare app da questa fonte: tocca **Impostazioni**, attiva
    **Consenti da questa fonte** per il file manager e torna indietro.
@@ -188,7 +213,7 @@ Serve poter aprire un file manager sull'infotainment.
 Serve un computer con [adb](https://developer.android.com/tools/releases/platform-tools) collegato all'auto.
 
 ```bash
-adb install -r -f MG4Games-0.7.6.apk
+adb install -r -f MG4Games-1.0.0.apk
 ```
 
 ### Aggiornamenti
@@ -220,11 +245,20 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.7.6
-- **Solo ad auto ferma**: su SWI69 e SWI132 marcia e velocità arrivano dal CarService dell'auto, così da fermi in P i giochi si sbloccano. Se l'auto non dà nessun dato, la schermata lo dice e i giochi restano bloccati per sicurezza.
-- **Schermata principale**: X per chiudere l'app e ingranaggio nel formato comune delle app MG4, raggiungibili anche con il pad.
-- **Licenza**: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, il codice sorgente e le parti di terzi.
-- **Icona**: versione chiara per il tema giorno.
+#### 1.0.0
+**Novità**
+- **MG4 Games esce dalla beta**: è la prima versione stabile.
+- **Impostazioni nuove** in cinque sezioni (Giochi, Pad e comandi, Retro, Aspetto e lingua, Sistema). La schermata Info non c'è più: l'invio dei log è in Sistema.
+- **Record e ultimi giocati**: miglior punteggio sotto l'icona e in Impostazioni → Giochi, «Nuovo record!» a fine partita; fila «Continua a giocare» in cima alla Home.
+- **Salvataggi negli emulatori**: menu di pausa con Salva e Carica, 3 slot per ROM e salvataggio automatico (Master System: memoria della cartuccia).
+- **Nuovi giochi nel catalogo**: Sokoban e Reversi (col cursore del pad, anche in due).
+- **Modalità officina comune** a tutte le app MG4, da Impostazioni → Sistema.
+- **Tema dal launcher**: con MG4 Launcher il tema giorno/notte cambia insieme al launcher.
+
+**Correzioni**
+- **Pad USB rifiniti**: modalità X/S, con A/B e X/Y come stampati anche in S; grilletti dei pad generici.
+- **Comandi al volante rifatti** con un metodo nostro; restano attivi solo mentre MG4 Games è aperta.
+- **Solo ad auto ferma**: su alcune SWI69 la marcia non arrivava e i giochi restavano bloccati da fermi; ora si legge anche dal servizio stato auto SAIC. Se non arriva nessun dato, la schermata spiega cosa fare.
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -248,18 +282,28 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
 - **Carousel home**: group tabs at the top (3D, Arcade, Board and cards, Party, Strategy), game icons in the middle.
   Games still to download show ↓ and **A** downloads and opens them.
 - **Emulators**: **NES** and **Game Boy / Color** built in; **Master System / Game Gear** is a separate download from the catalog.
-  You bring the ROMs, from internal storage or a USB stick.
-- **Settings** (gear top right, next to the **X** that closes the app): downloaded games and credits, pads and
-  controls, emulators, look and language, system (with the **Licence** item and **Uninstall**).
+  You bring the ROMs, from internal storage or a USB stick. **Saves**: 3 slots per ROM and automatic save
+  (see [Retro](#retro-1)).
+- **Continue playing**: the last 5 games or ROMs opened, at the top of the Home screen and the first ones the pad reaches.
+  A ROM on a removed USB stick stays greyed out with «Not found». It can be hidden in **Settings → Games**.
+- **High scores**: each game's best score (and each mode's) shows under its icon and in **Settings → Games**, with
+  «New high score!» at the end of a game. It stays only in the app's memory and is never sent. Reset it in **Settings → Games**.
+- **Settings** (gear top right, next to the **X** that closes the app), in five sections: **Games** (downloaded, high
+  scores, authors), **Pads and controls** (pads, Bluetooth, X/S mode, wheel), **Retro** (consoles, ROMs, saves),
+  **Look and language**, **System** (updates, workshop mode, log upload, function check, **Licence**, **Uninstall**).
+- **Shared workshop mode**: from **Settings → System** it turns on for 1, 3 or 7 days for all MG4 apps together.
+  Meanwhile MG4 Games downloads no updates and shows no windows; games work as usual.
 - **Parked only**: the app reads gear and speed from the car. While driving the game pauses under a veil and resumes
   by itself in P; if the car gives no data, games stay locked for safety and the screen says so.
 - **Gamepads**: the app reads pads through Android and hands them to the games, so generic pads work too.
   **USB** pads (including wireless ones with a USB receiver) work straight away; **Bluetooth** pads are paired from
   **Settings → Pads and controls → Connect Bluetooth pad**, since the car's settings only show phones.
-  With a single pad, two-player games put you against the computer.
+  With a single pad, two-player games put you against the computer. For USB pads with an X/S switch, the «Automatic»
+  choice in **Settings → Pads and controls → X/S mode** keeps A/B and X/Y as printed, in S too.
 - **Leaving a game**: pad **Home** button, or **Select + Start** together, or the car's back button.
-- **Day/night theme** with the same palette as [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68).
-- **Log upload** (on by default, can be turned off in Info): only version, app events and game errors,
+- **Day/night theme** with the same palette as [MG4 Launcher](https://github.com/ernestomicco2026-cell/Mg4-Launcher-SWI68):
+  with the launcher installed, MG4 Games switches between day and night at the same moment.
+- **Log upload** (on by default, can be turned off in **Settings → System**): only version, app events and game errors,
   no location, VIN or personal data. It only runs on the car.
 
 ### Games
@@ -283,6 +327,9 @@ Game app for the **MG4** infotainment (Android Automotive 9), played with a **ga
 | **Chess** | 1–2 | touch | Frank Force – LittleJS Arcade | MIT |
 | **Checkers** | 1–2 | touch | Frank Force – LittleJS Arcade | MIT |
 | **Connect four** | 1–2 | touch | Frank Force – LittleJS Arcade | MIT |
+| **Sokoban** (new) | 1 | pad | Frank Force – LittleJS Arcade | MIT |
+| **Reversi** (new) | 1–2 | pad | Frank Force – LittleJS Arcade | MIT |
+| **Bricks**, **Sudoku**, **Solitaire** | 1 | pad | MG4 Games | MIT |
 | **Pad test** | 1–4 | pad | MG4 Games | MIT |
 
 Games by other authors are only included when their licence allows redistribution, and they are adapted to the car
@@ -296,6 +343,11 @@ original are shown in the app. If you are the author of a game and want it remov
 3. Pick a game with the pad and press **A**. **X** searches for ROMs again.
 
 Controls: A = A (button 1 on Master System), B or X = B (button 2), Select and Start as on the console; two pads for two players (NES and Master System).
+
+**Saves**: **Select + Start** together (or the pad **Home** button) open the pause menu with **Resume · Save · Load ·
+Exit**. Each ROM has 3 slots, with a preview and date, plus an automatic save when you leave and when the game pauses
+because the car moves. NES and Game Boy save the whole game; Master System saves the cartridge memory (like the real
+cartridge battery). Saves stay in the app's memory, not on the USB stick, and can be deleted in **Settings → Retro**.
 **The app contains no ROMs and does not say where to get them**: only use games you own or free homebrew games.
 Emulators: [JSNES](https://github.com/bfirsh/jsnes) by Ben Firshman (Apache-2.0), [GameBoy-Online](https://github.com/taisel/GameBoy-Online) by Grant Galitz (MIT),
 [jsSMS](https://github.com/gmarty/jsSMS) by Guillaume Marty (GPL-3, separate download).
@@ -325,7 +377,7 @@ Turn it on from **Settings → Pads and controls → Wheel controls**. It uses a
 **only while MG4 Games is open**: in other apps volume and tracks work as usual. It does not read the screen or other
 apps. **Settings → Pads and controls → Wheel test** shows which keys reach the app.
 
-Key codes and method taken from [MG4Control](https://github.com/SliDeeN/MG4Control) by Slice Denkins.
+The key codes come from the MG4 Games **Wheel test** logs and from the SAIC system key report.
 
 ### Installation
 
@@ -338,7 +390,7 @@ You can also open it from the **MG4 launcher**, with the **Store** icon: look fo
 
 You need to be able to open a file manager on the infotainment.
 
-1. Download [`MG4Games-0.7.6.apk`](releases/MG4Games-0.7.6.apk) and copy it to a USB stick formatted as **FAT32** or **exFAT**.
+1. Download [`MG4Games-1.0.0.apk`](releases/MG4Games-1.0.0.apk) and copy it to a USB stick formatted as **FAT32** or **exFAT**.
 2. Plug the stick into the car, open the file manager and tap the APK.
 3. If Android says it cannot install apps from this source: tap **Settings**, enable **Allow from this source** for
    the file manager and go back.
@@ -349,7 +401,7 @@ You need to be able to open a file manager on the infotainment.
 You need a computer with [adb](https://developer.android.com/tools/releases/platform-tools) connected to the car.
 
 ```bash
-adb install -r -f MG4Games-0.7.6.apk
+adb install -r -f MG4Games-1.0.0.apk
 ```
 
 ### Updates
@@ -381,11 +433,20 @@ Even just **€2** is a real help to keep developing and testing new versions in
 
 ### Changelog
 
-#### 0.7.6
-- **Parked only**: on SWI69 and SWI132 gear and speed come from the car's CarService, so games unlock when parked in P. If the car gives no data, the screen says so and games stay locked for safety.
-- **Main screen**: X to close the app and gear in the common MG4 app format, also reachable with the pad.
-- **Licence**: new item in Settings → System with the GNU GPL-3.0 or later licence, the source code and the third-party parts.
-- **Icon**: light version for the day theme.
+#### 1.0.0
+**New**
+- **MG4 Games is out of beta**: this is the first stable version.
+- **New settings** in five sections (Games, Pads and controls, Retro, Look and language, System). The Info screen is gone: log upload is under System.
+- **High scores and recently played**: best score under the icon and in Settings → Games, «New high score!» at the end of a game; «Continue playing» row at the top of the Home screen.
+- **Saves in the emulators**: pause menu with Save and Load, 3 slots per ROM and automatic save (Master System: cartridge memory).
+- **New games in the catalogue**: Sokoban and Reversi (with the pad cursor, two players too).
+- **Shared workshop mode** for all MG4 apps, from Settings → System.
+- **Theme from the launcher**: with MG4 Launcher the day/night theme changes together with the launcher.
+
+**Fixes**
+- **USB pads refined**: X/S mode, with A/B and X/Y as printed in S too; triggers of generic pads.
+- **Steering wheel controls rebuilt** with our own method; they stay active only while MG4 Games is open.
+- **Parked only**: on some SWI69 cars the gear didn't arrive and games stayed locked when parked; it is now read from the SAIC car state service too. If no data arrives, the screen explains what to do.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -408,7 +469,6 @@ Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 - Emulatore [JSNES](https://github.com/bfirsh/jsnes) di **Ben Firshman** e collaboratori — Apache-2.0.
 - Emulatore [GameBoy-Online](https://github.com/taisel/GameBoy-Online) di **Grant Galitz** — MIT.
 - Emulatore [jsSMS](https://github.com/gmarty/jsSMS) di **Guillaume Marty** (da JavaGear di Chris White) — GPL-3, pacchetto a parte nel catalogo.
-- Codici dei comandi al volante da [MG4Control](https://github.com/SliDeeN/MG4Control) di **Slice Denkins**.
 - Ogni gioco scaricato contiene il proprio file di licenza.
 
 ### Third-party parts
@@ -422,5 +482,4 @@ Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 - [JSNES](https://github.com/bfirsh/jsnes) emulator by **Ben Firshman** and contributors — Apache-2.0.
 - [GameBoy-Online](https://github.com/taisel/GameBoy-Online) emulator by **Grant Galitz** — MIT.
 - [jsSMS](https://github.com/gmarty/jsSMS) emulator by **Guillaume Marty** (from JavaGear by Chris White) — GPL-3, separate catalog package.
-- Steering wheel key codes from [MG4Control](https://github.com/SliDeeN/MG4Control) by **Slice Denkins**.
 - Every downloaded game includes its own licence file.

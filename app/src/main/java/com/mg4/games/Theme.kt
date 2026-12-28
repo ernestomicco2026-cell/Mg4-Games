@@ -3,11 +3,10 @@
 package com.mg4.games
 
 import android.content.Context
-import android.content.res.Configuration
 
 /**
  * Palette MG4 giorno/notte, fissa e uguale al MG4 Launcher: non aggiungere colori senza chiedere a Ernesto.
- * Il giorno/notte arriva dal launcher (modalità notte di sistema).
+ * 1.0.0: giorno/notte dalla chiave mg4_tema di MG4 Launcher se c'è, altrimenti dal tema del sistema (Tema, Comuni.kt).
  */
 class Theme(val night: Boolean) {
     val bg = if (night) 0xFF0A0B0D.toInt() else 0xFFE6E8EB.toInt()
@@ -29,9 +28,6 @@ class Theme(val night: Boolean) {
     val textDim get() = sub
 
     companion object {
-        fun of(ctx: Context): Theme {
-            val mode = ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-            return Theme(mode == Configuration.UI_MODE_NIGHT_YES)
-        }
+        fun of(ctx: Context): Theme = Theme(Tema.scelta(ctx).notte)
     }
 }

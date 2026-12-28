@@ -4,6 +4,7 @@ package com.mg4.games
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.Handler
@@ -70,16 +71,26 @@ object CarGuida {
     /** CURRENT_GEAR non c'è su questa auto: si legge solo GEAR_SELECTION (deciso alla prima lettura fallita). */
     @Volatile private var soloSelezione = false
 
-    /** (marcia VehicleGear, km/h) oppure null se il CarService non risponde. Da un thread di lavoro. */
+    /**
+     * (marcia VehicleGear, km/h) oppure null se il CarService non risponde. Marcia Int.MIN_VALUE = sconosciuta
+     * (1.0.0: CURRENT_GEAR 0 da fermi su alcune SWI69, si prova GEAR_SELECTION). Da un thread di lavoro.
+     */
     fun leggi(): Pair<Int, Float>? {
         val p = props ?: return null
-        var marcia: Int? = null
-        if (!soloSelezione) { marcia = intero(p, CURRENT_GEAR, null); if (marcia == null) soloSelezione = true }
-        if (marcia == null) marcia = intero(p, GEAR_SELECTION, "marcia") ?: return null
-        val ms = decimale(p, PERF_VEHICLE_SPEED) ?: return null
-        segna("lettura riuscita (marcia da ${if (soloSelezione) "GEAR_SELECTION" else "CURRENT_GEAR"})")
+        var corrente: Int? = null
+        if (!soloSelezione) { corrente = intero(p, CURRENT_GEAR, null); if (corrente == null) soloSelezione = true }
+        val selezione = if (corrente == null || corrente <= 0) intero(p, GEAR_SELECTION, "marcia") else null
+        val marcia = GuidaRegole.marciaCarService(corrente, selezione)
+        val ms = velocitaMs(p) ?: return null
+        val da = when { corrente != null && corrente > 0 -> "CURRENT_GEAR"; selezione != null && selezione > 0 -> "GEAR_SELECTION"; else -> "nessuna (CURRENT_GEAR ${corrente ?: "-"}, GEAR_SELECTION ${selezione ?: "-"})" }
+        segna("lettura riuscita (marcia da $da)")
         return Pair(marcia, Math.abs(ms) * 3.6f)
     }
+
+    /** Velocità in km/h dal CarService (null se non si legge): serve anche alla fonte «stato auto SAIC». */
+    fun velocitaKmh(): Float? { val p = props ?: return null; return velocitaMs(p)?.let { Math.abs(it) * 3.6f } }
+
+    private fun velocitaMs(p: Any): Float? = decimale(p, PERF_VEHICLE_SPEED)
 
     private fun intero(p: Any, id: Int, nome: String?): Int? = try {
         p.javaClass.getMethod("getIntProperty", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType).invoke(p, id, 0) as Int
@@ -97,4 +108,62 @@ object CarGuida {
     }
 
     private fun causa(e: Throwable): Throwable = if (e is java.lang.reflect.InvocationTargetException && e.cause != null) e.cause!! else e
+}
+
+/**
+ * 1.0.0: servizio stato auto SAIC (com.saicmotor.caradapter, CarAdapterService), lo stesso che usa il launcher SWI69:
+ * hub ICarAdapterService, codice 1 con 11 = ICarStateService; lì 3 = isServiceReady, 5 = getGearState (1 P, 2 R, 3 N,
+ * 4 e oltre D). Dà solo la marcia: la velocità viene dal CarService. Solo letture, nessun comando.
+ */
+object StatoAuto {
+    private const val PKG = "com.saicmotor.caradapter"
+    private const val ACTION = "com.saicmotor.caradapter.CarAdapterService"
+    private const val HUB = "com.saicmotor.carapi.ICarAdapterService"
+    private const val HUB_QUERY = 1
+    private const val BIND_STATE = 11
+    private const val STATE = "com.saicmotor.carapi.carstate.ICarStateService"
+    private const val ST_READY = 3
+    private const val ST_GEAR = 5
+
+    @Volatile private var hub: IBinder? = null
+    @Volatile private var st: IBinder? = null
+    private var legato = false
+    @Volatile var stato = "non avviato"; private set
+
+    fun avvia(c: Context) {
+        if (legato) return
+        legato = try {
+            c.applicationContext.bindService(Intent(ACTION).setPackage(PKG), object : ServiceConnection {
+                override fun onServiceConnected(n: ComponentName?, b: IBinder?) { hub = b; st = null; stato = "collegato" }
+                override fun onServiceDisconnected(n: ComponentName?) { hub = null; st = null; stato = "scollegato" }
+            }, Context.BIND_AUTO_CREATE)
+        } catch (e: Exception) { false }
+        if (!legato) stato = "servizio non presente"
+    }
+
+    /** (marcia, km/h) oppure null. Da un thread di lavoro. */
+    fun leggi(): Pair<Int, Float>? = try {
+        var s = st
+        if (s == null || !s.isBinderAlive) {
+            val h = hub ?: throw IllegalStateException("non collegato")
+            s = chiama(h, HUB, HUB_QUERY, BIND_STATE) { it.readStrongBinder() }
+            st = s
+        }
+        val pronto = chiama(s!!, STATE, ST_READY, null) { it.readInt() } != 0
+        val g = if (pronto) GuidaRegole.marciaAdattatore(chiama(s, STATE, ST_GEAR, null) { it.readInt() }) else Int.MIN_VALUE
+        val kmh = CarGuida.velocitaKmh()
+        stato = if (!pronto) "servizio non pronto" else if (kmh == null) "marcia letta, velocità no" else "lettura riuscita"
+        if (kmh == null) null else Pair(g, kmh)
+    } catch (e: Exception) { st = null; if (stato != "servizio non presente") stato = "non risponde (${e.javaClass.simpleName})"; null }
+
+    private fun <T> chiama(b: IBinder, desc: String, code: Int, arg: Int?, read: (android.os.Parcel) -> T): T {
+        val data = android.os.Parcel.obtain(); val reply = android.os.Parcel.obtain()
+        try {
+            data.writeInterfaceToken(desc)
+            if (arg != null) data.writeInt(arg)
+            b.transact(code, data, reply, 0)
+            reply.readException()
+            return read(reply)
+        } finally { reply.recycle(); data.recycle() }
+    }
 }

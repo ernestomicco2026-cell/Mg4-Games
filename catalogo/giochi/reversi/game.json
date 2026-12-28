@@ -1,0 +1,39 @@
+{
+  "id": "reversi",
+  "nome": "Reversi",
+  "versione": "1.0.0",
+  "descrizione": "Contro il computer o in due · cursore col pad, A mette la pedina",
+  "giocatori": "1-2",
+  "input": [
+    "pad",
+    "tocco"
+  ],
+  "colore": "#1D7A46",
+  "ordine": 22,
+  "autore": "Frank Force (LittleJS Arcade)",
+  "licenza": "MIT",
+  "sorgente": "https://github.com/KilledByAPixel/LittleJSArcade/blob/main/games/reversi.html",
+  "rete": false,
+  "adattamento": "MG4 Games: JavaScript convertito per Android 9, cursore col pad aggiunto (modifica segnata nel codice), testi in 8 lingue, record nell'app, FPS nei log",
+  "nomi": {
+    "it": "Reversi",
+    "en": "Reversi",
+    "es": "Reversi",
+    "de": "Reversi",
+    "fr": "Reversi",
+    "pl": "Reversi",
+    "tr": "Reversi",
+    "pt": "Reversi"
+  },
+  "descrizioni": {
+    "it": "Contro il computer o in due · cursore col pad, A mette la pedina",
+    "en": "Against the computer or two players · pad cursor, A places a disc",
+    "es": "Contra el ordenador o para dos · cursor con el mando, A coloca la ficha",
+    "de": "Gegen den Computer oder zu zweit · Cursor mit dem Controller, A setzt einen Stein",
+    "fr": "Contre l'ordinateur ou à deux · curseur à la manette, A pose un pion",
+    "pl": "Przeciw komputerowi lub we dwoje · kursor padem, A stawia pionek",
+    "tr": "Bilgisayara karşı veya iki kişi · oyun koluyla imleç, A taş koyar",
+    "pt": "Contra o computador ou a dois · cursor com o comando, A coloca a peça"
+  },
+  "gruppo": "tavolo"
+}

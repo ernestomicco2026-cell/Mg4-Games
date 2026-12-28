@@ -1,7 +1,7 @@
 {
   "id": "guida-eco",
   "nome": "Guida a basso consumo",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Arriva alla colonnina con la batteria quasi scarica: dosa l'acceleratore e recupera in frenata",
   "giocatori": "1",
   "input": [

@@ -27,7 +27,7 @@ import androidx.webkit.WebViewAssetLoader
  * I file sono serviti in locale (funziona offline) e il WebView non può
  * navigare altrove. Il pad lo legge l'app e lo passa al gioco (mg4pad.js).
  */
-class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sink {
+class GameActivity : Activity(), InputManager.InputDeviceListener, Volante.Ricevitore {
 
     companion object {
         const val EXTRA_ID = "id"
@@ -78,6 +78,12 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
 
         gameId = id
         gameVersion = game?.version ?: (emu?.name ?: "")
+        // 1.0.0: ultimi giocati e salvataggi retro (impronta della ROM calcolata in un thread di lavoro)
+        if (romFile != null) {
+            romConsole = emu?.id
+            Thread({ romImpronta = Salvataggi.impronta(romFile); Diag.put("retro.salvataggi", if (romImpronta != null) "impronta della ROM pronta" else "impronta della ROM non calcolata") }, "impronta-rom").start()
+            Recenti.segna(this, Recenti.Voce("rom", romFile.path, romFile.nameWithoutExtension, emu?.id ?: "", System.currentTimeMillis()))
+        } else Recenti.segna(this, Recenti.Voce("gioco", id, game!!.name, "", System.currentTimeMillis()))
         openedAt = System.currentTimeMillis()
         Diag.event(if (romFile != null) "apre emulatore ${emu?.name}" else "apre gioco $id ${game?.version}")
         gameUrl = if (romFile != null) "https://$HOST/" + Emulators.page(emu ?: Emulators.SYSTEMS[0]) + "?rom=" + Uri.encode("/rom/corrente." + romFile.extension.lowercase())
@@ -87,7 +93,22 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         root = android.widget.FrameLayout(this)
         root.addView(web)
         root.addView(buildPauseOverlay())
+        if (romFile != null) {
+            val m = RetroMenu(this, conStato = emu?.id != "sms",
+                slot = { val c = romConsole; val i = romImpronta; if (c != null && i != null) Salvataggi.slot(this, c, i) else emptyList() },
+                riprendi = { chiudiMenu() }, salva = { salvaSlot(it) }, carica = { caricaSlot(it) }, esci = { esciDalRetro("Esci nel menu") })
+            retroMenu = m
+            root.addView(m.vista)
+        }
         root.addView(buildDriveOverlay())
+        recordBanner = Ui.text(this, getString(R.string.rec_new), 30f, 0xFFFFFFFF.toInt(), true).apply {
+            gravity = android.view.Gravity.CENTER
+            background = Ui.round(0xFFFF7A3D.toInt(), Ui.dp(this@GameActivity, 30).toFloat())
+            setPadding(Ui.dp(this@GameActivity, 40), Ui.dp(this@GameActivity, 16), Ui.dp(this@GameActivity, 40), Ui.dp(this@GameActivity, 16))
+            visibility = View.GONE
+        }
+        root.addView(recordBanner, android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL).apply { topMargin = Ui.dp(this@GameActivity, 40) })
         crashMsg = Ui.text(this, "", 26f, 0xFFFFFFFF.toInt(), true).apply {
             gravity = android.view.Gravity.CENTER
             background = Ui.round(0xE6111318.toInt(), Ui.dp(this@GameActivity, 24).toFloat())
@@ -288,6 +309,123 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
         }
 
         @JavascriptInterface fun aiTake(id: String?): String = aiResults.remove(id ?: "") ?: ""
+
+        /** 1.0.0: tema in uso («giorno» o «notte»), per i giochi che seguono il tema. */
+        @JavascriptInterface fun tema(): String = if (Theme.of(this@GameActivity).night) "notte" else "giorno"
+
+        /** 1.0.0: record. Si salva solo se migliore (più alto = meglio). true = nuovo record. */
+        @JavascriptInterface fun punteggio(id: String?, valore: Double, modalita: String?): Boolean = record(id, valore, modalita, false)
+        /** 1.0.0: record a tempo (più basso = meglio, in secondi). */
+        @JavascriptInterface fun punteggioTempo(id: String?, valore: Double, modalita: String?): Boolean = record(id, valore, modalita, true)
+
+        /** 1.0.0: salvataggi di stato degli emulatori (solo con una ROM aperta). */
+        @JavascriptInterface fun salvaStato(slot: String?, stato: String?, anteprima: String?): Boolean {
+            val c = romConsole ?: return false; val i = romImpronta ?: return false
+            return Salvataggi.salva(this@GameActivity, c, i, slot ?: "", stato ?: "", anteprima)
+        }
+        @JavascriptInterface fun caricaStato(slot: String?): String {
+            val c = romConsole ?: return ""; val i = romImpronta ?: return ""
+            return Salvataggi.carica(this@GameActivity, c, i, slot ?: "") ?: ""
+        }
+        /** 1.0.0: memoria della cartuccia (SRAM) per gli emulatori senza stato. */
+        @JavascriptInterface fun salvaBatteria(dati: String?): Boolean {
+            val c = romConsole ?: return false; val i = romImpronta ?: return false
+            return Salvataggi.salvaBatteria(this@GameActivity, c, i, dati ?: "")
+        }
+        @JavascriptInterface fun caricaBatteria(): String {
+            val c = romConsole ?: return ""
+            val i = romImpronta ?: run { // all'avvio l'impronta può arrivare un attimo dopo: si aspetta al massimo 2 s
+                val fine = android.os.SystemClock.uptimeMillis() + 2000
+                while (romImpronta == null && android.os.SystemClock.uptimeMillis() < fine) android.os.SystemClock.sleep(50)
+                romImpronta
+            } ?: return ""
+            return Salvataggi.caricaBatteria(this@GameActivity, c, i) ?: ""
+        }
+    }
+
+    private fun record(id: String?, valore: Double, modalita: String?, minore: Boolean): Boolean {
+        // solo il gioco aperto può scrivere il proprio record
+        if (id != gameId || romConsole != null) return false
+        val nuovo = Record.proponi(gameId, modalita, valore, minore)
+        if (nuovo) runOnUiThread { mostraRecord() }
+        Diag.put("verifica.record.api", "✓ MG4Host.punteggio usata da $gameId" + if (nuovo) " (nuovo record)" else "")
+        return nuovo
+    }
+
+    private lateinit var recordBanner: TextView
+    private fun mostraRecord() {
+        if (isFinishing) return
+        recordBanner.visibility = View.VISIBLE
+        recordBanner.bringToFront()
+        ui.removeCallbacks(nascondiRecord)
+        ui.postDelayed(nascondiRecord, 3500)
+    }
+    private val nascondiRecord = Runnable { recordBanner.visibility = View.GONE }
+
+    // ------------------------------------------------------------------ 1.0.0: salvataggi retro
+    @Volatile private var romConsole: String? = null
+    @Volatile private var romImpronta: String? = null
+    private var retroMenu: RetroMenu? = null
+
+    fun menuAperto() = retroMenu?.aperto == true
+
+    private fun apriMenu() {
+        val m = retroMenu ?: return
+        if (m.aperto || drivePaused || pendingLoad) return
+        callJs("window.mg4OnPause && mg4OnPause()")
+        m.apri()
+        Diag.event("retro: menu di pausa aperto")
+    }
+
+    private fun chiudiMenu() {
+        val m = retroMenu ?: return
+        m.chiudi()
+        if (drivePaused) return
+        callJs("window.mg4OnResume && mg4OnResume()")
+        web.requestFocus()
+    }
+
+    private fun salvaSlot(slot: String) {
+        if (romImpronta == null) { retroMenu?.avviso(getString(R.string.rm_wait)); return }
+        web.evaluateJavascript("(window.mg4Salva ? mg4Salva('$slot') : 'no')") { r ->
+            val ok = r?.contains("ok") == true || r?.contains("batteria") == true
+            retroMenu?.avviso(getString(when {
+                r?.contains("batteria") == true -> R.string.rm_saved_battery
+                ok -> R.string.rm_saved
+                else -> R.string.rm_save_failed
+            }))
+            retroMenu?.aggiorna()
+            Diag.event("retro: salvataggio slot $slot " + if (ok) "riuscito" else "non riuscito (${r ?: "?"})")
+            Diag.put("verifica.salvataggi", if (ok) "✓ ${romConsole} slot $slot salvato nella memoria dell'app" else "✗ ${romConsole} slot $slot non salvato (${r ?: "?"})")
+        }
+    }
+
+    private fun caricaSlot(slot: String) {
+        web.evaluateJavascript("(window.mg4Carica ? mg4Carica('$slot') : 'no')") { r ->
+            val ok = r?.contains("ok") == true
+            Diag.event("retro: caricamento slot $slot " + if (ok) "riuscito" else "non riuscito (${r ?: "?"})")
+            if (ok) { chiudiMenu(); Diag.put("verifica.salvataggi", "✓ ${romConsole} slot $slot caricato") }
+            else retroMenu?.avviso(getString(R.string.rm_load_failed))
+        }
+    }
+
+    /** Uscita da un gioco retro: prima il salvataggio automatico (se acceso), poi si chiude (al massimo 2 s). */
+    private var uscendo = false
+    private fun esciDalRetro(perche: String) {
+        if (uscendo) return
+        uscendo = true
+        if (!Salvataggi.automatico(this) || romImpronta == null || pendingLoad) { finish(); return }
+        val chiudi = Runnable { if (!isFinishing) finish() }
+        ui.postDelayed(chiudi, 2000)
+        web.evaluateJavascript("(window.mg4Salva ? mg4Salva('auto') : 'no')") { r ->
+            Diag.event("retro: salvataggio automatico all'uscita ($perche): ${r ?: "?"}")
+            ui.removeCallbacks(chiudi); if (!isFinishing) finish()
+        }
+    }
+
+    private fun salvaAuto(perche: String) {
+        if (romConsole == null || romImpronta == null || !Salvataggi.automatico(this) || pendingLoad) return
+        web.evaluateJavascript("(window.mg4Salva ? mg4Salva('auto') : 'no')") { r -> Diag.event("retro: salvataggio automatico ($perche): ${r ?: "?"}") }
     }
 
     private val aiResults = java.util.concurrent.ConcurrentHashMap<String, String>()
@@ -302,10 +440,11 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     private var startDown = false
     private var exitAsked = false
 
-    override fun onWheelKey(code: Int, down: Boolean) {
+    override fun tastoVolante(t: Volante.Tasto, giu: Boolean) {
         if (drivePaused || pendingLoad) return
-        pads.wheel(WheelKeys.padButton(code), down)
-        if (down && seenKeys.add(code)) Diag.event("volante usato nel gioco: tasto $code")
+        if (menuAperto()) { Nav.key(this, t.menu, giu); return }
+        pads.wheel(t.pad, giu)
+        if (giu && seenKeys.add(t.codice)) Diag.event("volante usato nel gioco: tasto ${t.codice} (${t.nome})")
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -315,7 +454,19 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
             }
             return true
         }
-        if (WheelKeys.fromActivity(this, event)) return true
+        if (Volante.daSchermata(this, event)) return true
+        // 1.0.0: menu di pausa retro aperto: croce per scegliere, A conferma, B indietro
+        retroMenu?.let { m ->
+            if (m.aperto) {
+                val su = event.action == KeyEvent.ACTION_UP
+                when (event.keyCode) {
+                    KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> { if (su) currentFocus?.performClick(); return true }
+                    KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_BUTTON_MODE -> { if (su) m.indietro(); return true }
+                    KeyEvent.KEYCODE_BUTTON_SELECT, KeyEvent.KEYCODE_BUTTON_START -> return true
+                }
+                return super.dispatchKeyEvent(event)
+            }
+        }
         // Uscita col pad, per i giochi che non hanno un'uscita propria:
         // tasto Home del pad, oppure Select e Start premuti insieme.
         val down = event.action == KeyEvent.ACTION_DOWN
@@ -346,6 +497,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
 
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         if (drivePaused || pendingLoad) return true
+        if (menuAperto()) return super.dispatchGenericMotionEvent(ev)
         if (pads.onMotion(ev)) return true
         return super.dispatchGenericMotionEvent(ev)
     }
@@ -355,6 +507,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     override fun onInputDeviceChanged(deviceId: Int) = pads.refresh()
 
     private fun askExit() {
+        if (retroMenu != null) { apriMenu(); return }   // 1.0.0: nei giochi retro si apre il menu di pausa
         if (exitAsked) return
         exitAsked = true
         callJs("window.mg4OnPause && mg4OnPause()")
@@ -372,6 +525,8 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     override fun onPause() {
         watching = false
         ui.removeCallbacks(watch)
+        // 1.0.0: un gioco retro lasciato con il tasto Home dell'auto si salva come all'uscita
+        if (!isFinishing && !uscendo && !drivePaused) salvaAuto("app in secondo piano")
         callJs("window.mg4OnPause && mg4OnPause()")
         if (::web.isInitialized) web.onPause()
         // timer di tutta l'app: con il gioco in secondo piano non restano fermi per le altre schermate
@@ -548,6 +703,7 @@ class GameActivity : Activity(), InputManager.InputDeviceListener, WheelKeys.Sin
     }
 
     private fun pauseForDrive(why: String) {
+        salvaAuto("pausa per la marcia")
         drivePaused = true
         driveTexts()
         driveBox.visibility = View.VISIBLE

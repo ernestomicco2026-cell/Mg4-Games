@@ -155,9 +155,16 @@ const A = (function () {
   }
 
   // ---------------------------------------------------------------- record (salvati sul dispositivo)
+  // 1.0.0: il record migliore si passa anche all'app (MG4Host.punteggio / punteggioTempo), che lo mostra nella Home
+  // e in Impostazioni → Giochi e dice «Nuovo record!». Id del gioco dal percorso, modalità = parte dopo il nome.
+  function gameId() { const m = /\/games\/([a-z0-9_-]+)\//.exec(location.pathname); return m ? m[1] : ''; }
   function best(key, v, lower) {
     let b = null; try { b = JSON.parse(localStorage.getItem('mg4-' + key)); } catch (e) {}
     if (v !== undefined && (b === null || (lower ? v < b : v > b))) { b = v; try { localStorage.setItem('mg4-' + key, JSON.stringify(v)); } catch (e) {} }
+    if (v !== undefined && host) {
+      const id = gameId(), base = /^[a-z]+/.exec(key), mode = base ? key.slice(base[0].length) : '';
+      try { if (lower) { if (host.punteggioTempo) host.punteggioTempo(id, v, mode); } else if (host.punteggio) host.punteggio(id, v, mode); } catch (e) {}
+    }
     return b;
   }
 

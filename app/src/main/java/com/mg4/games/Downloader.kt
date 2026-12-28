@@ -97,7 +97,7 @@ object Downloader {
     /** Il Wi-Fi è passato ai dati a metà: domanda sulla schermata di MG4 Games aperta (mai dentro un gioco). */
     private fun askAfterSwitch(c: Context, job: Job, left: Long) {
         if (Rete.wifi) { resumePaused(); return }
-        val act = WheelKeys.current
+        val act = Volante.schermata
         if (act == null || act is GameActivity || act is RetroActivity) {
             Rete.log(job.what, left, false, "in pausa fino al Wi-Fi")
             return

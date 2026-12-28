@@ -51,6 +51,8 @@
     <!-- 0.7.4: servizio dell'auto per marcia e velocità (solo letture, come il MG4 Launcher) -->
     <queries>
         <package android:name="com.saicmotor.service.vehicle" />
+        <!-- 1.0.0: servizio stato auto SAIC (marcia su SWI69/SWI132 quando il CarService non la dà), solo letture -->
+        <package android:name="com.saicmotor.caradapter" />
     </queries>
 
     <application
@@ -63,6 +65,8 @@
         <!-- 0.7.6: icona chiara per il tema giorno (regola MG4 del 14/12): la leggono launcher, Store e Task Manager;
              la scura resta android:icon -->
         <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_launcher_giorno" />
+        <!-- 1.0.0: segue la modalità officina comune delle app MG4 (Settings.Global mg4_officina_fino) -->
+        <meta-data android:name="mg4.officina_comune" android:value="1" />
 
         <!-- 0.7.6: CarService di Android (c'è solo sull'auto; senza, l'app parte lo stesso) -->
         <uses-library android:name="android.car" android:required="false" />
@@ -122,12 +126,6 @@
             android:screenOrientation="sensorLandscape" />
 
         <activity
-            android:name=".InfoActivity"
-            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode"
-            android:exported="false"
-            android:screenOrientation="sensorLandscape" />
-
-        <activity
             android:name=".CatalogActivity"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="false"
@@ -139,12 +137,13 @@
             android:exported="false"
             android:hardwareAccelerated="true"
             android:screenOrientation="sensorLandscape" />
+        <!-- 1.0.0: solo BOOT_COMPLETED (dopo lo sblocco). Niente LOCKED_BOOT_COMPLETED: prima dello sblocco la memoria
+             normale (preferenze, file) non si legge; vedi il crash della MG4 Radio 0.1.7 -->
         <receiver
             android:name=".BootReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
         <service

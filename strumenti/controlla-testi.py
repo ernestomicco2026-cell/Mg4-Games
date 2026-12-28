@@ -24,7 +24,7 @@ LIBRERIE = re.compile(r"(three\.module|jsnes\.js|jssms|GameBoyCore|GameBoyIO|XAu
 TRADUCIBILE = None
 # nomi propri e sigle che restano uguali in tutte le lingue
 NOMI = {"Air hockey", "Scopa", "Sudoku", "MG4", "rev 10"}
-LITTLEJS = {"dama", "emoji-survivors", "forza-quattro", "gem-fighter", "scacchi", "snake", "tank-combat"}
+LITTLEJS = {"dama", "emoji-survivors", "forza-quattro", "gem-fighter", "scacchi", "snake", "tank-combat", "sokoban", "reversi"}
 
 
 def salta_stringa(s, i):

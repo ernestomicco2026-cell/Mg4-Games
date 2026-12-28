@@ -87,7 +87,7 @@ object GameCheck {
         var i = 0
         var step: Runnable? = null
         fun next() {
-            if (act.isFinishing || act.isDestroyed || WheelKeys.current !== act) {   // si è aperto un gioco: ci si ferma
+            if (act.isFinishing || act.isDestroyed || Volante.schermata !== act) {   // si è aperto un gioco: ci si ferma
                 finish(act, web, root, i, errors, null, null)
                 return
             }

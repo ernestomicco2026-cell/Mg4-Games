@@ -134,6 +134,29 @@
     setTimeout(function () { aiuto.className = 'via'; }, 8000);
   }
 
+  // 1.0.0: salvataggi di stato (JSNES toJSON/fromJSON) nella memoria dell'app, tramite MG4Host. Slot 1, 2, 3 e «auto».
+  function anteprima() {
+    try {
+      var c = document.querySelector('#schermo canvas');
+      if (!c) return '';
+      var t = document.createElement('canvas'); t.width = 256; t.height = 240;
+      t.getContext('2d').drawImage(c, 0, 0, 256, 240);
+      return t.toDataURL('image/png');
+    } catch (e) { return ''; }
+  }
+  window.mg4Salva = function (slot) {
+    if (!browser || !host || !host.salvaStato) return 'no';
+    try { return host.salvaStato(String(slot), JSON.stringify(browser.nes.toJSON()), anteprima()) ? 'ok' : 'errore'; }
+    catch (e) { log('salvataggio NES non riuscito: ' + e.message); return 'errore'; }
+  };
+  window.mg4Carica = function (slot) {
+    if (!browser || !host || !host.caricaStato) return 'no';
+    var t = host.caricaStato(String(slot));
+    if (!t) return 'vuoto';
+    try { browser.nes.fromJSON(JSON.parse(t)); return 'ok'; }
+    catch (e) { log('caricamento NES non riuscito: ' + e.message); return 'errore'; }
+  };
+
   // L'app avvisa quando si apre il dialogo di uscita o va in secondo piano
   window.mg4OnPause = function () { if (browser && running) { browser.stop(); running = false; } };
   window.mg4OnResume = function () { if (browser && !running) { browser.start(); running = true; } };

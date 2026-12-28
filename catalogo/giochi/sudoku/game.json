@@ -1,7 +1,7 @@
 {
   "id": "sudoku",
   "nome": "Sudoku",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Schemi sempre nuovi con una sola soluzione, in tre livelli",
   "giocatori": "1",
   "input": [

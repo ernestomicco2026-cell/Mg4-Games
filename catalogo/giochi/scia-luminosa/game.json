@@ -1,7 +1,7 @@
 {
   "id": "scia-luminosa",
   "nome": "Scia luminosa",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Moto di luce in 3D: chi tocca una scia è fuori. Contro il computer o in due a schermo diviso",
   "giocatori": "1-2",
   "input": [

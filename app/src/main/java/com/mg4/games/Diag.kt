@@ -42,6 +42,9 @@ object Diag {
 
     fun get(key: String): String? = synchronized(lock) { values[key] }
 
+    /** 1.0.0: tutte le verifiche (Impostazioni → Sistema → Controllo funzioni), in ordine di nome. */
+    fun verifiche(): List<Pair<String, String>> = synchronized(lock) { values.entries.filter { it.key.startsWith("verifica.") }.map { it.key to it.value } }.sortedBy { it.first }
+
     fun put(key: String, value: String) {
         val v = value.take(400)
         val changed = synchronized(lock) { (values.put(key, v) != v) }
@@ -213,7 +216,14 @@ object Diag {
             .redirectErrorStream(true).start()
         val out = p.inputStream.bufferedReader().use { it.readText() }
         p.waitFor()
-        out.takeLast(120_000)
+        // 1.0.0: righe della WebView di sistema (WV.*) al massimo una volta al giorno
+        val ctx = appCtx
+        val oggi = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val sp = ctx?.getSharedPreferences("mg4games", Context.MODE_PRIVATE)
+        val (filtrato, tolte) = LogPolicy.filtraWebView(out, sp?.getString("wv_righe_giorno", null) == oggi)
+        if (filtrato.contains("Rejecting re-init")) sp?.edit()?.putString("wv_righe_giorno", oggi)?.apply()
+        put("verifica.webview.righe", "✓ righe WV.* della WebView di sistema (non dell'app) al massimo una al giorno · tolte in questo log: $tolte")
+        filtrato.takeLast(120_000)
     } catch (e: Exception) {
         "non disponibile: ${e.message}\n"
     }

@@ -1,7 +1,7 @@
 {
   "id": "flipper",
   "nome": "Flipper",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Tavolo da flipper con respingenti, corsie luminose e moltiplicatore",
   "giocatori": "1",
   "input": [

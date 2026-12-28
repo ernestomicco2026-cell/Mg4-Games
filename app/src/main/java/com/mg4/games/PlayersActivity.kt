@@ -159,7 +159,7 @@ class PlayersActivity : Activity() {
     // I tasti dei pad USB servono a questa schermata solo come stato (letto in tick):
     // A, X e Y non devono anche "cliccare" i pulsanti. B e Start sì.
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (WheelKeys.fromActivity(this, event)) return true
+        if (Volante.daSchermata(this, event)) return true
         val fromPad = PadManager.isPadDevice(event.device)
         if (fromPad) pads.onKey(event)
         val down = event.action == KeyEvent.ACTION_DOWN

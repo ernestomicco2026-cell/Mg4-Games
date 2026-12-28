@@ -370,6 +370,40 @@ T = {
 "HERO UNLOCKED": ["EROE SBLOCCATO", "HÉROE DESBLOQUEADO", "HELD FREIGESCHALTET", "HÉROS DÉBLOQUÉ", "BOHATER ODBLOKOWANY", "KAHRAMAN AÇILDI", "HERÓI DESBLOQUEADO"],
 "🤖 AI TEST MODE": ["🤖 MODALITÀ PROVA AI", "🤖 MODO PRUEBA IA", "🤖 KI-TESTMODUS", "🤖 MODE TEST IA", "🤖 TRYB TESTU AI", "🤖 YZ TEST MODU", "🤖 MODO TESTE IA"],
 "A LittleJS prototype.": ["Un prototipo LittleJS.", "Un prototipo de LittleJS.", "Ein LittleJS-Prototyp.", "Un prototype LittleJS.", "Prototyp LittleJS.", "Bir LittleJS prototipi.", "Um protótipo LittleJS."],
+# ------------------------------------------------------------------ 1.0.0: Sokoban e Reversi (comandi del pad)
+"SOKOBAN": ["SOKOBAN", "SOKOBAN", "SOKOBAN", "SOKOBAN", "SOKOBAN", "SOKOBAN", "SOKOBAN"],
+"REVERSI": ["REVERSI", "REVERSI", "REVERSI", "REVERSI", "REVERSI", "REVERSI", "REVERSI"],
+"LEVEL COMPLETE!": ["LIVELLO SUPERATO!", "¡NIVEL COMPLETADO!", "LEVEL GESCHAFFT!", "NIVEAU TERMINÉ !", "POZIOM UKOŃCZONY!", "SEVİYE TAMAM!", "NÍVEL CONCLUÍDO!"],
+"CONGRATULATIONS!": ["COMPLIMENTI!", "¡ENHORABUENA!", "GLÜCKWUNSCH!", "FÉLICITATIONS !", "GRATULACJE!", "TEBRİKLER!", "PARABÉNS!"],
+"You completed all levels!": ["Hai finito tutti i livelli!", "¡Has completado todos los niveles!", "Du hast alle Level geschafft!", "Vous avez terminé tous les niveaux !", "Ukończyłeś wszystkie poziomy!", "Tüm seviyeleri bitirdin!", "Terminaste todos os níveis!"],
+"A: play again": ["A: gioca ancora", "A: jugar otra vez", "A: nochmal spielen", "A : rejouer", "A: zagraj ponownie", "A: tekrar oyna", "A: jogar de novo"],
+"A: next level": ["A: livello successivo", "A: siguiente nivel", "A: nächstes Level", "A : niveau suivant", "A: następny poziom", "A: sonraki seviye", "A: nível seguinte"],
+"D-pad: Move | B: Undo | Y: Restart | Start: Pause": ["Croce: muovi | B: annulla | Y: ricomincia | Start: pausa", "Cruceta: mover | B: deshacer | Y: reiniciar | Start: pausa", "Kreuz: bewegen | B: zurück | Y: neu | Start: Pause", "Croix : bouger | B : annuler | Y : recommencer | Start : pause", "Krzyżak: ruch | B: cofnij | Y: od nowa | Start: pauza", "Yön: hareket | B: geri al | Y: yeniden | Start: duraklat", "Cruz: mover | B: anular | Y: recomeçar | Start: pausa"],
+"D-pad moves · B undo · Y restart": ["Croce per muoverti · B annulla · Y ricomincia", "Cruceta para moverte · B deshace · Y reinicia", "Kreuz zum Bewegen · B macht rückgängig · Y startet neu", "Croix pour bouger · B annule · Y recommence", "Krzyżak do ruchu · B cofa · Y od nowa", "Yön tuşuyla hareket · B geri alır · Y yeniden başlatır", "Cruz para mover · B anula · Y recomeça"],
+"Moves: #  Pushes: #": ["Mosse: #  Spinte: #", "Movimientos: #  Empujes: #", "Züge: #  Schübe: #", "Coups : #  Poussées : #", "Ruchy: #  Pchnięcia: #", "Hamle: #  İtme: #", "Movimentos: #  Empurrões: #"],
+"Level #/#": ["Livello #/#", "Nivel #/#", "Level #/#", "Niveau #/#", "Poziom #/#", "Seviye #/#", "Nível #/#"],
+"Level #": ["Livello #", "Nivel #", "Level #", "Niveau #", "Poziom #", "Seviye #", "Nível #"],
+"Best: Level #": ["Record: livello #", "Récord: nivel #", "Rekord: Level #", "Record : niveau #", "Rekord: poziom #", "Rekor: seviye #", "Recorde: nível #"],
+"Alpha-beta search depth 4": ["Calcola 4 mosse avanti", "Calcula 4 jugadas por delante", "Rechnet 4 Züge voraus", "Calcule 4 coups d'avance", "Liczy 4 ruchy do przodu", "4 hamle ileriyi hesaplar", "Calcula 4 jogadas à frente"],
+"Depth 7 + perfect endgame solver": ["Calcola 7 mosse avanti e il finale perfetto", "Calcula 7 jugadas y el final perfecto", "Rechnet 7 Züge voraus und das perfekte Endspiel", "Calcule 7 coups et la fin parfaite", "Liczy 7 ruchów i idealną końcówkę", "7 hamle ve kusursuz oyun sonu", "Calcula 7 jogadas e o final perfeito"],
+"Move the cursor with the D-pad and press A on a highlighted square. ": ["Muovi il cursore con la croce e premi A su una casella evidenziata. ", "Mueve el cursor con la cruceta y pulsa A en una casilla resaltada. ", "Bewege den Cursor mit dem Kreuz und drücke A auf einem markierten Feld. ", "Déplacez le curseur avec la croix et appuyez sur A sur une case en surbrillance. ", "Przesuń kursor krzyżakiem i naciśnij A na podświetlonym polu. ", "İmleci yön tuşuyla hareket ettir ve vurgulu bir karede A'ya bas. ", "Move o cursor com a cruz e carrega em A numa casa destacada. "],
+"Sandwich opponent discs between two of yours to flip them. ": ["Chiudi le pedine avversarie tra due tue per girarle. ", "Encierra fichas rivales entre dos tuyas para darles la vuelta. ", "Schließe gegnerische Steine zwischen zwei eigenen ein, um sie umzudrehen. ", "Encadrez les pions adverses entre deux des vôtres pour les retourner. ", "Zamknij pionki rywala między dwoma swoimi, by je odwrócić. ", "Rakip taşları ikini arasına alarak çevir. ", "Prende as peças do rival entre duas tuas para as virar. "],
+"The player with the most discs when the board is full wins.": ["Vince chi ha più pedine quando la scacchiera è piena.", "Gana quien tenga más fichas cuando el tablero esté lleno.", "Wer bei vollem Brett die meisten Steine hat, gewinnt.", "Le joueur qui a le plus de pions quand le plateau est plein gagne.", "Wygrywa ten, kto ma najwięcej pionków przy pełnej planszy.", "Tahta dolduğunda en çok taşı olan kazanır.", "Ganha quem tiver mais peças quando o tabuleiro estiver cheio."],
+"Use AI VS AI to watch the computer play itself.": ["Con COMPUTER CONTRO COMPUTER guardi il computer giocare da solo.", "Con ORDENADOR CONTRA ORDENADOR ves al ordenador jugar solo.", "Mit COMPUTER GEGEN COMPUTER siehst du dem Computer zu.", "Avec ORDINATEUR CONTRE ORDINATEUR, regardez l'ordinateur jouer seul.", "W trybie KOMPUTER KONTRA KOMPUTER oglądasz, jak komputer gra sam.", "BİLGİSAYAR - BİLGİSAYAR ile bilgisayarın kendi kendine oynamasını izle.", "Com COMPUTADOR CONTRA COMPUTADOR vês o computador a jogar sozinho."],
+"Black: #": ["Nero: #", "Negras: #", "Schwarz: #", "Noirs : #", "Czarne: #", "Siyah: #", "Pretas: #"],
+"White: #": ["Bianco: #", "Blancas: #", "Weiß: #", "Blancs : #", "Białe: #", "Beyaz: #", "Brancas: #"],
+"B: Undo (#)": ["B: annulla (#)", "B: deshacer (#)", "B: zurück (#)", "B : annuler (#)", "B: cofnij (#)", "B: geri al (#)", "B: anular (#)"],
+"Y: restart | Start: pause": ["Y: ricomincia | Start: pausa", "Y: reiniciar | Start: pausa", "Y: neu | Start: Pause", "Y : recommencer | Start : pause", "Y: od nowa | Start: pauza", "Y: yeniden | Start: duraklat", "Y: recomeçar | Start: pausa"],
+"B: Undo | Y: Restart | Start: Pause": ["B: annulla | Y: ricomincia | Start: pausa", "B: deshacer | Y: reiniciar | Start: pausa", "B: zurück | Y: neu | Start: Pause", "B : annuler | Y : recommencer | Start : pause", "B: cofnij | Y: od nowa | Start: pauza", "B: geri al | Y: yeniden | Start: duraklat", "B: anular | Y: recomeçar | Start: pausa"],
+"Black's Turn": ["Tocca al nero", "Turno de negras", "Schwarz ist dran", "Aux noirs", "Ruch czarnych", "Sıra siyahta", "Vez das pretas"],
+"White's Turn": ["Tocca al bianco", "Turno de blancas", "Weiß ist dran", "Aux blancs", "Ruch białych", "Sıra beyazda", "Vez das brancas"],
+"AI Black Thinking...": ["Il nero (computer) pensa...", "Negras (ordenador) piensa...", "Schwarz (Computer) denkt...", "Noirs (ordinateur) réfléchit...", "Czarne (komputer) myślą...", "Siyah (bilgisayar) düşünüyor...", "Pretas (computador) pensa..."],
+"AI White Thinking...": ["Il bianco (computer) pensa...", "Blancas (ordenador) piensa...", "Weiß (Computer) denkt...", "Blancs (ordinateur) réfléchit...", "Białe (komputer) myślą...", "Beyaz (bilgisayar) düşünüyor...", "Brancas (computador) pensa..."],
+"Black Wins!": ["Vince il nero!", "¡Ganan las negras!", "Schwarz gewinnt!", "Les noirs gagnent !", "Wygrywają czarne!", "Siyah kazandı!", "Ganham as pretas!"],
+"White Wins!": ["Vince il bianco!", "¡Ganan las blancas!", "Weiß gewinnt!", "Les blancs gagnent !", "Wygrywają białe!", "Beyaz kazandı!", "Ganham as brancas!"],
+"AI Black Wins!": ["Vince il nero (computer)!", "¡Ganan las negras (ordenador)!", "Schwarz (Computer) gewinnt!", "Les noirs (ordinateur) gagnent !", "Wygrywają czarne (komputer)!", "Siyah (bilgisayar) kazandı!", "Ganham as pretas (computador)!"],
+"AI White Wins!": ["Vince il bianco (computer)!", "¡Ganan las blancas (ordenador)!", "Weiß (Computer) gewinnt!", "Les blancs (ordinateur) gagnent !", "Wygrywają białe (komputer)!", "Beyaz (bilgisayar) kazandı!", "Ganham as brancas (computador)!"],
+"It's a Tie!": ["Pareggio!", "¡Empate!", "Unentschieden!", "Égalité !", "Remis!", "Berabere!", "Empate!"],
 }
 
 # armi, bonus, eroi, livelli, colori: compaiono dentro scritte composte
@@ -519,7 +553,7 @@ if __name__ == "__main__":
         f.write("/* Generato da strumenti/littlejs-testi.py: non modificare a mano. Colonne: " + ", ".join(C) + ". */\n")
         f.write("window.MG4_TESTI = " + json.dumps(T, ensure_ascii=False, indent=0) + ";\n")
         f.write("window.MG4_PAROLE = " + json.dumps(P, ensure_ascii=False, indent=0) + ";\n")
-    giochi = ["tank-combat", "snake", "gem-fighter", "emoji-survivors", "scacchi", "dama", "forza-quattro"]
+    giochi = ["tank-combat", "snake", "gem-fighter", "emoji-survivors", "scacchi", "dama", "forza-quattro", "sokoban", "reversi"]
     for g in giochi:
         for nome in ("mg4-testi.js", "mg4-i18n.js", "mg4lang.js"):
             shutil.copy(os.path.join(radice, "catalogo", "strumenti", nome), os.path.join(radice, "catalogo", "giochi", g, nome))

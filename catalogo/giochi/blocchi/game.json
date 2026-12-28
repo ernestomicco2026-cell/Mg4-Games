@@ -1,7 +1,7 @@
 {
   "id": "blocchi",
   "nome": "Blocchi",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Incastra i pezzi che cadono e completa le righe, anche in sfida a due",
   "giocatori": "1-2",
   "input": [

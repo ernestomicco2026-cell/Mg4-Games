@@ -62,8 +62,10 @@ class KeyTestActivity : Activity() {
         Diag.event("prova volante: aperta")
         add(getString(R.string.kt_waiting))
         startMediaSession()
-        WheelKeys.testListener = { via, e -> runOnUiThread { record(via, e) } }
-        add(getString(if (WheelKeys.serviceConnected) R.string.kt_service_on else R.string.kt_service_off))
+        Volante.ascoltoProva = { via, e -> runOnUiThread { record(via, e) } }
+        // 1.0.0: anche l'avviso di sistema SAIC dei tasti (stesso codice Android), per ricavare i codici dai log
+        Volante.ascoltoAvviso = { codice, giu, lungo -> runOnUiThread { avviso(codice, giu, lungo) } }
+        add(getString(if (Volante.servizioCollegato) R.string.kt_service_on else R.string.kt_service_off))
     }
 
     /** Alcune auto mandano i tasti multimediali solo all'app che ha una sessione media attiva. */
@@ -131,6 +133,14 @@ class KeyTestActivity : Activity() {
         if (count++ < 300) Diag.event("prova volante $line")
     }
 
+    /** Tasto arrivato con l'avviso SAIC com.saic.keyevent.hardkey.report: nome dal nostro elenco, se c'è. */
+    private fun avviso(codice: Int, giu: Boolean, lungo: Boolean) {
+        val nome = Volante.tasto(codice)?.nome ?: "?"
+        val line = getString(R.string.kt_report, codice, nome, getString(if (giu) R.string.kt_down else R.string.kt_up)) + if (lungo) " · " + getString(R.string.kt_long) else ""
+        if (giu) add("${clock.format(Date())}  $line")
+        if (count++ < 300) Diag.event("prova volante AVVISO SAIC codice=$codice nome=$nome ${if (giu) "giù" else "su"}${if (lungo) " lungo" else ""}")
+    }
+
     private fun sourceName(s: Int): String {
         val names = ArrayList<String>()
         if (s and InputDevice.SOURCE_KEYBOARD == InputDevice.SOURCE_KEYBOARD) names.add(getString(R.string.src_keyboard))
@@ -150,7 +160,8 @@ class KeyTestActivity : Activity() {
     }
 
     override fun onDestroy() {
-        WheelKeys.testListener = null
+        Volante.ascoltoProva = null
+        Volante.ascoltoAvviso = null
         session?.let { it.isActive = false; it.release() }
         Diag.event("prova volante: chiusa, $count eventi")
         LogUploader.onScreenClosed()

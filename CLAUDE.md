@@ -6,7 +6,7 @@
 - Giochi web (HTML5, nostri e liberi di altri autori, sempre citati) ed emulatori leggeri (NES, Master System, ROM degli
   utenti). I giochi web richiedono la WebView 138, che MG4 Games scarica e installa da sé (pezzi dal repository Store).
 - Catalogo dei giochi scaricabili su Cloudflare (bucket R2 "mg4-games" + Worker "mg4-games"); i sorgenti dei giochi del
-  catalogo stanno in `catalogo/`. Si distribuisce dallo Store MG4 (repository `Store`) ed è ancora **BETA**.
+  catalogo stanno in `catalogo/`. Si distribuisce dallo Store MG4 (repository `Store`). Dalla 1.0.0 è **stabile** (niente BETA).
 - Compiti e note di lavoro: `tasks/todo.md`.
 
 ## Come rispondere
@@ -61,16 +61,23 @@ gradle assembleDebug   --no-daemon --max-workers=1 -q    # versione di PROVA per
 - Icone col tema: icone disegnate con la palette del tema; icona chiara propria nel meta-data `mg4.icona_giorno`
   (`ic_launcher_giorno.xml`, generata da `python3 strumenti/icona_giorno.py`). Verifica `verifica.icone`.
 - Impostazioni sul modello comune: Giochi, Pad e comandi, Retro, Aspetto e lingua, Sistema; versione in fondo al menu;
-  Disinstalla rosso in fondo a Sistema. Icona sul modello di MG4 Energia.
+  Disinstalla rosso in fondo a Sistema. La schermata Info non esiste più (1.0.0): l'invio dei log è in Sistema.
+  Icona sul modello di MG4 Energia.
+- Regole comuni MG4 (1.0.0, `Comuni.kt`): officina comune (Settings.Global `mg4_officina_fino`, meta-data
+  `mg4.officina_comune`; in officina niente aggiornamenti né finestre, giochi come sempre), tema dal launcher
+  (`mg4_tema` → `Theme.of`, le schermate implementano `Tema.Ridisegna`), finestra Novità al centro una volta per versione.
+  Prima dello sblocco dell'utente nessuna lettura di preferenze o file (App.kt aspetta ACTION_USER_UNLOCKED).
 
 ## Sicurezza (non si discute)
 - Si gioca solo ad auto ferma: `Guida.kt` legge marcia e velocità per modello (`Modello.kt`): servizio SAIC su SWI68 e
-  SWI133, CarService di Android (`CarGuida.kt`) su SWI69 e SWI132; se una non risponde si prova l'altra, il GPS solo
-  come riserva; senza dati validi l'auto è considerata in marcia (`GuidaRegole.kt`, provato in `GuidaRegoleTest`).
+  SWI133, CarService di Android (`CarGuida.kt`) su SWI69 e SWI132, servizio stato auto SAIC (`StatoAuto`, marcia) come
+  seconda fonte; se una non risponde (o la marcia è sconosciuta) si prova la successiva, il GPS solo come riserva; senza dati validi l'auto è considerata in marcia (`GuidaRegole.kt`, provato in `GuidaRegoleTest`).
   In marcia il gioco va in pausa sotto il velo.
 - Nessun comando all'auto, solo letture. Il riavvio dell'infotainment solo in P e sotto 1 km/h.
 - Pad Bluetooth: è l'app a leggere direttamente il pad (solo dentro MG4 Games); mai uhid; il Bluetooth di sistema
   non si tocca; il telefono collegato non deve mai cadere.
+- Comandi al volante (`Volante.kt`, riscritto nella 1.0.0): codici SOLO dai log della Prova volante e dall'avviso SAIC
+  `com.saic.keyevent.hardkey.report`; tasti trattenuti solo con MG4 Games davanti. Vietato usare codice di MG4Control.
 - Wi-Fi/dati: in Wi-Fi gli scaricamenti partono da soli; con i dati si chiede l'ok con i MB, «Più tardi» di serie,
   anche per gli obbligatori.
 
@@ -81,8 +88,7 @@ gradle assembleDebug   --no-daemon --max-workers=1 -q    # versione di PROVA per
 - Ogni punto nuovo ha la sua verifica nel sistema (`Diag.put("verifica.…")`): ✓, ✗ solo se l'errore è nostro,
   ⏳ per un lavoro ancora da fare, «non disponibile». Le chiavi `verifica.`, `pad.`, `guida.` ecc. vanno anche nel
   logcat (etichetta `MG4Games`) per MG4 Collaudo.
-- Ogni versione ha il suo copione di MG4 Collaudo (`copioni/com.mg4.games/<versione>.json` nel repository
-  MG4-Collaudo; dopo ogni modifica `python3 tools/indice.py` e `tools/prova-copioni.sh`).
+- Copione di MG4 Collaudo: dal 14/12 Ernesto l'ha tolto dai prompt di sviluppo; si prepara solo se il prompt lo chiede.
 
 ## A ogni nuova versione
 - Alzare `versionCode` e `versionName` in `app/build.gradle`.
@@ -97,7 +103,8 @@ gradle assembleDebug   --no-daemon --max-workers=1 -q    # versione di PROVA per
 - Repository `Store`: clone nuovo e `git pull --rebase` prima di ogni push (riceve commit continui da altre parti;
   la storia è stata riscritta: mai spingere da copie vecchie).
 - In `apk/games/` resta solo l'ultima versione (`MG4Games-<versione>.apk`); in `fonti.json` si aggiornano `versione` e
-  `note` della voce `com.mg4.games`, sempre con `"beta": true`. `apps.json` lo rifà l'azione dello Store.
+  `note` della voce `com.mg4.games`. Dalla 1.0.0 niente `"beta": true` (etichetta BETA tolta). `apps.json` lo rifà
+  l'azione dello Store.
 
 ## README
 - Il README resta corto: in "Versioni" e "Changelog" c'è solo l'ultima versione. A ogni nuova versione la sezione precedente

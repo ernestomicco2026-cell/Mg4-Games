@@ -13,6 +13,8 @@ import java.util.Locale
 enum class Fonte(val log: String, val marciaP: Int?) {
     SAIC("servizio SAIC", 1),
     CARSERVICE("CarService", 4),
+    /** 1.0.0: servizio stato auto SAIC (CarAdapterService, getGearState: 1 P, 2 R, 3 N) + velocità del CarService. */
+    ADATTATORE("stato auto SAIC", 1),
     GPS("GPS", null),
     NESSUNA("nessuna", null),
     PROVA("prova", 1)
@@ -40,8 +42,21 @@ object GuidaRegole {
 
     /** Ordine delle fonti dell'auto: prima quella del modello, poi l'altra. */
     fun ordine(modello: String): List<Fonte> =
-        if (modello == Modello.SWI69 || modello == Modello.SWI132) listOf(Fonte.CARSERVICE, Fonte.SAIC)
-        else listOf(Fonte.SAIC, Fonte.CARSERVICE)
+        if (modello == Modello.SWI69 || modello == Modello.SWI132) listOf(Fonte.CARSERVICE, Fonte.ADATTATORE, Fonte.SAIC)
+        else listOf(Fonte.SAIC, Fonte.ADATTATORE, Fonte.CARSERVICE)
+
+    /**
+     * 1.0.0: marcia del CarService. CURRENT_GEAR vale 0 (VehicleGear sconosciuta) su alcune SWI69 da ferme in P (log del
+     * 20/12): allora si guarda GEAR_SELECTION; se anche quella è 0 la marcia è sconosciuta (si passa alla fonte dopo).
+     */
+    fun marciaCarService(corrente: Int?, selezione: Int?): Int {
+        if (corrente != null && corrente > 0) return corrente
+        if (selezione != null && selezione > 0) return selezione
+        return Int.MIN_VALUE
+    }
+
+    /** 1.0.0: marcia del servizio stato auto SAIC valida solo da 1 a 11 (0 = tra due marce = sconosciuta). */
+    fun marciaAdattatore(g: Int?): Int = if (g != null && g in 1..11) g else Int.MIN_VALUE
 
     /**
      * Prima fonte dell'[ordine] che dà marcia e velocità valide; poi il GPS (solo velocità, [gpsKmh] null se non c'è un
@@ -61,6 +76,7 @@ object GuidaRegole {
         if (g == Int.MIN_VALUE) return "?"
         return when (f) {
             Fonte.CARSERVICE -> when (g) { 1 -> "N"; 2 -> "R"; 4 -> "P"; 0 -> "?"; else -> if (g >= 8) "D" else g.toString() }
+            Fonte.ADATTATORE -> when (g) { 1 -> "P"; 2 -> "R"; 3 -> "N"; else -> "D" }
             else -> when (g) { 1 -> "P"; 2 -> "R"; 3 -> "N"; 4 -> "D"; else -> g.toString() }
         }
     }

@@ -61,6 +61,35 @@
   };
   x.onerror = function () { show(T.missing.replace('%s', 'rete')); };
   x.send();
+  // 1.0.0: salvataggi di stato (GameBoy-Online saveState/returnFromState) nella memoria dell'app, tramite MG4Host.
+  // La ROM non si salva nello stato (è già sulla chiavetta): al caricamento si rimette quella aperta.
+  function anteprima() {
+    try {
+      var c = document.getElementById('lcd'), t = document.createElement('canvas'); t.width = 160; t.height = 144;
+      t.getContext('2d').drawImage(c, 0, 0, 160, 144);
+      return t.toDataURL('image/png');
+    } catch (e) { return ''; }
+  }
+  window.mg4Salva = function (slot) {
+    if (typeof gameboy === 'undefined' || !gameboy || !host || !host.salvaStato) return 'no';
+    try { var st = gameboy.saveState(); st[0] = null; return host.salvaStato(String(slot), JSON.stringify(st), anteprima()) ? 'ok' : 'errore'; }
+    catch (e) { log('salvataggio Game Boy non riuscito: ' + e.message); return 'errore'; }
+  };
+  window.mg4Carica = function (slot) {
+    if (typeof gameboy === 'undefined' || !gameboy || !host || !host.caricaStato) return 'no';
+    var t = host.caricaStato(String(slot));
+    if (!t) return 'vuoto';
+    try {
+      var st = JSON.parse(t), rom = gameboy.ROM;
+      clearLastEmulation();
+      gameboy = new GameBoyCore(document.getElementById('lcd'), '');
+      gameboy.openMBC = openSRAM; gameboy.openRTC = openRTC;
+      st[0] = rom;
+      gameboy.returnFromState(st);
+      run();
+      return 'ok';
+    } catch (e) { log('caricamento Game Boy non riuscito: ' + e.message); return 'errore'; }
+  };
   window.mg4OnPause = function () { try { pause(); } catch (e) {} };
   window.mg4OnResume = function () { try { run(); } catch (e) {} };
 })();

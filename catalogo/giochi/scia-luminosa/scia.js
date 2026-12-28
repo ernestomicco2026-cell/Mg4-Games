@@ -353,7 +353,7 @@ function frame(now) {
           if (win) win.wins++;
           state = 'roundEnd'; countdown = 2.8;
           const champ = riders.find(r => r.wins >= WIN_ROUNDS);
-          if (champ) { state = 'matchEnd'; show(fmt(T.champ, { p: champ.name }), T.again); msgT = 1e9; log('partita vinta da ' + (champ.human ? 'giocatore' : 'computer') + ' in ' + round + ' round'); }
+          if (champ) { state = 'matchEnd'; show(fmt(T.champ, { p: champ.name }), T.again); msgT = 1e9; log('partita vinta da ' + (champ.human ? 'giocatore' : 'computer') + ' in ' + round + ' round'); if (riders.some(r => !r.human)) mg4Serie(champ.human); }
           else show(win ? fmt(T.wins, { p: win.name }) : T.draw);
         }
       }
@@ -406,3 +406,14 @@ window.addEventListener('resize', () => { renderer.setSize(window.innerWidth, wi
 window.addEventListener('error', e => log('errore: ' + e.message + ' (' + (e.filename || '').split('/').pop() + ':' + e.lineno + ')'));
 showMenu();
 requestAnimationFrame(frame);
+
+// 1.0.0: record nell'app (MG4Host.punteggio / punteggioTempo), si salva solo se migliore
+function mg4Record(v, mode, tempo) {
+  var h = window.MG4Host;
+  try { if (!h) return; if (tempo) { if (h.punteggioTempo) h.punteggioTempo('scia-luminosa', v, mode || ''); } else if (h.punteggio) h.punteggio('scia-luminosa', v, mode || ''); } catch (e) {}
+}
+function mg4Serie(vinto) {
+  var k = 'mg4-serie-scia-luminosa', n = 0;
+  try { n = vinto ? (parseInt(localStorage.getItem(k), 10) || 0) + 1 : 0; localStorage.setItem(k, String(n)); } catch (e) {}
+  if (vinto) mg4Record(n, '');
+}

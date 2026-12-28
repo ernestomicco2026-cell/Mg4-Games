@@ -289,6 +289,7 @@
     if (w.score >= WIN_SCORE) {
       state = 'over';
       roundMsg = w.cpu ? T.cpuWins : T.pWins.replace('%n', w.n + 1);
+      if (players[1].cpu) mg4Serie(!w.cpu);   // 1.0.0: record = vittorie di fila contro il computer
       beep(523, 0.15, 'triangle', 0.06); setTimeout(function () { beep(784, 0.3, 'triangle', 0.06); }, 160);
     } else {
       state = 'round';
@@ -667,3 +668,9 @@
   }
   raf(frame);
 })();
+// 1.0.0: record nell'app (MG4Host.punteggio), si salva solo se migliore: vittorie di fila contro il computer
+function mg4Serie(vinto) {
+  var k = 'mg4-serie-arena', n = 0, h = window.MG4Host;
+  try { n = vinto ? (parseInt(localStorage.getItem(k), 10) || 0) + 1 : 0; localStorage.setItem(k, String(n)); } catch (e) {}
+  try { if (vinto && h && h.punteggio) h.punteggio('arena', n, ''); } catch (e) {}
+}

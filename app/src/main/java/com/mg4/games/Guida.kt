@@ -117,6 +117,7 @@ object Guida {
         } catch (e: Exception) { false }
         if (!legato) Diag.put("guida.servizio", "servizio dell'auto non raggiungibile")
         CarGuida.avvia(app)
+        StatoAuto.avvia(app)
     }
 
     private val giro = object : Runnable {
@@ -145,11 +146,26 @@ object Guida {
         return GuidaRegole.scegli(emptyList(), ::leggiFonte, gpsKmh, ora)
     }
 
-    private fun leggiFonte(f: Fonte): Pair<Int, Float>? = when (f) {
-        Fonte.SAIC -> leggiAuto()
-        Fonte.CARSERVICE -> CarGuida.leggi()
-        else -> null
+    /** 1.0.0: esito dell'ultima lettura di ogni fonte, per dire nel log quale fonte manca. */
+    private val esiti = java.util.concurrent.ConcurrentHashMap<Fonte, String>()
+
+    private fun leggiFonte(f: Fonte): Pair<Int, Float>? {
+        val r = when (f) {
+            Fonte.SAIC -> leggiAuto()
+            Fonte.CARSERVICE -> CarGuida.leggi()
+            Fonte.ADATTATORE -> StatoAuto.leggi()
+            else -> null
+        }
+        esiti[f] = when {
+            r == null -> when (f) { Fonte.SAIC -> if (hub == null) "non collegato" else "non risponde"; Fonte.CARSERVICE -> CarGuida.stato; else -> StatoAuto.stato }
+            r.first == Int.MIN_VALUE -> "velocità sì, marcia sconosciuta"
+            else -> "ok"
+        }
+        return r
     }
+
+    /** Riga per il log: esito di ogni fonte, nell'ordine del modello. */
+    fun fonti(): String = GuidaRegole.ordine(if (::app.isInitialized) Modello.get(app) else "").joinToString(" · ") { "${it.log}: ${esiti[it] ?: "non provata"}" }
 
     /** Marcia e velocità dal servizio dell'auto (null se non leggibili). Da un thread di lavoro. */
     private fun leggiAuto(): Pair<Int, Float>? = try {
@@ -232,10 +248,9 @@ object Guida {
         Diag.put("verifica.guida", when {
             s.ora == 0L -> "non disponibile (${modello}nessuna lettura ancora)"
             s.fonte == Fonte.NESSUNA && LogUploader.notACar() != null -> "non disponibile (non è l'auto MG4)"
-            s.fonte == Fonte.NESSUNA -> "✗ ${modello}fonte velocità/marcia: nessuna (si considera in marcia) · " +
-                "CarService ${CarGuida.stato}$pausa"
+            s.fonte == Fonte.NESSUNA -> "✗ ${modello}fonte velocità/marcia: nessuna (si considera in marcia, giochi bloccati) · ${fonti()}$pausa"
             s.fonte == Fonte.GPS -> "✓ ${modello}fonte velocità/marcia: GPS (servizio SAIC e CarService non rispondono)$letti$pausa"
-            else -> "✓ ${modello}fonte velocità/marcia: ${s.fonte.log}$letti$pausa"
+            else -> "✓ ${modello}fonte velocità/marcia: ${s.fonte.log}$letti · ${fonti()}$pausa"
         })
     }
 

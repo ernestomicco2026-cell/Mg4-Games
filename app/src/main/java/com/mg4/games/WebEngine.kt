@@ -95,7 +95,7 @@ object WebEngine {
         // (non dopo un errore: in quel caso si riprova solo al prossimo avvio)
         Rete.addWifiListener {
             val a = app ?: return@addWifiListener
-            if (state == State.PAUSED || (state == State.NEEDED && askedThisRun && !failedThisRun && WheelKeys.current !is GameActivity)) {
+            if (state == State.PAUSED || (state == State.NEEDED && askedThisRun && !failedThisRun && Volante.schermata !is GameActivity)) {
                 Diag.event("webview.scaricamento: torna il Wi-Fi, si scarica da solo")
                 run(a, false)
             }
@@ -164,6 +164,8 @@ object WebEngine {
      */
     fun onHome(act: Activity) {
         start(act)
+        // 1.0.0: modalità officina comune: niente aggiornamento automatico del motore web né domande (si rimanda)
+        if (Officina.attiva(act)) { Diag.put("webview.officina", "aggiornamento automatico rimandato (officina accesa)"); return }
         if (state == State.WAIT_GAME) { installNow(act.applicationContext); return }
         if (state != State.NEEDED || running) return
         if (otherAppSession(act)) { setState(State.OTHER_APP); return }
@@ -228,7 +230,7 @@ object WebEngine {
                 logDownload("${Rete.name(c)} · in pausa: mancano ${n.bytes / 1048576} MB, serve l'ok per i dati")
                 setState(State.PAUSED)
                 ui.post {
-                    val act = WheelKeys.current
+                    val act = Volante.schermata
                     if (act != null && act !is GameActivity && !Ask.isShown(act)) ask(act, "dopo il passaggio dal Wi-Fi ai dati")
                 }
             } catch (e: Throwable) {
@@ -411,7 +413,7 @@ object WebEngine {
 
     /** Installa adesso, ma mai durante una partita: se c'è un gioco aperto si aspetta il ritorno alla Home. */
     private fun installNow(c: Context) {
-        val act = WheelKeys.current
+        val act = Volante.schermata
         if (act is GameActivity) {
             Diag.event("webview.installazione: scaricato, aspetta la fine della partita")
             setState(State.WAIT_GAME)
@@ -438,7 +440,7 @@ object WebEngine {
             val game = pendingGame
             pendingGame = null
             if (game != null) ui.post {
-                val a = WheelKeys.current
+                val a = Volante.schermata
                 if (a is HomeActivity) {
                     Diag.event("apre il gioco $game (dopo il motore web)")
                     a.startActivity(Intent(a, GameActivity::class.java).putExtra(GameActivity.EXTRA_ID, game))

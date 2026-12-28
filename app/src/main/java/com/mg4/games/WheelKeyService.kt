@@ -12,28 +12,26 @@ import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 
 /**
- * Servizio di accessibilità "MG4 Games – comandi al volante".
- * Vede i tasti prima del sistema. Trattiene SOLO i tasti del volante e SOLO mentre
- * una schermata di MG4 Games è in primo piano (vedi WheelKeys). Tutto il resto passa.
- * Non legge lo schermo né il contenuto delle altre app.
+ * 1.0.0: servizio di accessibilità «MG4 Games – comandi al volante», riscritto. Il nome della classe resta quello di
+ * sempre perché Android ricorda il servizio attivo per nome: chi l'aveva acceso lo ritrova acceso.
+ * Chiede soltanto il filtro dei tasti (nessuna lettura dello schermo, canRetrieveWindowContent = false) e lascia
+ * decidere a [Volante.decidi]: trattiene i tasti del volante solo con MG4 Games davanti.
  */
 class WheelKeyService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
         serviceInfo = serviceInfo?.apply { flags = flags or AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS }
-        WheelKeys.serviceConnected = true
+        Volante.servizioCollegato = true
+        Volante.init()
         Diag.put("volante.servizio", "attivo")
-        Diag.event("servizio comandi al volante collegato")
     }
 
     override fun onKeyEvent(event: KeyEvent?): Boolean {
         val e = event ?: return false
-        return try {
-            WheelKeys.fromService(e)
-        } catch (x: Exception) {
-            Diag.error("volante", x.toString())
-            false // in caso di imprevisti il tasto torna al sistema
+        return try { Volante.daServizio(e) } catch (x: Exception) {
+            Diag.error("volante", x.javaClass.simpleName)
+            false   // nel dubbio il tasto torna sempre al sistema
         }
     }
 
@@ -41,40 +39,39 @@ class WheelKeyService : AccessibilityService() {
     override fun onInterrupt() {}
 
     override fun onDestroy() {
-        WheelKeys.serviceConnected = false
+        Volante.servizioCollegato = false
         Diag.put("volante.servizio", "spento")
         super.onDestroy()
     }
 
     companion object {
-        fun component(c: Context) = ComponentName(c, WheelKeyService::class.java).flattenToString()
+        private fun nome(c: Context) = ComponentName(c, WheelKeyService::class.java)
 
+        /** Il servizio è nell'elenco dei servizi di accessibilità accesi (nome lungo o corto). */
         fun isEnabled(c: Context): Boolean {
-            val list = Settings.Secure.getString(c.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: ""
-            val me = component(c)
-            val short = me.replace(c.packageName + "/" + c.packageName, c.packageName + "/")
-            return list.split(':').any { it.equals(me, true) || it.equals(short, true) }
+            val elenco = Settings.Secure.getString(c.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
+            return elenco.split(':').mapNotNull { ComponentName.unflattenFromString(it) }.any { it == nome(c) }
         }
 
-        /** Con la chiave delle app MG4 l'app può attivare da sola il servizio (permesso di sistema). */
+        /** Con la chiave delle app MG4 (permesso di sistema) l'app accende e spegne il servizio da sola. */
         fun canSelfEnable(c: Context) =
             c.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
 
-        /** Attiva o spegne il servizio. Da chiamare solo su richiesta esplicita dell'utente. */
-        fun setEnabled(c: Context, on: Boolean): Boolean {
+        /** Accende o spegne SOLO la voce di MG4 Games, lasciando com'erano gli altri servizi. Su richiesta dell'utente. */
+        fun setEnabled(c: Context, acceso: Boolean): Boolean {
             if (!canSelfEnable(c)) return false
             return try {
                 val cr = c.contentResolver
-                val me = component(c)
-                val items = (Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: "")
-                    .split(':').filter { it.isNotBlank() && !it.contains(c.packageName + "/") }.toMutableList()
-                if (on) items.add(me)
-                Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, items.joinToString(":"))
-                if (on) Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
-                Diag.event("comandi al volante " + if (on) "attivati dall'utente" else "disattivati dall'utente")
+                val mio = nome(c)
+                val altri = (Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: "")
+                    .split(':').filter { it.isNotBlank() && ComponentName.unflattenFromString(it)?.packageName != c.packageName }
+                val nuovo = if (acceso) altri + mio.flattenToString() else altri
+                Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, nuovo.joinToString(":"))
+                if (acceso) Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
+                Diag.event("comandi al volante " + if (acceso) "accesi dall'utente" else "spenti dall'utente")
                 true
             } catch (e: Exception) {
-                Diag.error("volante.attiva", e.toString())
+                Diag.error("volante.attiva", e.javaClass.simpleName)
                 false
             }
         }

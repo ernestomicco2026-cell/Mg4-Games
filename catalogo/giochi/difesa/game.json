@@ -1,7 +1,7 @@
 {
   "id": "difesa",
   "nome": "Difesa",
-  "versione": "1.0.0",
+  "versione": "1.0.1",
   "descrizione": "Tower defense: costruisci e migliora quattro tipi di torri e ferma le ondate",
   "giocatori": "1",
   "input": [
